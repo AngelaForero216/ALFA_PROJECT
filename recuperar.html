@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recuperar contraseña — ALFA</title>
+  <link rel="icon" href="/logo-alfa.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <div class="login-wrap">
+    <img class="login-moto-bg" src="/fondo-moto.webp" alt="" aria-hidden="true">
+    <form class="login-card metal-panel" id="recuperar-form" autocomplete="off">
+      <div class="logo"><img src="/logo-alfa.png" alt="ALFA"></div>
+      <h2 class="gold-gradient">Recuperar contraseña</h2>
+      <p class="sub" id="recuperar-sub">Ingresa tu correo registrado</p>
+
+      <div id="paso-email">
+        <div class="field">
+          <label for="email">Correo</label>
+          <input id="email" class="input" type="email" required placeholder="usuario@alfa.com">
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;justify-content:center">Buscar cuenta</button>
+      </div>
+
+      <div id="paso-password" style="display:none">
+        <div class="field">
+          <label for="password">Nueva contraseña</label>
+          <input id="password" class="input" type="password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="field">
+          <label for="password2">Confirmar contraseña</label>
+          <input id="password2" class="input" type="password" placeholder="Repite la contraseña">
+        </div>
+        <button type="button" id="btn-guardar" class="btn btn-gold" style="width:100%;justify-content:center">Guardar nueva contraseña</button>
+      </div>
+
+      <p style="text-align:center;margin-top:1rem;font-size:.85rem">
+        <a href="login.html">← Volver a iniciar sesión</a>
+      </p>
+
+      <div class="demo-box">
+        Esta recuperación es una simulación para la demo (no se envía ningún correo real):
+        se guarda la nueva contraseña directamente en este navegador.
+      </div>
+    </form>
+  </div>
+
+  <script type="module" src="./src/scripts/inicio/recuperar.ts"></script>
+</body>
+</html>
