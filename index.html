@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ALFA — Mantenimiento de Motocicletas</title>
+  <meta name="description" content="ALFA: red de talleres especializados en mantenimiento de motocicletas. Que no te varé la mala mano.">
+  <link rel="icon" href="/logo-alfa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/styles/main.css">
+</head>
+<body>
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="navbar-logo">
+        <img src="/logo-alfa.png" alt="ALFA">
+        <span class="gold-gradient">ALFA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#servicios">Servicios</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
+    </div>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <img class="hero-moto-bg" src="/fondo-moto.webp" alt="" aria-hidden="true">
+    <h1 class="gold-gradient">ALFA PROJECT</h1>
+    <p class="tagline">Que no te varé la mala mano</p>
+    <p style="max-width:640px;margin:1.5rem auto 0;color:var(--muted)">
+      Red de talleres premium especializados en mantenimiento, diagnóstico y reparación
+      de motocicletas. Tradición artesanal, ingeniería moderna.
+    </p>
+    <div class="cta">
+      <a href="login.html" class="btn btn-gold">Acceder al sistema</a>
+      <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+    </div>
+  </section>
+
+  <!-- ===== Carrusel ===== -->
+  <section class="carousel" aria-label="Galería">
+    <div class="carousel-track">
+      <div class="carousel-card"><div class="img-ph"><img src="/img/diagnostico-ecu.jpg" alt="Diagnóstico ECU" loading="lazy"></div><h4>Diagnóstico ECU</h4><p>Escaneo computarizado completo del sistema.</p></div>
+      <div class="carousel-card"><div class="img-ph"><img src="/img/reparacion-motor.jpg" alt="Reparación de motor" loading="lazy"></div><h4>Reparación de motor</h4><p>Mano de obra certificada con repuestos originales.</p></div>
+      <div class="carousel-card"><div class="img-ph"><img src="/img/sistema-frenos.jpg" alt="Sistema de frenos" loading="lazy"></div><h4>Sistema de frenos</h4><p>Pastillas, discos y revisión hidráulica.</p></div>
+      <div class="carousel-card"><div class="img-ph"><img src="/img/suspension.jpg" alt="Suspensión" loading="lazy"></div><h4>Suspensión</h4><p>Ajuste, retenedores y geometría.</p></div>
+      <div class="carousel-card"><div class="img-ph"><img src="/img/sistema-electrico.jpg" alt="Sistema eléctrico" loading="lazy"></div><h4>Sistema eléctrico</h4><p>Revisión integral, baterías y alternador.</p></div>
+    </div>
+  </section>
+
+  <!-- ===== Servicios ===== -->
+  <section class="section" id="servicios">
+    <h2 class="gold-gradient">Nuestros servicios</h2>
+    <p class="sub">Todo lo que tu moto necesita, bajo un solo techo.</p>
+    <div class="grid">
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 70" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="16"/><circle cx="30" cy="35" r="5" fill="#C9A24A"/><line x1="30" y1="7" x2="30" y2="17"/><line x1="30" y1="53" x2="30" y2="63"/><line x1="2" y1="35" x2="12" y2="35"/><line x1="48" y1="35" x2="58" y2="35"/><line x1="10" y1="15" x2="17" y2="22"/><line x1="43" y1="48" x2="50" y2="55"/><line x1="50" y1="15" x2="43" y2="22"/><line x1="17" y1="48" x2="10" y2="55"/></svg></div><h3>Mantenimiento preventivo</h3><p>Aceite sintético, filtros y revisión 30 puntos.</p></article>
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 74" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="28"/><path d="M14,45 A 20,20 0 0 1 46,45"/><line x1="30" y1="35" x2="42" y2="20"/><circle cx="30" cy="35" r="3" fill="#C9A24A"/><line x1="30" y1="4" x2="30" y2="10"/></svg></div><h3>Diagnóstico ECU</h3><p>Escáner OBD profesional para inyección electrónica.</p></article>
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 66 70" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="26"/><circle cx="30" cy="35" r="6" fill="#C9A24A"/><circle cx="30" cy="17" r="3" fill="#C9A24A"/><circle cx="30" cy="53" r="3" fill="#C9A24A"/><circle cx="14" cy="26" r="3" fill="#C9A24A"/><circle cx="46" cy="26" r="3" fill="#C9A24A"/><circle cx="14" cy="44" r="3" fill="#C9A24A"/><circle cx="46" cy="44" r="3" fill="#C9A24A"/><path d="M56,22 L62,22 L62,48 L56,48" stroke-width="7"/></svg></div><h3>Frenos y suspensión</h3><p>Discos, pastillas, retenedores y geometría.</p></article>
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 80" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30,0 L30,10 M10,10 C 10,10 50,18 10,26 C 10,26 50,34 10,42 C 10,42 50,50 10,58 C 10,58 50,66 30,66 L30,76"/></svg></div><h3>Motor</h3><p>Reconstrucción, rectificación y sincronización.</p></article>
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 76" aria-hidden="true"><path d="M34,2 L10,42 L28,42 L22,72 L50,32 L30,32 Z" fill="#C9A24A"/></svg></div><h3>Eléctrico</h3><p>Baterías, alternador, instalación y diagnóstico.</p></article>
+      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 60" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="48" height="44" rx="6"/><line x1="4" y1="22" x2="52" y2="22"/><line x1="16" y1="2" x2="16" y2="14"/><line x1="40" y1="2" x2="40" y2="14"/><circle cx="18" cy="34" r="3" fill="#C9A24A"/><circle cx="28" cy="34" r="3" fill="#C9A24A"/><circle cx="38" cy="34" r="3" fill="#C9A24A"/><circle cx="18" cy="44" r="3" fill="#C9A24A"/><circle cx="28" cy="44" r="3" fill="#C9A24A"/></svg></div><h3>Citas en línea</h3><p>Agenda tu visita y recibe alertas preventivas por KM.</p></article>
+    </div>
+  </section>
+
+  <!-- ===== Nosotros ===== -->
+  <section class="section" id="nosotros">
+    <h2 class="gold-gradient">Nosotros</h2>
+    <p class="sub">Más de una década cuidando motociclistas en Colombia.</p>
+    <div class="metal-panel" style="padding:2.5rem;border-radius:14px;max-width:800px;margin:0 auto;text-align:center">
+      <p style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);font-style:italic">
+        "La mala mano se queda fuera del taller."
+      </p>
+      <p style="color:var(--muted);margin-top:1rem">
+        ALFA reúne mecánicos certificados, repuestos originales y un sistema digital
+        que te avisa cuándo tu moto necesita un servicio. Tu tranquilidad rueda con nosotros.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer" id="contacto">
+    <div class="footer-inner">
+      <div>
+        <img src="/logo-alfa.png" alt="ALFA" style="height:80px">
+        <p style="font-family:var(--font-display);font-style:italic;color:var(--gold);margin-top:.75rem">
+          Que no te varé la mala mano
+        </p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li>+57 300 123 4567</li>
+          <li>contacto@alfa-motos.co</li>
+          <li>Cra. 45 #12-34, Bogotá</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="login.html">Iniciar sesión</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Redes</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="y"></span> ALFA Mantenimiento Motocicletas — Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <script type="module" src="./src/scripts/inicio/app.ts"></script>
+</body>
+</html>
