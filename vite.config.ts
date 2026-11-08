@@ -6,6 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, 'index.html'),
+        mantenimiento: resolve(__dirname, 'mantenimiento.html'),
       },
     },
   },
