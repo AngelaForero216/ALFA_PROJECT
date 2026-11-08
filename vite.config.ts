@@ -6,6 +6,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(__dirname, 'index.html'),
+        dashboard: resolve(__dirname, 'dashboard.html'),
+        citas: resolve(__dirname, 'citas.html'),
+        cotizaciones: resolve(__dirname, 'cotizaciones.html'),
+        pagos: resolve(__dirname, 'pagos.html'),
       },
     },
   },
