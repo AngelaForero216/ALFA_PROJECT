@@ -13,7 +13,9 @@ export default defineConfig({
         perfil: resolve(__dirname, 'perfil.html'),
         usuarios: resolve(__dirname, 'usuarios.html'),
         motocicletas: resolve(__dirname, 'motocicletas.html'),
+        talleres: resolve(__dirname, 'talleres.html'),
       },
     },
   },
 });
+
