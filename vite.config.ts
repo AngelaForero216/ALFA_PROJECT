@@ -14,6 +14,7 @@ export default defineConfig({
         usuarios: resolve(__dirname, 'usuarios.html'),
         motocicletas: resolve(__dirname, 'motocicletas.html'),
         talleres: resolve(__dirname, 'talleres.html'),
+        mantenimiento: resolve(__dirname, 'mantenimiento.html'),
       },
     },
   },
