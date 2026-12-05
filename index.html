@@ -1,126 +1,861 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALFA — Mantenimiento de Motocicletas</title>
-  <meta name="description" content="ALFA: red de talleres especializados en mantenimiento de motocicletas. Que no te varé la mala mano.">
-  <link rel="icon" href="/logo-alfa.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./src/styles/main.css">
-</head>
-<body>
-  <!-- ===== Navbar ===== -->
-  <header class="navbar">
-    <div class="navbar-inner">
-      <a href="index.html" class="navbar-logo">
-        <img src="/logo-alfa.png" alt="ALFA">
-        <span class="gold-gradient">ALFA</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-      <a href="login.html" class="btn btn-outline">Iniciar sesión</a>
-    </div>
-  </header>
+﻿<!DOCTYPE html>
 
-  <!-- ===== Hero ===== -->
-  <section class="hero">
-    <img class="hero-moto-bg" src="/fondo-moto.webp" alt="" aria-hidden="true">
-    <h1 class="gold-gradient">ALFA PROJECT</h1>
-    <p class="tagline">Que no te varé la mala mano</p>
-    <p style="max-width:640px;margin:1.5rem auto 0;color:var(--muted)">
-      Red de talleres premium especializados en mantenimiento, diagnóstico y reparación
-      de motocicletas. Tradición artesanal, ingeniería moderna.
-    </p>
-    <div class="cta">
-      <a href="login.html" class="btn btn-gold">Acceder al sistema</a>
-      <a href="#servicios" class="btn btn-outline">Ver servicios</a>
-    </div>
-  </section>
+<html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..900;1,300..900&amp;family=Oswald:wght@200..700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="assets/styles.css?v=login-effects-20261130" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed-dim":"#b9c8de","on-tertiary-fixed-variant":"#39485a","on-surface-variant":"#d1c5b2","on-tertiary-fixed":"#0d1c2d","on-error":"#690005","secondary-container":"#8b1e2d","surface":"#131313","inverse-primary":"#795900","surface-dim":"#131313","outline":"#9a8f7e","error":"#ffb4ab","on-secondary":"#680017","primary-fixed-dim":"#ebc165","tertiary":"#b9c8de","secondary-fixed-dim":"#ffb3b4","on-secondary-fixed":"#40000b","on-surface":"#e5e2e1","surface-variant":"#353534","inverse-on-surface":"#313030","secondary-fixed":"#ffdada","primary-container":"#c9a24a","on-secondary-container":"#ff9da1","primary-fixed":"#ffdf9e","background":"#131313","on-primary-container":"#4f3900","surface-container-low":"#1c1b1b","primary":"#ebc165","surface-container-highest":"#353534","on-primary":"#3f2e00","secondary":"#ffb3b4","error-container":"#93000a","outline-variant":"#4e4637","inverse-surface":"#e5e2e1","tertiary-fixed":"#d4e4fa","surface-container-high":"#2a2a2a","surface-tint":"#ebc165","on-secondary-fixed-variant":"#881c2b","surface-container-lowest":"#0e0e0e","on-tertiary-container":"#303e50","surface-container":"#201f1f","on-primary-fixed":"#261a00","on-tertiary":"#233143","surface-bright":"#393939","on-background":"#e5e2e1","on-primary-fixed-variant":"#5b4300","tertiary-container":"#9aa9be","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-mobile":"0.75rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xl":"2.5rem","gutter":"1.25rem","margin-mobile":"1rem","space-xs":"0.25rem","space-md":"1rem","margin":"2rem"},"fontFamily":{"headline-lg-mobile":["Oswald"],"headline-md":["Oswald"],"body-lg":["Chivo"],"label-md":["Space Mono"],"headline-sm":["Oswald"],"label-sm":["Space Mono"],"headline-lg":["Oswald"],"body-md":["Chivo"],"headline-xl":["Oswald"],"body-sm":["Chivo"],"headline-xl-mobile":["Oswald"],"label-lg":["Space Mono"]},"fontSize":{"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"400"}],"headline-lg":["36px",{"lineHeight":"44px","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["48px",{"lineHeight":"56px","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"700"}]}}}};</script>
+<style>
+@keyframes spin-wheel {0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.wheel-rotating{animation:spin-wheel 8s linear infinite}.wheel-revving{animation:spin-wheel .32s linear infinite!important}
+.tire-tread{background-image:repeating-linear-gradient(45deg,#181818 0,#181818 4px,#0a0a0a 4px,#0a0a0a 10px),repeating-linear-gradient(-45deg,#181818 0,#181818 4px,#0e0e0e 4px,#0e0e0e 10px)}
+.brushed-metal{background:linear-gradient(135deg,#2b2b2b 0%,#1f1f1f 40%,#3a3a3a 50%,#1c1c1c 65%,#292929 100%)}
+.gold-glow{box-shadow:0 0 35px rgba(201,162,74,.45),inset 0 0 15px rgba(235,193,101,.25)}
+.redline-glow{box-shadow:0 0 55px rgba(255,60,60,.75),0 0 25px rgba(235,193,101,.9),inset 0 0 30px rgba(255,60,60,.5)!important}
+#alfa-dashboard{min-height:100vh;background:#0b0b0b;color:#eee;padding-top:80px}
+.alfa-dash{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 80px)}
+.alfa-side{background:#111;border-right:1px solid rgba(201,162,74,.25);padding:20px;position:sticky;top:80px;height:calc(100vh - 80px);overflow-y:auto;overflow-x:hidden;box-sizing:border-box}
+.alfa-side .brand{font-family:Oswald,sans-serif;color:#ebc165;font-size:24px;font-weight:700;letter-spacing:2px;margin-bottom:24px}
+.alfa-nav{display:flex;flex-direction:column;gap:8px}.alfa-nav button{background:#171717;border:1px solid #2b2b2b;color:#d8d1c4;padding:12px;border-radius:8px;text-align:left;cursor:pointer}.alfa-nav button:hover,.alfa-nav button.active{border-color:#c9a24a;color:#ebc165;background:#211d14}
+.alfa-main{padding:28px;max-width:1400px;width:100%;margin:auto;min-width:0;overflow:auto}.alfa-title{font:700 38px/1.1 Oswald,sans-serif;text-transform:uppercase}.alfa-sub{color:#aaa;margin-top:6px}
+.alfa-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:24px 0}.kpi{background:#141414;border:1px solid #292929;border-top:3px solid #c9a24a;padding:18px;border-radius:10px}.kpi .n{font:700 30px Oswald;color:#ebc165}.kpi .l{font:12px 'Space Mono';color:#aaa;text-transform:uppercase}
+.alfa-panel{background:#121212;border:1px solid #292929;border-radius:12px;padding:20px;margin-bottom:18px}.alfa-panel h3{font:700 20px Oswald;color:#ebc165;text-transform:uppercase;margin:0 0 14px}.alfa-table{width:100%;border-collapse:collapse}.alfa-table th,.alfa-table td{padding:11px;border-bottom:1px solid #252525;text-align:left}.alfa-table th{color:#c9a24a;font:700 11px 'Space Mono';text-transform:uppercase}.pill{display:inline-block;padding:4px 8px;border-radius:99px;font:10px 'Space Mono';background:#262018;color:#ebc165}.role-motero{color:#ff6b7b}.role-taller{color:#38bdf8}.role-admin{color:#ebc165}
+.alfa-actions{display:flex;gap:10px;flex-wrap:wrap}.alfa-btn{border:1px solid #c9a24a;background:#c9a24a;color:#16120a;padding:10px 14px;border-radius:7px;font:700 12px 'Space Mono';cursor:pointer}.alfa-btn.ghost{background:transparent;color:#ebc165}.alfa-btn.red{border-color:#b81424;background:#651316;color:#ffdada}.alfa-btn.blue{border-color:#38bdf8;background:#0e2835;color:#b9eaff}
+.alfa-modal{position:fixed;inset:0;background:rgba(0,0,0,.86);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}.alfa-modal.open{display:flex}.alfa-card{width:min(760px,96vw);background:#111;border:1px solid rgba(201,162,74,.5);border-radius:14px;box-shadow:0 25px 80px #000;padding:24px;position:relative}.alfa-close{position:absolute;right:14px;top:12px;background:#1b1b1b;color:#bbb;border:1px solid #333;border-radius:6px;padding:6px;cursor:pointer}.alfa-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.alfa-form label{font:10px 'Space Mono';text-transform:uppercase;color:#aaa}.alfa-form input,.alfa-form select{width:100%;box-sizing:border-box;background:#080808;color:#eee;border:1px solid #333;border-radius:7px;padding:11px;margin-top:5px}.full{grid-column:1/-1}
+.gps-results{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.shop-card{background:#171717;border:1px solid #2c2c2c;border-left:3px solid #38bdf8;border-radius:9px;padding:14px}.shop-card strong{font:700 17px Oswald}.shop-card small{display:block;color:#aaa;margin:5px 0 12px}
+.game-shell{background:#0d0d0d;border:1px solid #302c23;border-radius:14px;padding:18px}.game-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.game-levels{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.level-btn{border:1px solid #3b3529;background:#181611;color:#c9b78b;padding:8px 10px;border-radius:7px;cursor:pointer}.level-btn.active{border-color:#ebc165;color:#ebc165}.game-board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}.station{min-height:250px;background:#121212;border:1px solid #333;border-radius:12px;padding:12px}.station h4{font:700 15px Oswald;color:#ebc165;text-transform:uppercase}.item-stack{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.game-item{width:76px;height:76px;border-radius:12px;border:1px solid #51452d;background:#201c13;display:flex;align-items:center;justify-content:center;font-size:38px;cursor:pointer;transition:.15s}.game-item:hover{transform:translateY(-3px);border-color:#ebc165}.game-item.selected{outline:2px solid #ebc165;box-shadow:0 0 15px rgba(235,193,101,.35)}.drop-target{border:1px dashed #555;min-height:95px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#777;margin-top:12px}
+@media(max-width:900px){.alfa-dash{grid-template-columns:1fr}.alfa-side{position:relative;top:0;height:auto}.alfa-grid{grid-template-columns:repeat(2,1fr)}.gps-results{grid-template-columns:1fr}.game-board{grid-template-columns:1fr}.alfa-form{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</link><style id="alfa-login-fix-style">
+/* ALFA LOGIN — motorcycle wheel */
+.moto-wheel-wrap{position:relative;width:350px;height:350px;max-width:82vw;max-height:82vw;border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 24px rgba(0,0,0,.9));transition:filter .35s ease,transform .35s ease}
+.moto-wheel-shadow{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,#090909 0 62%,#050505 63% 100%);box-shadow:inset 0 0 25px #000,0 0 0 2px #222,0 0 35px rgba(0,0,0,.95)}
+.moto-wheel-rotor{position:absolute;inset:15px;border-radius:50%;transform-origin:center;animation:spin-wheel 8s linear infinite;will-change:transform}
+.moto-wheel-rotor.wheel-revving{animation:spin-wheel .32s linear infinite!important}
+.moto-wheel-rotor.wheel-rotating{animation:spin-wheel 8s linear infinite!important}
+.moto-tire-tread{position:absolute;inset:-1px;border-radius:50%;border:24px solid #090909;box-shadow:inset 0 0 0 2px #292929,inset 0 0 16px #000,0 0 0 2px #111}
+.moto-tire-tread:before{content:"";position:absolute;inset:-19px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 5deg,rgba(255,255,255,.08) 5deg 6deg,transparent 6deg 10deg);mask:radial-gradient(circle,transparent 0 80%,#000 81%)}
+.moto-rim-outer{position:absolute;inset:35px;border-radius:50%;border:7px solid #b8b8b8;background:radial-gradient(circle,#252525 0 58%,#101010 59% 100%);box-shadow:0 0 0 2px #555,inset 0 0 15px #000}
+.moto-rim-inner{position:absolute;inset:53px;border-radius:50%;border:3px solid #c9a24a;box-shadow:0 0 10px rgba(201,162,74,.25),inset 0 0 12px #000}
+.moto-spokes{position:absolute;inset:55px;border-radius:50%}
+.moto-spokes i{position:absolute;left:50%;top:50%;width:5px;height:47%;transform-origin:50% 100%;background:linear-gradient(#ddd,#777 45%,#222);border-radius:8px;box-shadow:0 0 2px #000}
+.moto-spokes i:nth-child(1){transform:translate(-50%,-100%) rotate(0deg)}.moto-spokes i:nth-child(2){transform:translate(-50%,-100%) rotate(36deg)}.moto-spokes i:nth-child(3){transform:translate(-50%,-100%) rotate(72deg)}.moto-spokes i:nth-child(4){transform:translate(-50%,-100%) rotate(108deg)}.moto-spokes i:nth-child(5){transform:translate(-50%,-100%) rotate(144deg)}.moto-spokes i:nth-child(6){transform:translate(-50%,-100%) rotate(180deg)}.moto-spokes i:nth-child(7){transform:translate(-50%,-100%) rotate(216deg)}.moto-spokes i:nth-child(8){transform:translate(-50%,-100%) rotate(252deg)}.moto-spokes i:nth-child(9){transform:translate(-50%,-100%) rotate(288deg)}.moto-spokes i:nth-child(10){transform:translate(-50%,-100%) rotate(324deg)}
+.moto-disc{position:absolute;inset:83px;border-radius:50%;border:5px solid #aaa;background:repeating-conic-gradient(#777 0deg 2deg,transparent 2deg 15deg);box-shadow:inset 0 0 12px #222,0 0 4px #000}
+.disc-hole{position:absolute;width:8px;height:8px;border-radius:50%;background:#171717;border:1px solid #bbb;left:50%;top:50%;transform-origin:50% 50%;}.disc-hole:nth-child(1){transform:translate(-50%,-50%) translateY(-30px)}.disc-hole:nth-child(2){transform:translate(-50%,-50%) rotate(45deg) translateY(-30px)}.disc-hole:nth-child(3){transform:translate(-50%,-50%) rotate(90deg) translateY(-30px)}.disc-hole:nth-child(4){transform:translate(-50%,-50%) rotate(135deg) translateY(-30px)}.disc-hole:nth-child(5){transform:translate(-50%,-50%) rotate(180deg) translateY(-30px)}.disc-hole:nth-child(6){transform:translate(-50%,-50%) rotate(225deg) translateY(-30px)}.disc-hole:nth-child(7){transform:translate(-50%,-50%) rotate(270deg) translateY(-30px)}.disc-hole:nth-child(8){transform:translate(-50%,-50%) rotate(315deg) translateY(-30px)}
+.moto-caliper{position:absolute;right:29px;top:91px;width:34px;height:95px;border-radius:8px 5px 5px 8px;background:linear-gradient(90deg,#d51b2a,#8a0915 65%,#3b0005);border:2px solid #ff5360;z-index:8;box-shadow:0 0 15px rgba(225,29,72,.7);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;font:800 7px Arial;writing-mode:vertical-rl}.moto-caliper b{width:6px;height:6px;border-radius:50%;background:#eee;box-shadow:0 0 5px #fff}
+.moto-hub{position:absolute;z-index:12;width:205px;height:205px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#282828,#090909 65%);border:2px solid #c9a24a;box-shadow:0 0 25px rgba(0,0,0,.98),inset 0 0 22px rgba(201,162,74,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.moto-hub-badge{display:flex;align-items:center;gap:5px;border:1px solid rgba(201,162,74,.35);background:#050505;border-radius:20px;padding:3px 7px;color:#c9a24a;font:700 9px monospace;margin-bottom:7px}.moto-led{width:7px;height:7px;border-radius:50%;background:#c9a24a;box-shadow:0 0 8px #c9a24a;animation:pulse-led 1s infinite}.moto-login-fields{width:100%;display:flex;flex-direction:column;gap:5px}.moto-field-icon{position:absolute;left:7px;top:50%;transform:translateY(-50%);font-size:14px;color:#c9a24a;pointer-events:none}.moto-input{width:100%;box-sizing:border-box;background:#050505;color:#eee;border:1px solid rgba(201,162,74,.45);border-radius:6px;padding:6px 25px 6px 26px;font:10px monospace;outline:none}.moto-input:focus{border-color:#ebc165;box-shadow:0 0 8px rgba(235,193,101,.25)}.moto-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);background:none;border:0;color:#777;cursor:pointer}.moto-forgot{background:none;border:0;color:#888;font:9px monospace;text-decoration:underline;cursor:pointer;margin-top:4px}.moto-enter{margin-top:6px;width:88%;padding:8px;border:1px solid #fff8;border-radius:7px;background:linear-gradient(90deg,#b68d2c,#ebc165,#b68d2c);color:#111;font:900 12px Arial;letter-spacing:1px;display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;box-shadow:0 0 16px rgba(201,162,74,.45);transition:.2s}.moto-enter:hover{box-shadow:0 0 28px rgba(235,193,101,.8);transform:scale(1.02)}
+@keyframes pulse-led{50%{opacity:.35;transform:scale(.75)}}
+@keyframes alfa-rev-glow{0%,100%{filter:drop-shadow(0 0 18px rgba(201,162,74,.45)) drop-shadow(0 0 4px rgba(255,255,255,.15));}50%{filter:drop-shadow(0 0 42px rgba(255,70,70,.95)) drop-shadow(0 0 18px rgba(235,193,101,.9));}}
+.moto-wheel-wrap.revving-high{animation:alfa-rev-glow .22s ease-in-out infinite;}
+.moto-wheel-rotor.wheel-revving{will-change:transform;transform-origin:50% 50%;}
+.moto-wheel-wrap.revving-high::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,70,70,.72);box-shadow:0 0 24px rgba(255,60,60,.8),inset 0 0 18px rgba(255,60,60,.25);pointer-events:none;}
 
-  <!-- ===== Carrusel ===== -->
-  <section class="carousel" aria-label="Galería">
-    <div class="carousel-track">
-      <div class="carousel-card"><div class="img-ph"><img src="/img/diagnostico-ecu.jpg" alt="Diagnóstico ECU" loading="lazy"></div><h4>Diagnóstico ECU</h4><p>Escaneo computarizado completo del sistema.</p></div>
-      <div class="carousel-card"><div class="img-ph"><img src="/img/reparacion-motor.jpg" alt="Reparación de motor" loading="lazy"></div><h4>Reparación de motor</h4><p>Mano de obra certificada con repuestos originales.</p></div>
-      <div class="carousel-card"><div class="img-ph"><img src="/img/sistema-frenos.jpg" alt="Sistema de frenos" loading="lazy"></div><h4>Sistema de frenos</h4><p>Pastillas, discos y revisión hidráulica.</p></div>
-      <div class="carousel-card"><div class="img-ph"><img src="/img/suspension.jpg" alt="Suspensión" loading="lazy"></div><h4>Suspensión</h4><p>Ajuste, retenedores y geometría.</p></div>
-      <div class="carousel-card"><div class="img-ph"><img src="/img/sistema-electrico.jpg" alt="Sistema eléctrico" loading="lazy"></div><h4>Sistema eléctrico</h4><p>Revisión integral, baterías y alternador.</p></div>
-    </div>
-  </section>
-
-  <!-- ===== Servicios ===== -->
-  <section class="section" id="servicios">
-    <h2 class="gold-gradient">Nuestros servicios</h2>
-    <p class="sub">Todo lo que tu moto necesita, bajo un solo techo.</p>
-    <div class="grid">
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 70" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="16"/><circle cx="30" cy="35" r="5" fill="#C9A24A"/><line x1="30" y1="7" x2="30" y2="17"/><line x1="30" y1="53" x2="30" y2="63"/><line x1="2" y1="35" x2="12" y2="35"/><line x1="48" y1="35" x2="58" y2="35"/><line x1="10" y1="15" x2="17" y2="22"/><line x1="43" y1="48" x2="50" y2="55"/><line x1="50" y1="15" x2="43" y2="22"/><line x1="17" y1="48" x2="10" y2="55"/></svg></div><h3>Mantenimiento preventivo</h3><p>Aceite sintético, filtros y revisión 30 puntos.</p></article>
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 74" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="28"/><path d="M14,45 A 20,20 0 0 1 46,45"/><line x1="30" y1="35" x2="42" y2="20"/><circle cx="30" cy="35" r="3" fill="#C9A24A"/><line x1="30" y1="4" x2="30" y2="10"/></svg></div><h3>Diagnóstico ECU</h3><p>Escáner OBD profesional para inyección electrónica.</p></article>
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 66 70" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="30" cy="35" r="26"/><circle cx="30" cy="35" r="6" fill="#C9A24A"/><circle cx="30" cy="17" r="3" fill="#C9A24A"/><circle cx="30" cy="53" r="3" fill="#C9A24A"/><circle cx="14" cy="26" r="3" fill="#C9A24A"/><circle cx="46" cy="26" r="3" fill="#C9A24A"/><circle cx="14" cy="44" r="3" fill="#C9A24A"/><circle cx="46" cy="44" r="3" fill="#C9A24A"/><path d="M56,22 L62,22 L62,48 L56,48" stroke-width="7"/></svg></div><h3>Frenos y suspensión</h3><p>Discos, pastillas, retenedores y geometría.</p></article>
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 80" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30,0 L30,10 M10,10 C 10,10 50,18 10,26 C 10,26 50,34 10,42 C 10,42 50,50 10,58 C 10,58 50,66 30,66 L30,76"/></svg></div><h3>Motor</h3><p>Reconstrucción, rectificación y sincronización.</p></article>
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 76" aria-hidden="true"><path d="M34,2 L10,42 L28,42 L22,72 L50,32 L30,32 Z" fill="#C9A24A"/></svg></div><h3>Eléctrico</h3><p>Baterías, alternador, instalación y diagnóstico.</p></article>
-      <article class="service-card metal-panel"><div class="svc-icon"><svg viewBox="0 0 60 60" fill="none" stroke="#C9A24A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="48" height="44" rx="6"/><line x1="4" y1="22" x2="52" y2="22"/><line x1="16" y1="2" x2="16" y2="14"/><line x1="40" y1="2" x2="40" y2="14"/><circle cx="18" cy="34" r="3" fill="#C9A24A"/><circle cx="28" cy="34" r="3" fill="#C9A24A"/><circle cx="38" cy="34" r="3" fill="#C9A24A"/><circle cx="18" cy="44" r="3" fill="#C9A24A"/><circle cx="28" cy="44" r="3" fill="#C9A24A"/></svg></div><h3>Citas en línea</h3><p>Agenda tu visita y recibe alertas preventivas por KM.</p></article>
-    </div>
-  </section>
-
-  <!-- ===== Nosotros ===== -->
-  <section class="section" id="nosotros">
-    <h2 class="gold-gradient">Nosotros</h2>
-    <p class="sub">Más de una década cuidando motociclistas en Colombia.</p>
-    <div class="metal-panel" style="padding:2.5rem;border-radius:14px;max-width:800px;margin:0 auto;text-align:center">
-      <p style="font-family:var(--font-display);font-size:1.4rem;color:var(--gold);font-style:italic">
-        "La mala mano se queda fuera del taller."
+/* profile glow */
+#modalWindow.profile-admin{border-color:#c9a24a;box-shadow:0 0 42px rgba(201,162,74,.62),inset 0 0 22px rgba(201,162,74,.12)}#modalWindow.profile-admin .moto-hub{border-color:#c9a24a;box-shadow:0 0 34px rgba(201,162,74,.55),inset 0 0 22px rgba(201,162,74,.28)}
+#modalWindow.profile-motero{border-color:#e11d48;box-shadow:0 0 42px rgba(225,29,72,.62),inset 0 0 22px rgba(225,29,72,.12)}#modalWindow.profile-motero .moto-hub{border-color:#e11d48;box-shadow:0 0 34px rgba(225,29,72,.55),inset 0 0 22px rgba(225,29,72,.28)}#modalWindow.profile-motero .moto-hub-badge{color:#ff557a;border-color:#e11d48}.profile-motero .moto-led{background:#e11d48;box-shadow:0 0 9px #e11d48}
+#modalWindow.profile-taller{border-color:#38bdf8;box-shadow:0 0 42px rgba(56,189,248,.62),inset 0 0 22px rgba(56,189,248,.12)}#modalWindow.profile-taller .moto-hub{border-color:#38bdf8;box-shadow:0 0 34px rgba(56,189,248,.55),inset 0 0 22px rgba(56,189,248,.28)}#modalWindow.profile-taller .moto-hub-badge{color:#38bdf8;border-color:#38bdf8}.profile-taller .moto-led{background:#38bdf8;box-shadow:0 0 9px #38bdf8}
+.profile-selected{transform:translateX(3px);box-shadow:0 0 18px var(--profile-glow)!important;border-color:var(--profile-color)!important}
+.login-role-glow{transition:box-shadow .25s ease,filter .25s ease}.profile-admin .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(201,162,74,.62),inset 0 0 10px rgba(235,193,101,.5)}.profile-motero .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(225,29,72,.68),inset 0 0 10px rgba(255,85,122,.5)}.profile-taller .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(56,189,248,.68),inset 0 0 10px rgba(125,211,252,.5)}.profile-admin .moto-rim-inner{border-color:#c9a24a;box-shadow:0 0 13px rgba(201,162,74,.55),inset 0 0 12px #000}.profile-motero .moto-rim-inner{border-color:#e11d48;box-shadow:0 0 13px rgba(225,29,72,.65),inset 0 0 12px #000}.profile-taller .moto-rim-inner{border-color:#38bdf8;box-shadow:0 0 13px rgba(56,189,248,.65),inset 0 0 12px #000}
+@media(max-width:640px){.moto-wheel-wrap{width:290px;height:290px}.moto-hub{width:174px;height:174px}.moto-disc{inset:68px}.moto-spokes{inset:48px}.moto-rim-outer{inset:29px}.moto-rim-inner{inset:44px}.moto-caliper{right:22px;top:72px;transform:scale(.85)}}
+</style></head><body class="bg-background font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.85)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="relative flex items-center justify-center"><div class="absolute inset-0 bg-primary/20 blur-md rounded-full"></div><img alt="Logo ALFA" class="relative h-10 w-auto max-w-[150px] object-contain drop-shadow-[0_0_8px_rgba(201,162,74,0.4)]" src="assets/images/alfa-logo.png"/></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]"><a aria-current="page" class="uppercase tracking-wider transition-colors duration-150 text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]" data-path="inicio" href="#">Inicio</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="noticias" href="#">Noticias</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="taller" href="#">Taller</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="marcas-aliadas" href="#">Marcas Aliadas</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="comunidad" href="#">Comunidad</a></nav><div class="flex items-center gap-space-md"><a id="headerLoginBtn" class="group relative inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary-container text-on-primary-container hover:bg-primary font-headline-sm text-label-md uppercase tracking-wider rounded transition-all duration-150 shadow-[0_0_12px_rgba(201,162,74,0.3)] hover:shadow-[0_0_20px_rgba(235,193,101,0.6)] border-t border-primary-fixed" data-path="login" href="#" onclick="event.preventDefault();openLoginModal();"><span class="material-symbols-outlined text-[18px] text-on-primary-container">speed</span><span>Ingresar</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+<!-- AMBIENT WORKSHOP BACKLIGHT ACCENT -->
+<div class="relative w-full overflow-hidden">
+<div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-primary/10 via-secondary-container/10 to-transparent blur-[120px] pointer-events-none"></div>
+<!-- 1. HERO SECTION ("BIENVENIDA MOTER@") -->
+<section class="relative w-full px-gutter py-space-xl lg:py-24 max-w-7xl mx-auto flex flex-col items-center text-center">
+<!-- PADDOCK SPECIFICATION CHIP -->
+<div class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-high shadow-md mb-space-lg">
+</div>
+<!-- PRIMARY HEADLINE -->
+<h1 class="font-headline-xl text-headline-xl lg:text-[62px] lg:leading-[68px] uppercase tracking-tight text-on-surface max-w-5xl">
+        POTENCIA, PRECISIÓN Y CONTROL PARA TU <span class="text-primary underline decoration-primary-container/40 underline-offset-8">MOTOCICLETA</span>
+</h1>
+<!-- SUBTITLE -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-space-md leading-relaxed">
+        Ingeniería de vanguardia, diagnóstico computarizado y telemetría de pista para motocicletas de alto cilindraje y uso rudo. Bienvenido al ecosistema oficial ALFA.
       </p>
-      <p style="color:var(--muted);margin-top:1rem">
-        ALFA reúne mecánicos certificados, repuestos originales y un sistema digital
-        que te avisa cuándo tu moto necesita un servicio. Tu tranquilidad rueda con nosotros.
+<!-- CTA CLUSTER -->
+<div class="flex flex-wrap items-center justify-center gap-space-md mt-space-xl">
+<a class="group relative inline-flex items-center gap-space-sm px-space-xl py- space-md py-3.5 bg-primary-container text-on-primary-container hover:bg-primary font-headline-sm text-headline-sm uppercase tracking-wider rounded shadow-xl transition-all duration-200" href="#agendar">
+<span class="material-symbols-outlined text-[20px] transition-transform group-hover:rotate-45">construction</span>
+<span>Agendar Mantenimiento</span>
+</a>
+<button class="inline-flex items-center gap-space-sm px-space-xl py-3.5 bg-surface-container-high text-on-surface hover:bg-surface-bright font-headline-sm text-headline-sm uppercase tracking-wider rounded shadow-md transition-all duration-200" id="open-diagnostic-btn">
+<span class="material-symbols-outlined text-primary text-[20px]">monitor_heart</span>
+<span>Ver Diagnóstico en Vivo</span>
+</button>
+</div>
+<!-- METRIC HUD COUNTERS (GAUGE SLATES) -->
+<div class="w-full grid grid-cols-2 lg:grid-cols-4 gap-space-md mt-space-xl">
+<!-- Metric 1 -->
+<div class="relative bg-surface-container-high p-space-lg rounded shadow-lg flex flex-col items-center justify-center group overflow-hidden">
+<div class="absolute top-2 left-2 flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[14px] text-primary">circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TEL-01</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-primary tracking-tight mt-space-xs group-hover:scale-105 transition-transform duration-200">
+            +500
+          </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant text-center mt-space-xs">
+            Mantenimientos Auditados
+          </div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full w-[94%]"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="relative bg-surface-container-high p-space-lg rounded shadow-lg flex flex-col items-center justify-center group overflow-hidden">
+<div class="absolute top-2 left-2 flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[14px] text-primary">circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SAT-02</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-on-surface tracking-tight mt-space-xs group-hover:scale-105 transition-transform duration-200">
+            99.2%
+          </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant text-center mt-space-xs">
+            Índice de Satisfacción
+          </div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full w-[99.2%]"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="relative bg-surface-container-high p-space-lg rounded shadow-lg flex flex-col items-center justify-center group overflow-hidden">
+<div class="absolute top-2 left-2 flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[14px] text-primary">circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">USR-03</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-primary tracking-tight mt-space-xs group-hover:scale-105 transition-transform duration-200">
+            180
+          </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant text-center mt-space-xs">
+            Usuarios ALFA PLUS
+          </div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full w-[82%]"></div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="relative bg-surface-container-high p-space-lg rounded shadow-lg flex flex-col items-center justify-center group overflow-hidden">
+<div class="absolute top-2 left-2 flex items-center gap-1 opacity-40">
+<span class="material-symbols-outlined text-[14px] text-secondary">circle</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">OPS-04</span>
+</div>
+<div class="font-headline-xl text-headline-xl text-secondary-fixed-dim tracking-tight mt-space-xs group-hover:scale-105 transition-transform duration-200">
+            24/7
+          </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant text-center mt-space-xs">
+            Monitoreo Telemétrico
+          </div>
+<div class="w-full bg-surface-container-lowest h-1.5 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-secondary-container h-full w-full animate-pulse"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- LIVE TELEMETRY MODAL / OVERLAY PANEL (EXPANDABLE) -->
+<div class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-space-md" id="diagnostic-panel">
+<div class="bg-surface-container-high w-full max-w-3xl rounded-xl p-space-xl shadow-2xl relative">
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[28px]">vital_signs</span>
+<div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">CAN-BUS TELEMETRY LIVE FEED</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant">SENSOR HUB ACTIVE // PROTOCOLO SAE J1939</p>
+</div>
+</div>
+<button class="p-space-xs text-on-surface-variant hover:text-on-surface rounded bg-surface-container-highest" id="close-diagnostic-btn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-md">
+<div class="bg-surface-container p-space-md rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Presión Rueda Trasera</span>
+<div class="font-headline-lg text-headline-lg text-primary mt-space-xs">36.2 <span class="text-sm font-label-md">PSI</span></div>
+<div class="font-label-sm text-label-sm text-tertiary mt-1">STATUS: NOMINAL (TEMP 48°C)</div>
+</div>
+<div class="bg-surface-container p-space-md rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Lambda O2 Mezcla</span>
+<div class="font-headline-lg text-headline-lg text-on-surface mt-space-xs">0.92 <span class="text-sm font-label-md">λ</span></div>
+<div class="font-label-sm text-label-sm text-primary mt-1">MAP: STAGE 2 RACE DYNAMICS</div>
+</div>
+<div class="bg-surface-container p-space-md rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Temperatura Aceite</span>
+<div class="font-headline-lg text-headline-lg text-secondary mt-space-xs">104 <span class="text-sm font-label-md">°C</span></div>
+<div class="font-label-sm text-label-sm text-on-secondary-container mt-1">RANGO ÓPTIMO ESTABLE</div>
+</div>
+</div>
+<div class="mt-space-lg bg-surface-container-lowest p-space-md rounded">
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mb-2">
+<span>CURVA DE PAR MOTOR (TORQUE Nm vs RPM)</span>
+<span class="text-primary font-mono">PEAK: 124.8 Nm @ 8,750 RPM</span>
+</div>
+<svg class="w-full h-32 text-primary" fill="none" viewbox="0 0 500 120">
+<path d="M 0 100 Q 120 90, 200 60 T 350 20 T 450 35 L 500 70" stroke="currentColor" stroke-linecap="round" stroke-width="3"></path>
+<path d="M 0 100 Q 120 90, 200 60 T 350 20 T 450 35 L 500 70 L 500 120 L 0 120 Z" fill="currentColor" fill-opacity="0.1"></path>
+<line stroke="#8b1e2d" stroke-dasharray="4" stroke-width="1.5" x1="350" x2="350" y1="0" y2="120"></line>
+<circle cx="350" cy="20" fill="#c9a24a" r="4"></circle>
+</svg>
+</div>
+</div>
+</div>
+</div>
+<!-- 2. INFINITE TICKER / ALLIANCE BRANDS MARQUEE -->
+<section class="w-full bg-surface-container-lowest py-space-md shadow-inner overflow-hidden">
+<div class="max-w-7xl mx-auto px-gutter mb-space-xs flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Homologaciones Técnicas &amp; Marcas Oficiales</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono hidden sm:inline">ALFA ALLIANCE NETWORK</span>
+</div>
+<!-- Continuous Marquee Track -->
+<div class="relative w-full overflow-hidden flex items-center">
+<div class="flex gap-space-xl whitespace-nowrap animate-[marquee_25s_linear_infinite] py-space-sm items-center opacity-70 hover:opacity-100 transition-opacity">
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">YAMAHA FACTORY</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">HONDA RACING</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">KTM READY TO RACE</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">SUZUKI PERFORMANCE</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">BMW MOTORRAD</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">MOTUL 300V</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">BREMBO RACING</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">MICHELIN POWER</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">AKRAPOVIČ EXHAUST</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">ÖHLINS SUSPENSION</span>
+<span class="text-primary/40">•</span>
+<span class="font-headline-md text-headline-md tracking-wider text-on-surface hover:text-primary transition-colors cursor-default">BAJAJ MOTOR</span>
+</div>
+</div>
+</section>
+<!-- 3. SECCIÓN DE NOTICIAS Y TIPS ("ALFA NEWS & TIPS") -->
+<section class="w-full px-gutter py-space-xl max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">newspaper</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">MANUAL TÉCNICO &amp; BITÁCORAS DE BOXES</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">ALFA News &amp; Tips</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        Criterios de inspección aeroespacial aplicados al rodaje diario y la pista. Protocolos validados por mecánicos en jefe.
       </p>
-    </div>
-  </section>
-
-  <!-- ===== Footer ===== -->
-  <footer class="footer" id="contacto">
-    <div class="footer-inner">
-      <div>
-        <img src="/logo-alfa.png" alt="ALFA" style="height:80px">
-        <p style="font-family:var(--font-display);font-style:italic;color:var(--gold);margin-top:.75rem">
-          Que no te varé la mala mano
+</div>
+<!-- 3-CARD TECHNICAL ARTICLES GRID -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg">
+<!-- Article 1 -->
+<article class="bg-surface-container-high rounded flex flex-col overflow-hidden shadow-lg group hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full h-52 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-detail close-up of a high-performance motorcycle drive chain and rear sprocket coated with specialized Teflon gold lubricant. Industrial dark workshop ambient with dramatic directional rim light reflecting on brushed metal links, cast iron components, and workshop tool racks in soft focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFPd2yc30l4DLb3DDRZLjJKuIPAf6FB7ZOQfWc9542oB43dRbw30yhJLPA5I1Hx2sqix4JrNS1jdKZQBDmjBLzXIhcskiTr_Pg8AIvSAWEFjd5BDx6ojQ4M7465OPt4K83RsxvmLnPUgvkPtYXGjycWVeLpfdo3RnSLwVMVfmZK36iuwjN2IbWZrBA2hGh4VG4BnYG402hUkceICHKBrv_9QDf0NouTwZ2Z9cQ30D6imEO-N7jzOZK"/>
+<div class="absolute top-space-sm left-space-sm">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur text-primary font-label-sm text-label-sm uppercase tracking-wider rounded">
+              MECÁNICA PREVENTIVA
+            </span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-space-sm py-0.5 bg-black/80 font-label-sm text-label-sm text-on-surface rounded font-mono">
+            4 MIN LECTURA
+          </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">person_check</span>
+<span>Ing. Marco Aurelio (Box Chief)</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface leading-snug group-hover:text-primary transition-colors">
+            Mantenimiento preventivo de cadena en temporada de lluvia
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm flex-1 leading-relaxed">
+            Consejos de calibración de holgura (slack de 25-35mm), desengrase profundo con queroseno desodorizado y aplicación de lubricantes sintéticos con teflón PTFE de alta adherencia.
+          </p>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between bg-surface-container/60 -mx-space-lg -mb-space-lg px-space-lg py-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DOC ID: TIP-0482</span>
+<a class="inline-flex items-center gap-1 font-headline-sm text-label-md uppercase text-primary hover:text-primary-fixed tracking-wider" href="#">
+<span>Leer Artículo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="bg-surface-container-high rounded flex flex-col overflow-hidden shadow-lg group hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full h-52 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Technical macro photography of a motorcycle ventilated ABS brake caliper and perforated stainless steel brake disc. Red Brembo caliper accents with micro-wear gauge calipers measuring friction material depth in a luxury high-tech motorcycle laboratory." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5qboCmlCOTZ5RtHMiPBoJvLmG6xuliYDhyQk8PnjmWW0koJmMtinvZnPSVIxEEnSkof5GXW43EAGl3ovp8LxNFKNBx7iJNjQ4G2SE517yGqfoKRPmm7yxt289Jq8U4vDlbViE4P0ImPePhD6qtcaNbzfDzuk8rLZykHODuDYi0je2jwfF9vpY3ggoKMtCmkPQ171CHP80KJLHJatIbLgJ0E_xQPatIznPnkaV1yTvF8v1geoStrkm"/>
+<div class="absolute top-space-sm left-space-sm">
+<span class="px-space-sm py-1 bg-secondary-container text-secondary-fixed font-label-sm text-label-sm uppercase tracking-wider rounded">
+              SEGURIDAD &amp; FRENADO
+            </span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-space-sm py-0.5 bg-black/80 font-label-sm text-label-sm text-on-surface rounded font-mono">
+            6 MIN LECTURA
+          </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">person_check</span>
+<span>Tec. Damián Vega (Telemetría)</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface leading-snug group-hover:text-primary transition-colors">
+            Cómo detectar el desgaste de tus pastillas de freno ABS
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm flex-1 leading-relaxed">
+            Medición de espesor remanente con calibrador Vernier, diagnóstico de vitrificación por calor excesivo, inspección de rotores flotantes y protocolo de purga con líquido DOT 5.1 racing.
+          </p>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between bg-surface-container/60 -mx-space-lg -mb-space-lg px-space-lg py-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DOC ID: TIP-0483</span>
+<a class="inline-flex items-center gap-1 font-headline-sm text-label-md uppercase text-primary hover:text-primary-fixed tracking-wider" href="#">
+<span>Leer Artículo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="bg-surface-container-high rounded flex flex-col overflow-hidden shadow-lg group hover:-translate-y-1 transition-all duration-300">
+<div class="relative w-full h-52 overflow-hidden bg-surface-container-lowest">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Cutaway mechanical presentation of a motorcycle high-displacement engine block showing synthetic amber motor oil circulating through cylinder walls, titanium valvetrain, and multiplate wet clutch assembly in a pristine clinical dark atelier setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCW-DTDFYdKV8yc_0gGdjLqPcmqKXlKxdAURX5aXsHvFGu0hvFAvhB_WzKx8XNyyBYddwDhKf0Hb4DlBz_e7cH8t8PGYc9mZdAYN3WIjbTDX3v3rcuzklnSibZrpEXXFUMTfYDAgsoPGEZIZdx95Rj-7iBQjGhMtlmkBtW7i4mlErFVJ0qcLON3GzPrWYJyNQTrDQohuq0WOSGAVyk4dMkhF2iRSCIj8bWv5VGu1xwlzzfWDIY6OS4k"/>
+<div class="absolute top-space-sm left-space-sm">
+<span class="px-space-sm py-1 bg-surface-container-lowest/90 backdrop-blur text-primary-fixed-dim font-label-sm text-label-sm uppercase tracking-wider rounded">
+              ALTO RENDIMIENTO
+            </span>
+</div>
+<div class="absolute bottom-space-sm right-space-sm px-space-sm py-0.5 bg-black/80 font-label-sm text-label-sm text-on-surface rounded font-mono">
+            5 MIN LECTURA
+          </div>
+</div>
+<div class="p-space-lg flex flex-col flex-1">
+<div class="flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface-variant mb-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">person_check</span>
+<span>Dra. Elena Ramos (Tribología)</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface leading-snug group-hover:text-primary transition-colors">
+            Beneficios del aceite sintético en motores de alto cilindraje
+          </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-sm flex-1 leading-relaxed">
+            Comportamiento del índice de viscosidad HTHS a más de 12,000 RPM, reducción de fricción en embrague multidisco bañado en aceite y estabilidad térmica anti-cizallamiento bajo carga extrema.
+          </p>
+<div class="mt-space-lg pt-space-sm flex items-center justify-between bg-surface-container/60 -mx-space-lg -mb-space-lg px-space-lg py-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DOC ID: TIP-0484</span>
+<a class="inline-flex items-center gap-1 font-headline-sm text-label-md uppercase text-primary hover:text-primary-fixed tracking-wider" href="#">
+<span>Leer Artículo</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 4. GALERÍA "TÉCNICOS EN ACCIÓN" (MOSAICO ESTRUCTURADO DE BAHÍAS TÉCNICAS) -->
+<section class="w-full px-gutter py-space-xl bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">precision_manufacturing</span>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary">INFRAESTRUCTURA DE TALLER CLASE MUNDIAL</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg uppercase text-on-surface tracking-tight">Técnicos en Acción: Bahías Especializadas</h2>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">ESTADO DE BAHÍAS:</span>
+<span class="px-space-sm py-0.5 rounded bg-surface-container-highest text-primary font-mono text-label-sm">4 ACTIVAS / 0 EN ESPERA</span>
+</div>
+</div>
+<!-- ASYMMETRIC BENTO MOSAIC -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-md">
+<!-- Bay 1 (Large - 7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-high rounded overflow-hidden shadow-xl flex flex-col group relative">
+<div class="relative h-72 sm:h-80 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="High-tech master motorcycle technician in carbon fiber protective gear calibrating an ECU fuel injection map on a ruggedized military laptop connected to an exposed superbike engine. Clean atmospheric lighting with neon gold accents and diagnostics monitors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPtqguKQIQyKEuM3IHyO3ji4Vh4FoulKZg4GlFjNTs8jBzC791MdMPyYI1migDUYJFIuvD9MTcwUKsjt71xbudZ21evnH1Lyw-2t_F3g9pajgr0dHcF-ohNuyQ5I2yMQxT1r8u0KdQFvkA_-WzUBpHrljv0ITGFwIjxQXhTLhBeg_p8m6AM-G0cPeMJ1KH5Uf6lDfLtqs74dT54f0AKMDdsP3UT5VBRZYttvWuys-jmZLb6JjH5Foi"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md">
+<span class="px-space-md py-1 bg-surface-container-lowest/90 font-headline-sm text-label-md text-primary tracking-widest uppercase rounded">
+                BAHÍA 01 // TELEMETRÍA
+              </span>
+</div>
+</div>
+<div class="p-space-lg -mt-10 relative z-10 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-primary font-mono text-label-sm mb-1">
+<span>STAGE-MAP REFLASHING</span>
+<span>•</span>
+<span>ALFA KESS-V2 PROTOCOL</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Calibración y Reprogramación de ECU</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+                Mapeo en tiempo real de inyección milisegundo a milisegundo, anulación de restricciones de acelerador electrónico Ride-by-Wire y ajuste de encendido para combustibles de alto octanaje.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">TOLERANCIA ±0.01 MS</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">memory</span>
+</div>
+</div>
+</div>
+<!-- Bay 2 (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-high rounded overflow-hidden shadow-xl flex flex-col group relative">
+<div class="relative h-72 sm:h-80 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Precision motorcycle suspension workbench with gold Öhlins inverted forks disassembled, showing damping shims, nitrogen gas reservoir canister, and hydraulic stroke testing rig with digital digital micrometer readouts in an industrial workshop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQyhMIx8lm4Nffybm596HJyS64GHV97IRdJnymJleQa2vP22hkk-4FoLTdKDK7WLsruTlZWzAoX5Es4gRjsIfFZ44akOtnfRuvhXOQr_F6jINskURHTXeOxPuI7Enpso6c16QF-WcfcF3hKR8pn3OxAOtmWTaI_dk3Y4jMrDMrG0RUT76XGuI9B1GrNisSzFUwBYuPThWfyIZNjg0KCgnTQZR8N4YeqgXwvUWJXWYNAAgtThNpcFLH"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md">
+<span class="px-space-md py-1 bg-surface-container-lowest/90 font-headline-sm text-label-md text-primary tracking-widest uppercase rounded">
+                BAHÍA 02 // DINÁMICA
+              </span>
+</div>
+</div>
+<div class="p-space-lg -mt-10 relative z-10 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-primary font-mono text-label-sm mb-1">
+<span>HYDRAULIC DYNO RIG</span>
+<span>•</span>
+<span>NITROGEN CHARGE</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Banco de Suspensión Neumática Öhlins &amp; WP</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+                Valvulado personalizado, recarga de nitrógeno grado 5.0 y cálculo de sag estático/dinámico adaptado estrictamente al peso y estilo del piloto.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">CALIBRADO 12 BAR</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">tune</span>
+</div>
+</div>
+</div>
+<!-- Bay 3 (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-high rounded overflow-hidden shadow-xl flex flex-col group relative">
+<div class="relative h-72 sm:h-80 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Chassis laser alignment rig measuring a high-end naked sports motorcycle frame. Green and red laser projection lines crossing motorcycle swingarm and steering head with digital angle sensor readouts on tablet." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2VWfGDTMzGmj-8QK8MRP2r5KoAWeXRzqcFDOtZ9wMQTA8JarcgIsjysVrvsi_n65MPzScNYBqs7FJKfpqPZvBMUpl_C2J5UarZqcehJ_Mck1nCDifU-njhp9iryKF5j4ViIrtarmL70_PxmlS-guAxPZOchNw4Jf6p0Q3oEQesOuaZwkp0Q9LP3-Ej8Rh8DN4W_2mwt0M5Pt24TYcDnyzMWgiDy6OW3weBfxpDYckGq1d3VEpAmbk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md">
+<span class="px-space-md py-1 bg-surface-container-lowest/90 font-headline-sm text-label-md text-primary tracking-widest uppercase rounded">
+                BAHÍA 03 // GEOMETRÍA
+              </span>
+</div>
+</div>
+<div class="p-space-lg -mt-10 relative z-10 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-primary font-mono text-label-sm mb-1">
+<span>OPTICAL CHASSIS JIG</span>
+<span>•</span>
+<span>0.05 MM ALIGNMENT</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Alineación Láser de Chasis y Rines</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+                Detección óptica de torsiones milimétricas post-impacto, centrado de basculante y balanceo dinámico de rines forjados a más de 200 km/h simulados.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">DESVIACIÓN MÁX &lt; 0.1 MM</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">explore</span>
+</div>
+</div>
+</div>
+<!-- Bay 4 (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-high rounded overflow-hidden shadow-xl flex flex-col group relative">
+<div class="relative h-72 sm:h-80 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Motorcycle dyno roller bench with a high-displacement superbike strapped down at full throttle. High-speed wind turbine blowers cooling the front radiator with illuminated digital screen displaying 200 plus horsepower telemetry curve graph." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkKePqDtjc9wcKXXzBurufeTwAZ4XvBsT2CUFF3Rc8ZjPOPTnVY0jA8i02Eu7pr1Nq4uZEB4JFzQk2R5KQZoWRCEGwCeyJXOeekl7OutoCzyMd3i1apl6hh_6Kw9bdtTtmHqzZsvKJ5I9yjaXJ8dpD1HDBp7vYWAJ5XH7oLnpv4KgAcGcFcFpjgny4EpDUAphm-_0yLkppwU6ubujkMUrPDkRoo2QVF-REdK_Wgf3hI2Iv8poElZCI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-high via-surface-container-high/40 to-transparent"></div>
+<div class="absolute top-space-md left-space-md">
+<span class="px-space-md py-1 bg-surface-container-lowest/90 font-headline-sm text-label-md text-primary tracking-widest uppercase rounded">
+                BAHÍA 04 // DINAMÓMETRO
+              </span>
+</div>
+</div>
+<div class="p-space-lg -mt-10 relative z-10 flex flex-col flex-1 justify-between">
+<div>
+<div class="flex items-center gap-space-xs text-primary font-mono text-label-sm mb-1">
+<span>INERTIAL &amp; BRAKED DYNO</span>
+<span>•</span>
+<span>150 KM/H AIR DUCT SIM</span>
+</div>
+<h3 class="font-headline-md text-headline-md uppercase text-on-surface">Banco de Potencia Dinamométrico</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-xs">
+                Prueba en rodillos inerciales y frenados por corrientes de Foucault con turbina de flujo forzado que emula velocidad de aire real de carretera y presión de admisión RAM-Air.
+              </p>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono">CAPACIDAD HASTA 450 WHP</span>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">speed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. AGENDAR MANTENIMIENTO INTERACTIVE SECTION -->
+<section class="w-full px-gutter py-space-xl max-w-7xl mx-auto" id="agendar">
+<div class="bg-surface-container rounded-xl p-space-lg lg:p-space-xl shadow-2xl relative overflow-hidden">
+<!-- Watermark Badge Graphic -->
+<div class="absolute -right-16 -bottom-16 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[320px] text-primary">sports_motorsports</span>
+</div>
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-space-sm py-1 bg-surface-container-highest rounded text-primary font-label-sm text-label-sm uppercase tracking-widest mb-space-sm">
+<span>RESERVA DE BAHÍA Y MECÁNICO ASIGNADO</span>
+</div>
+<h2 class="font-headline-xl text-headline-xl uppercase text-on-surface tracking-tight">
+          Programa tu Auditoría Mecánica ALFA
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-space-sm">
+          Cada ingreso recibe inspección digital de 48 puntos críticos con torque verificado, certificación de fluidos y reporte de telemetría directo a tu smartphone.
         </p>
-      </div>
-      <div>
-        <h4>Contacto</h4>
-        <ul>
-          <li>+57 300 123 4567</li>
-          <li>contacto@alfa-motos.co</li>
-          <li>Cra. 45 #12-34, Bogotá</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Enlaces</h4>
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="login.html">Iniciar sesión</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Redes</h4>
-        <ul>
-          <li><a href="#">Facebook</a></li>
-          <li><a href="#">Instagram</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © <span id="y"></span> ALFA Mantenimiento Motocicletas — Todos los derechos reservados.
-    </div>
-  </footer>
+<form class="mt-space-lg grid grid-cols-1 sm:grid-cols-2 gap-space-md" id="booking-form" onsubmit="event.preventDefault(); document.getElementById('booking-success').classList.remove('hidden');">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Nombre Completo</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md p-space-sm rounded outline-none focus:bg-surface-container-high transition-colors" placeholder="Ej. Carlos Mendoza" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Teléfono Móvil / WhatsApp</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md p-space-sm rounded outline-none focus:bg-surface-container-high transition-colors" placeholder="+54 9 11 5555-0192" required="" type="tel"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Marca, Modelo &amp; Año</label>
+<input class="w-full bg-surface-container-lowest text-on-surface font-body-md p-space-sm rounded outline-none focus:bg-surface-container-high transition-colors" placeholder="Ej. BMW S1000RR 2022" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">Servicio Solicitado</label>
+<select class="w-full bg-surface-container-lowest text-on-surface font-body-md p-space-sm rounded outline-none focus:bg-surface-container-high transition-colors">
+<option>Auditoría Integral de 48 Puntos (General)</option>
+<option>Dinamómetro &amp; Mapeo de ECU Stage 1/2</option>
+<option>Overhaul de Suspensión Delantera / Monoshock</option>
+<option>Mantenimiento de Transmisión &amp; Frenos Racing</option>
+</select>
+</div>
+<div class="sm:col-span-2 mt-space-sm">
+<button class="w-full sm:w-auto px-space-xl py-space-md bg-primary-container text-on-primary-container hover:bg-primary font-headline-sm text-headline-sm uppercase tracking-wider rounded shadow-lg transition-all duration-200" type="submit">
+              Confirmar Reserva de Turno
+            </button>
+</div>
+</form>
+<div class="hidden mt-space-md p-space-md bg-surface-container-highest rounded flex items-center gap-space-sm" id="booking-success">
+<span class="material-symbols-outlined text-primary text-[24px]">task_alt</span>
+<span class="font-body-md text-body-md text-on-surface">¡Turno pre-registrado con éxito! Un jefe de boxes te contactará por telemetría directa.</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. MODAL DE INGRESO / ACCESO AL TALLER (CLIENTES Y TÉCNICOS) -->
+<script>
+    (function initAlfaApp() {
+      // Diagnostic Telemetry Modal
+      const diagBtn = document.getElementById('open-diagnostic-btn');
+      const diagModal = document.getElementById('diagnostic-panel');
+      const closeDiagBtn = document.getElementById('close-diagnostic-btn');
 
-  <script type="module" src="./src/scripts/inicio/app.ts"></script>
+      if (diagBtn && diagModal && closeDiagBtn) {
+        diagBtn.addEventListener('click', () => diagModal.classList.remove('hidden'));
+        closeDiagBtn.addEventListener('click', () => diagModal.classList.add('hidden'));
+      }
+
+      // Workshop Login Modal (Triggered by shell header or quick buttons)
+      const loginModal = document.getElementById('loginModalOverlay');
+      const closeModalBtn = document.getElementById('close-modal-btn');
+      const headerLoginLinks = document.querySelectorAll('a[data-path="login"]');
+
+      headerLoginLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (loginModal) openLoginModal();
+        });
+      });
+
+      if (closeModalBtn && loginModal) {
+        closeModalBtn.addEventListener('click', () => closeLoginModal());
+      }
+
+      // Login Modal Tab Toggling
+      const tabClient = document.getElementById('tab-client');
+      const tabTech = document.getElementById('tab-tech');
+      const formClient = document.getElementById('form-client');
+      const formTech = document.getElementById('form-tech');
+
+      if (tabClient && tabTech && formClient && formTech) {
+        tabClient.addEventListener('click', () => {
+          tabClient.classList.add('bg-surface-container-high', 'text-primary');
+          tabClient.classList.remove('text-on-surface-variant');
+          tabTech.classList.remove('bg-surface-container-high', 'text-primary');
+          tabTech.classList.add('text-on-surface-variant');
+          formClient.classList.remove('hidden');
+          formTech.classList.add('hidden');
+        });
+
+        tabTech.addEventListener('click', () => {
+          tabTech.classList.add('bg-surface-container-high', 'text-primary');
+          tabTech.classList.remove('text-on-surface-variant');
+          tabClient.classList.remove('bg-surface-container-high', 'text-primary');
+          tabClient.classList.add('text-on-surface-variant');
+          formTech.classList.remove('hidden');
+          formClient.classList.add('hidden');
+        });
+      }
+    })();
+  </script>
+</div></main>
+<section class="hidden" id="alfa-dashboard">
+<div class="alfa-dash">
+<aside class="alfa-side">
+<div class="brand">ALFA // CONTROL</div>
+<div class="alfa-sub" id="dash-role" style="margin-bottom:18px"></div>
+<nav class="alfa-nav">
+<button class="active" data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="resumen">◈ Resumen general</button>
+<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="motos">🏍️ Gestión de Motos</button>
+<button data-roles="ADMINISTRADOR,TALLER" data-view="taller">🏪 Gestión de Taller</button>
+<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="servicios">🔧 Gestión de Servicios</button>
+<button data-roles="ADMINISTRADOR" data-view="integral">📊 Gestión Integral</button>
+<button data-roles="ADMINISTRADOR,MOTERO" data-view="gps">📍 Talleres cercanos / GPS</button>
+<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="citas">📅 Mis citas</button>
+</nav>
+<button class="alfa-btn red" onclick="logoutAlfa()" style="margin-top:18px;width:100%">SALIR DEL SISTEMA</button>
+</aside>
+<main class="alfa-main"><div id="dash-content"></div></main>
+</div>
+</section>
+<footer class="w-full bg-surface-container-lowest border-t border-outline-variant/40 mt-space-xl"><div class="w-full px-gutter py-space-xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-xl"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[24px]">precision_manufacturing</span><span class="font-headline-sm text-headline-sm uppercase text-on-surface">ALFA ATELIER</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Ingeniería mecánica de precisión, preparación hiperdeportiva y restauración artesanal de motocicletas de alta cilindrada.</p><div class="mt-space-sm flex items-center gap-space-xs px-space-sm py-space-xs bg-surface-container rounded border border-outline-variant/30 w-fit"><span class="material-symbols-outlined text-primary text-[16px]">verified</span><span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Certificado ISO 9001:2015 Mecánica de Precisión</span></div></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-primary tracking-wide">Servicios de Taller</span><ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><li class="hover:text-on-surface transition-colors"><a data-path="taller" href="#">Telemetría y Diagnóstico Computarizado</a></li><li class="hover:text-on-surface transition-colors"><a data-path="taller" href="#">Dinamómetro y Optimización de ECU</a></li><li class="hover:text-on-surface transition-colors"><a data-path="taller" href="#">Fabricación CNC y Billet Custom</a></li><li class="hover:text-on-surface transition-colors"><a data-path="taller" href="#">Inspección de Tolerancias y Par de Apriete</a></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-primary tracking-wide">Soporte Técnico</span><ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant"><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">handyman</span><span>Línea Directa Boxes: +54 (11) 7822-ALFA</span></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">mail</span><span>ingenieria@alfa-atelier.com</span></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">location_on</span><span>Paddock Central #402, Distrito Moto</span></li><li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px] text-primary">timer</span><span>Guardia Técnica de Pista: 24/7</span></li></ul></div><div class="flex flex-col gap-space-sm"><span class="font-headline-sm text-headline-sm uppercase text-primary tracking-wide">Redes &amp; Paddock</span><p class="font-body-sm text-body-sm text-on-surface-variant">Sintoniza nuestros registros de banco de pruebas, directos de carreras y bitácoras de armado de motores.</p><div class="flex items-center gap-space-sm mt-space-xs"><a class="p-space-xs bg-surface-container rounded hover:bg-surface-container-high transition-colors border border-outline-variant/30 text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">sports_motorsports</span></a><a class="p-space-xs bg-surface-container rounded hover:bg-surface-container-high transition-colors border border-outline-variant/30 text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">videocam</span></a><a class="p-space-xs bg-surface-container rounded hover:bg-surface-container-high transition-colors border border-outline-variant/30 text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">podium</span></a><a class="p-space-xs bg-surface-container rounded hover:bg-surface-container-high transition-colors border border-outline-variant/30 text-on-surface-variant hover:text-primary" href="#"><span class="material-symbols-outlined text-[20px]">share</span></a></div></div></div><div class="w-full px-gutter py-space-sm bg-surface-container-low border-t border-outline-variant/20 flex flex-col sm:flex-row items-center justify-between gap-space-sm font-label-sm text-label-sm text-on-surface-variant"><div>© 2024 ALFA PRECISION MOTORWORKS. TODOS LOS DERECHOS RESERVADOS.</div><div class="flex items-center gap-space-md"><a class="hover:text-primary transition-colors" href="#">TÉRMINOS DE SERVICIO</a><a class="hover:text-primary transition-colors" href="#">PRIVACIDAD DE DATOS DE TELEMETRÍA</a><a class="hover:text-primary transition-colors" href="#">MANUAL TÉCNICO</a></div></div></footer>
+<script src="assets/script.js"></script>
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md transition-all duration-300 overflow-y-auto" id="loginModalOverlay"><div class="relative w-full max-w-[780px] bg-[#111111]/95 border border-primary/40 rounded-xl shadow-[0_25px_60px_rgba(0,0,0,0.95)] overflow-hidden gold-glow my-auto transition-all" id="modalWindow"><div class="absolute top-2 left-2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white/70 via-outline to-surface-container-highest border border-black shadow pointer-events-none"></div><div class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white/70 via-outline to-surface-container-highest border border-black shadow pointer-events-none"></div><div class="absolute bottom-2 left-2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white/70 via-outline to-surface-container-highest border border-black shadow pointer-events-none"></div><div class="absolute bottom-2 right-2 w-2.5 h-2.5 rounded-full bg-gradient-to-br from-white/70 via-outline to-surface-container-highest border border-black shadow pointer-events-none"></div><div class="relative w-full px-5 py-3 bg-gradient-to-r from-surface-container-high via-surface-container to-surface-container-high border-b border-primary/30 flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="relative flex items-center justify-center"><div class="absolute inset-0 bg-primary/30 blur-md rounded-full"></div><img alt="ALFA Logo" class="relative h-8 w-auto object-contain drop-shadow-[0_0_8px_rgba(201,162,74,0.6)]" src="assets/images/alfa-logo.png"/></div><div class="flex flex-col"><span class="font-headline-sm text-[15px] uppercase tracking-wider text-on-surface font-bold leading-none">TERMINAL DE IGNICIÓN &amp; ACCESO ALFA</span><span class="font-label-sm text-[9px] text-primary tracking-widest uppercase mt-0.5">ECU TELEMETRY DOCK • AUTORIZACIÓN DE PISTA</span></div></div><button aria-label="Cerrar Modal" class="group relative w-7 h-7 rounded bg-surface-container-lowest border border-outline/40 hover:border-secondary flex items-center justify-center transition-all cursor-pointer" onclick="closeLoginModal()"><span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:text-secondary group-hover:rotate-90 transition-transform">close</span></button></div><div class="p-4 sm:p-5 flex flex-col gap-4"><div id="loginViewPanel"><div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center"><div class="md:col-span-7 flex flex-col items-center justify-center"><div aria-label="Rueda de motocicleta ALFA" class="moto-wheel-wrap" id="wheelAssemblyWrapper">
+<div class="moto-wheel-shadow"></div>
+<div class="moto-wheel-rotor" id="rotatingRimAssembly">
+<div class="moto-tire-tread"></div>
+<div class="moto-rim-outer"></div>
+<div class="moto-rim-inner"></div>
+<div class="moto-spokes">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="moto-disc">
+<span class="disc-hole h1"></span><span class="disc-hole h2"></span><span class="disc-hole h3"></span><span class="disc-hole h4"></span>
+<span class="disc-hole h5"></span><span class="disc-hole h6"></span><span class="disc-hole h7"></span><span class="disc-hole h8"></span>
+</div>
+</div>
+<div class="moto-caliper"><span>BREMBO</span><b></b><b></b></div>
+<div class="moto-hub">
+<div class="moto-hub-badge"><span class="moto-led" id="rpmLed"></span><span id="hubRpmDisplay">1,450 RPM - IDLE</span></div>
+<div class="moto-login-fields">
+<div class="relative w-full"><span class="material-symbols-outlined moto-field-icon">person</span><input class="moto-input" id="hubUsername" placeholder="USUARIO / EMAIL" type="text" value="admin@alfa.com"/></div>
+<div class="relative w-full"><span class="material-symbols-outlined moto-field-icon">lock</span><input class="moto-input pr-7" id="hubPassword" placeholder="CONTRASEÑA" type="password" value=""/ autocomplete="off"><button class="moto-eye" id="hubTogglePass" onclick="togglePassVisibility()" type="button"><span class="material-symbols-outlined" id="hubToggleIcon">visibility</span></button></div>
+</div>
+<button class="moto-forgot" onclick="alert('Se ha enviado un enlace de restablecimiento al correo asociado.')" type="button">¿Olvidaste tu contraseña?</button>
+<button class="moto-enter" id="igniteMasterBtn" onclick="loginAlfa()" type="button"><span class="material-symbols-outlined">speed</span><span id="igniteBtnText">ENTRAR</span></button>
+</div>
+</div></div><div class="md:col-span-5 flex flex-col justify-center h-full gap-3"><div class="flex items-center justify-between border-b border-outline-variant/30 pb-1"><span class="font-label-sm text-[11px] uppercase tracking-widest text-primary flex items-center gap-1 font-bold"><span class="material-symbols-outlined text-[14px]">badge</span>PERFILES DE ACCESO RÁPIDO</span><span class="font-label-sm text-[8px] text-on-surface-variant uppercase">ONE-TOUCH</span></div><div class="demo-metal-plate group relative p-3 rounded-lg brushed-metal border border-outline/50 hover:border-primary transition-all duration-200 cursor-pointer shadow active:scale-[0.98] flex items-center justify-between" id="plateAdmin" onclick="applyDemoPlate('ADMINISTRADOR', 'admin@alfa.com', 'Adminalfa2026+', 'Administrador ALFA', '8,200 RPM - SPORT', 'plateAdmin', '#c9a24a', 'rgba(201, 162, 74, 0.7)')"><div class="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded bg-primary/20 text-primary border border-primary/40 flex items-center justify-center group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-[16px]">person</span></div><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_6px_rgba(235,193,101,1)]"></span><span class="font-label-sm text-[11px] text-primary uppercase font-bold tracking-wider">ADMINISTRADOR</span></div></div><span class="material-symbols-outlined text-primary text-[18px] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">chevron_right</span></div><div class="demo-metal-plate group relative p-3 rounded-lg brushed-metal border border-outline/50 hover:border-secondary transition-all duration-200 cursor-pointer shadow active:scale-[0.98] flex items-center justify-between" id="plateRider" onclick="applyDemoPlate('MOTERO', 'motero@alfa.com', 'MoteroTrack2024!', 'Piloto &amp; Motero', '13,500 RPM - TRACK MODE', 'plateRider', '#e11d48', 'rgba(225, 29, 72, 0.7)')"><div class="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded bg-secondary-container/40 text-secondary border border-secondary/40 flex items-center justify-center group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-[16px]">sports_motorsports</span></div><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary shadow-[0_0_6px_rgba(255,179,180,1)]"></span><span class="font-label-sm text-[11px] text-secondary uppercase font-bold tracking-wider">MOTERO</span></div></div><span class="material-symbols-outlined text-secondary text-[18px] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">chevron_right</span></div><div class="demo-metal-plate group relative p-3 rounded-lg brushed-metal border border-outline/50 hover:border-tertiary transition-all duration-200 cursor-pointer shadow active:scale-[0.98] flex items-center justify-between" id="plateChief" onclick="applyDemoPlate('TALLER', 'taller@alfa.com', 'TallerBox2024!', 'Jefe de Taller', '10,800 RPM - DYNO SYNC', 'plateChief', '#38bdf8', 'rgba(56, 189, 248, 0.7)')"><div class="absolute top-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 left-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-outline-variant border border-black"></div><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded bg-surface-container-high text-tertiary border border-outline/40 flex items-center justify-center group-hover:scale-105 transition-transform"><span class="material-symbols-outlined text-[16px]">build</span></div><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary shadow-[0_0_6px_rgba(185,200,222,0.9)]"></span><span class="font-label-sm text-[11px] text-tertiary uppercase font-bold tracking-wider">TALLER</span></div></div><span class="material-symbols-outlined text-tertiary text-[18px] opacity-75 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all">chevron_right</span></div></div></div></div><div class="pt-2 border-t border-outline-variant/30 flex items-center justify-center font-label-sm text-[11px]"><span class="text-on-surface-variant">¿No tienes cuenta aún?</span><button class="ml-2 text-primary hover:underline font-bold uppercase tracking-wider cursor-pointer" onclick="openAlfaModal('registerModal')" type="button">REGÍSTRATE</button></div><div class="pt-2 border-t border-outline-variant/30 flex items-center justify-center font-label-sm text-[11px]"></div></div></div></div>
+<!-- FOOTER DE PÁGINA -->
+<div data-role="handler" id="authModalScriptBridge">
+<div class="alfa-modal" id="registerModal"><div class="alfa-card"><button class="alfa-close" onclick="closeAlfaModal('registerModal')">✕</button><div class="alfa-title" style="font-size:28px">Registro en ALFA</div><p class="alfa-sub">Elige si registras una cuenta de Motero o un Taller (mantenimiento o tecnomecánica).</p><form class="alfa-form" id="registerForm"><div class="full"><label>Tipo de registro</label><select id="alfaRegisterAccountType" name="accountType"><option value="MOTERO">Usuario Motero</option><option value="TALLER">Nuevo Taller (Mantenimiento / Tecnomecánica)</option></select></div><div><label>Nombre completo</label><input name="name" placeholder="Nombre del responsable o motero" required=""/></div><div><label>Correo</label><input name="email" placeholder="correo@ejemplo.com" required="" type="email"/></div><div><label>Teléfono</label><input name="phone" placeholder="300 000 0000" required=""/></div><div><label>Documento</label><input name="doc" placeholder="C.C." required=""/></div><div><label>Ciudad</label><select name="city"><option>Bogotá</option><option>Soacha</option><option>Medellín</option><option>Cali</option><option>Otra</option></select></div><div><label>Contraseña (mín. 10 caracteres)</label><input minlength="10" name="pass" required="" type="password"/></div><div><label>Confirmar contraseña</label><input minlength="10" name="pass2" required="" type="password"/></div><div id="alfaTallerFields" class="full" style="display:none;grid-template-columns:1fr 1fr;gap:14px;padding:12px;border:1px solid rgba(56,189,248,.35);border-radius:8px;background:#0b1116"><div class="full" style="color:#38bdf8;font-size:11px;font-family:'Space Mono',monospace;text-transform:uppercase">Datos del Taller o Centro de Tecnomecánica</div><div><label>Nombre del taller o centro</label><input name="workshopName" placeholder="Ej. Taller / CDA El Motor"/></div><div><label>Tipo de taller</label><select name="workshopType"><option value="MANTENIMIENTO">Taller de mantenimiento de motos</option><option value="TECNOMECANICA">Centro de tecnomecánica</option><option value="MIXTO">Mantenimiento y tecnomecánica</option></select></div><div><label>Dirección del local</label><input name="workshopAddress" placeholder="Dirección exacta"/></div><div><label>Teléfono del local</label><input name="workshopPhone" placeholder="Teléfono fijo o WhatsApp del local"/></div></div><div class="full"><label><input required="" style="width:auto;margin-right:8px" type="checkbox"/>Acepto los términos y condiciones de ALFA.</label></div><div class="full"><button class="alfa-btn" id="alfaRegisterSubmitBtn" type="submit">CREAR CUENTA MOTERO</button></div></form></div></div>
+<script>
+const ALFA_USERS={
+ admin:{role:'ADMINISTRADOR',email:'admin@alfa.com',pass:'',name:'Administrador ALFA'},
+ motero:{role:'MOTERO',email:'motero@alfa.com',pass:'',name:'Piloto & Motero'},
+ taller:{role:'TALLER',email:'taller@alfa.com',pass:'',name:'Jefe de Taller'}
+};
+const ALFA_DATA={
+ motos:[['M001','Néstor Montaño','Yamaha MT-05','2026','Azul','ALF-026','En mantenimiento'],['M002','Carlos Pérez','Honda CB190R','2025','Negra','ALF-190','Disponible'],['M003','Laura Gómez','KTM Duke 390','2025','Naranja','ALF-390','Cita programada'],['M004','Andrés Rodríguez','BMW G 310 R','2024','Blanca','ALF-310','En mantenimiento'],['M005','Daniela Torres','Suzuki Gixxer 250','2025','Roja','ALF-250','Disponible'],['M006','Néstor Montaño','Yamaha XTZ 250','2023','Negra','ALF-823','Disponible']],
+ talleres:[['T001','CHAPINERO RIDES67','Chapinero','601 555 6767'],['T002','RIDERS GARAGE','Teusaquillo','601 555 7845'],['T003','MOTO CENTER BOGOTÁ','Barrios Unidos','601 555 8210'],['T004','ANDES MOTORCYCLE SERVICE','Usaquén','601 555 9142']],
+ servicios:[['S001','Revisión general','Diagnóstico','$80.000'],['S002','Mantenimiento preventivo','Mantenimiento','$150.000'],['S003','Cambio de aceite','Lubricación','$65.000'],['S004','Revisión de frenos','Seguridad','$90.000'],['S005','Cambio de kit de arrastre','Transmisión','$280.000'],['S006','Diagnóstico eléctrico','Electricidad','$110.000'],['S007','Diagnóstico de motor','Motor','$130.000'],['S008','Sincronización','Motor','$120.000'],['S009','Cambio de llantas','Neumáticos','$100.000'],['S010','Revisión de suspensión','Suspensión','$95.000']],
+ citas:[['C001','Néstor Montaño','Yamaha MT-05','CHAPINERO RIDES67','Revisión general','06/10/2026 10:30 AM','CONFIRMADA'],['C002','Carlos Pérez','Honda CB190R','CHAPINERO RIDES67','Cambio de aceite','06/10/2026 12:00 PM','CONFIRMADA'],['C003','Laura Gómez','KTM Duke 390','RIDERS GARAGE','Revisión de frenos','06/10/2026 02:30 PM','PENDIENTE'],['C004','Daniela Torres','Suzuki Gixxer 250','MOTO CENTER BOGOTÁ','Mantenimiento preventivo','07/10/2026 09:00 AM','CONFIRMADA'],['C005','Andrés Rodríguez','BMW G 310 R','ANDES MOTORCYCLE SERVICE','Diagnóstico de motor','07/10/2026 11:00 AM','CONFIRMADA']],
+ ordenes:[['OT-00027','Néstor Montaño','Yamaha MT-05','CHAPINERO RIDES67','Julián Herrera','Revisión general + diagnóstico preventivo','EN PROCESO'],['OT-00028','Carlos Pérez','Honda CB190R','CHAPINERO RIDES67','Mateo Vargas','Cambio de aceite','FINALIZADA'],['OT-00029','Andrés Rodríguez','BMW G 310 R','ANDES MOTORCYCLE SERVICE','Camilo Méndez','Diagnóstico de motor','PENDIENTE DE DIAGNÓSTICO']],
+ cotizaciones:[['COT-00021','Néstor Montaño','Yamaha MT-05','Revisión + aceite + diagnóstico','$215.000','PENDIENTE DE APROBACIÓN'],['COT-00022','Carlos Pérez','Honda CB190R','Cambio de aceite','$65.000','APROBADA']]
+};
+let alfaRole=null,alfaUser=null,selectedGameItem=null,currentLevel=1;
+let alfaWheelSpin=null,alfaHubSpin=null;
+function openLoginModal(){const m=document.getElementById('loginModalOverlay');if(m){m.classList.remove('hidden');m.classList.add('flex')}}
+function closeLoginModal(){const m=document.getElementById('loginModalOverlay');if(m){m.classList.add('hidden');m.classList.remove('flex')}}
+function openAlfaModal(id){document.getElementById(id)?.classList.add('open')}
+function closeAlfaModal(id){document.getElementById(id)?.classList.remove('open')}
+function applyDemoPlate(roleTag,user,pass,desc,rpmText,plateId,color,glow){
+ const modal=document.getElementById('modalWindow');
+ const wheel=document.getElementById('wheelAssemblyWrapper');
+
+ const plates=['plateAdmin','plateRider','plateChief'];
+ modal?.classList.remove('profile-admin','profile-motero','profile-taller');
+ plates.forEach(id=>document.getElementById(id)?.classList.remove('profile-selected'));
+ const map={ADMINISTRADOR:'profile-admin',MOTERO:'profile-motero',TALLER:'profile-taller'};
+ modal?.classList.add(map[roleTag]||'profile-admin');
+ const selected=document.getElementById(plateId); if(selected){selected.classList.add('profile-selected');selected.style.setProperty('--profile-color',color);selected.style.setProperty('--profile-glow',glow);}
+ document.getElementById('hubUsername').value=user;document.getElementById('hubPassword').value=pass;
+ const s=document.getElementById('modalStatusText');if(s)s.innerHTML='<span style="color:'+color+';font-weight:800">['+roleTag+']</span> Credencial montada: '+desc;
+ const r=document.getElementById('hubRpmDisplay');if(r)r.innerText=rpmText;
+ // El perfil seleccionado solo marca el color; los efectos arrancan tras validar el acceso.
+
+}
+window.alfaAnimarIngreso = function(role) {
+  const modal = document.getElementById('modalWindow');
+  const rim = document.getElementById('rotatingRimAssembly');
+  const hub = document.querySelector('#modalWindow .moto-hub');
+  const wrap = document.getElementById('wheelAssemblyWrapper');
+  const button = document.getElementById('igniteMasterBtn');
+  const label = document.getElementById('igniteBtnText');
+  const rpm = document.getElementById('hubRpmDisplay');
+  const profileClass = { ADMINISTRADOR: 'profile-admin', MOTERO: 'profile-motero', TALLER: 'profile-taller' }[role];
+  if (modal) {
+    modal.classList.remove('profile-admin','profile-motero','profile-taller');
+    if (profileClass) modal.classList.add(profileClass);
+    modal.classList.add('revving-high');
+  }
+  if (button) button.disabled = true;
+  wrap?.classList.add('login-role-glow','revving-high');
+  if (rim) {
+    if (alfaWheelSpin) alfaWheelSpin.cancel();
+    rim.style.animation = 'none';
+    alfaWheelSpin = rim.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }],
+      { duration: 220, iterations: Infinity, easing: 'linear', fill: 'both' });
+  }
+  if (hub) {
+    if (alfaHubSpin) alfaHubSpin.cancel();
+    if (typeof hub.animate === 'function') {
+      alfaHubSpin = hub.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(1080deg)' }],
+        { duration: 1750, iterations: 1, easing: 'cubic-bezier(.12,.82,.24,1)', fill: 'none' });
+    } else hub.classList.add('hub-revving');
+  }
+  if (rpm) rpm.textContent = '9,800 RPM - REDLINE';
+  if (label) label.textContent = 'AUTORIZANDO...';
+  return new Promise(resolve => window.setTimeout(() => {
+    if (alfaWheelSpin) { alfaWheelSpin.cancel(); alfaWheelSpin = null; }
+    if (alfaHubSpin) { alfaHubSpin.cancel(); alfaHubSpin = null; }
+    if (rim) { rim.style.animation = 'none'; rim.style.transform = 'rotate(0deg)'; }
+    wrap?.classList.remove('login-role-glow','revving-high');
+    modal?.classList.remove('revving-high');
+    hub?.classList.remove('hub-revving');
+    if (button) button.disabled = false;
+    if (label) label.textContent = 'ENTRAR';
+    if (rpm) rpm.textContent = '1,450 RPM - IDLE';
+    resolve();
+  }, 1900));
+};function loginAlfa(){
+ if(document.getElementById('igniteMasterBtn')?.disabled)return false;
+ const email=document.getElementById('hubUsername')?.value.trim();
+ const pass=document.getElementById('hubPassword')?.value||'';
+ const found=Object.values(ALFA_USERS).find(x=>x.email.toLowerCase()===email.toLowerCase() && x.pass===pass);
+ if(!found){alert('Credenciales no válidas. Selecciona un perfil de acceso rápido o verifica usuario y contraseña.');return false;}
+ const modal=document.getElementById('modalWindow');
+ const rim=document.getElementById('rotatingRimAssembly');
+ const hub=document.querySelector('#modalWindow .moto-hub');
+ const wrap=document.getElementById('wheelAssemblyWrapper');
+ const txt=document.getElementById('igniteBtnText');
+ const btn=document.getElementById('igniteMasterBtn');
+ modal?.classList.remove('profile-admin','profile-motero','profile-taller');
+ modal?.classList.add(found.role==='ADMINISTRADOR'?'profile-admin':found.role==='MOTERO'?'profile-motero':'profile-taller');
+ modal?.classList.add('revving-high');
+ if(btn)btn.disabled=true;
+ wrap?.classList.add('login-role-glow','revving-high');
+ if(rim){
+   if(alfaWheelSpin){alfaWheelSpin.cancel();alfaWheelSpin=null;}
+   if(alfaHubSpin){alfaHubSpin.cancel();alfaHubSpin=null;}
+   rim.classList.remove('wheel-rotating','wheel-revving');
+   rim.style.animation='none';
+   rim.style.transform='rotate(0deg)';
+   // Web Animations API: el giro se controla directamente sobre el rotor,
+   // evitando que el glow del contenedor interfiera con la rotación.
+   if(typeof rim.animate==='function'){
+     alfaWheelSpin=rim.animate(
+       [{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],
+       {duration:320,iterations:Infinity,easing:'linear',fill:'both'}
+     );
+   }else{
+     rim.classList.add('wheel-revving');
+   }
+ }
+  if(hub&&typeof hub.animate==='function'){
+   alfaHubSpin=hub.animate(
+     [{transform:'rotate(0deg)'},{transform:'rotate(1080deg)'}],
+     {duration:1750,iterations:1,easing:'cubic-bezier(.12,.82,.24,1)',fill:'none'}
+   );
+ }else if(hub){hub.classList.add('hub-revving');}
+ const rpm=document.getElementById('hubRpmDisplay');
+ if(rpm)rpm.textContent='9,800 RPM - REDLINE';
+ if(txt)txt.textContent='AUTORIZANDO...';
+ setTimeout(()=>{
+   alfaRole=found.role;
+   alfaUser=found;
+   localStorage.setItem('alfaSession',JSON.stringify(found));
+   if(alfaWheelSpin){alfaWheelSpin.cancel();alfaWheelSpin=null;}
+   if(alfaHubSpin){alfaHubSpin.cancel();alfaHubSpin=null;}
+   if(rim){rim.style.animation='none';rim.style.transform='rotate(0deg)';}
+   wrap?.classList.remove('login-role-glow','revving-high');
+   modal?.classList.remove('revving-high');
+   hub?.classList.remove('hub-revving');
+   if(btn)btn.disabled=false;
+   if(txt)txt.textContent='ENTRAR';
+   if(rpm)rpm.textContent='1,450 RPM - IDLE';
+   closeLoginModal();
+   showDashboard();
+ },1900);
+ return true;
+}
+['hubUsername','hubPassword'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();document.getElementById('igniteMasterBtn')?.click();}}));
+function togglePassVisibility(){const input=document.getElementById('hubPassword'),icon=document.getElementById('hubToggleIcon');if(!input)return;input.type=input.type==='password'?'text':'password';if(icon)icon.textContent=input.type==='password'?'visibility':'visibility_off'}
+function renderNearby(demo=false){if(alfaRole==='TALLER'){alert('El módulo GPS es exclusivo para ADMINISTRADOR y MOTERO.');return;}const data=ALFA_DATA.talleres;const html=data.map(x=>`<div class="alfa-panel"><h3>${x[1]}</h3><p>${x[2]} · ${x[3]}</p><span class="pill">ACTIVO</span></div>`).join('');const targets=[document.getElementById('gpsResults'),document.getElementById('dashGpsResults')].filter(Boolean);targets.forEach(t=>t.innerHTML=html)}
+function requestGPS(){if(alfaRole==='TALLER'){alert('El módulo GPS es exclusivo para ADMINISTRADOR y MOTERO.');return;}const status=document.getElementById('gpsStatus');if(!navigator.geolocation){if(status)status.textContent='GPS no disponible en este navegador. Puedes usar la demo de Bogotá.';renderNearby(true);return}if(status)status.textContent='Solicitando ubicación…';navigator.geolocation.getCurrentPosition(()=>{if(status)status.textContent='Ubicación recibida. Mostrando talleres ALFA.';renderNearby(false)},()=>{if(status)status.textContent='No se pudo obtener la ubicación. Mostrando demo de Bogotá.';renderNearby(true)})}
+function logoutAlfa(){localStorage.removeItem('alfaSession');alfaRole=null;alfaUser=null;const loginBtn=document.getElementById('headerLoginBtn');if(loginBtn){loginBtn.classList.remove('hidden');loginBtn.style.display='';}document.getElementById('alfa-dashboard').classList.add('hidden');document.querySelector('main.w-full')?.classList.remove('hidden');window.scrollTo(0,0)}
+function roleCanView(view){
+ const permissions={
+  ADMINISTRADOR:['resumen','motos','taller','servicios','integral','gps','citas'],
+  MOTERO:['resumen','motos','servicios','gps','citas'],
+  TALLER:['resumen','motos','taller','servicios','citas']
+ };
+ return (permissions[alfaRole]||[]).includes(view);
+}
+function applyRolePermissions(){
+ document.querySelectorAll('.alfa-nav button[data-view]').forEach(btn=>{
+   btn.style.display=roleCanView(btn.dataset.view)?'':'none';
+ });
+}
+function showDashboard(){applyRolePermissions();const loginBtn=document.getElementById('headerLoginBtn');if(loginBtn){loginBtn.classList.add('hidden');loginBtn.style.display='none';}document.querySelector('main.w-full')?.classList.add('hidden');document.getElementById('alfa-dashboard').classList.remove('hidden');document.getElementById('dash-role').innerHTML='<span class="role-'+(alfaRole==='ADMINISTRADOR'?'admin':alfaRole.toLowerCase())+'">● '+alfaRole+'</span> · '+alfaUser.name;renderView('resumen')}
+function renderView(view){if(!roleCanView(view))view='resumen';const target=document.querySelector(`.alfa-nav button[data-view="${view}"]`);if(target&&target.style.display==='none'){view='resumen'}document.querySelectorAll('.alfa-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const c=document.getElementById('dash-content');let title='',html='';
+if(view==='resumen'){const isAdmin=alfaRole==='ADMINISTRADOR',isMotero=alfaRole==='MOTERO';title=isAdmin?'Centro de mando ALFA':'Panel de '+alfaRole;const motoCount=isAdmin?6:isMotero?2:2;const citaCount=isAdmin?5:isMotero?1:2;const orderCount=isAdmin?3:isMotero?1:2;html=`<div class="alfa-title">${title}</div><p class="alfa-sub">${isAdmin?'Operación global del ecosistema ALFA.':isMotero?'Tu operación de motocicletas, servicios y citas.':'Operación del taller y servicios asignados.'}</p><div class="alfa-grid"><div class="kpi"><div class="n">${motoCount}</div><div class="l">Motos</div></div><div class="kpi"><div class="n">${isAdmin?4:1}</div><div class="l">${isAdmin?'Talleres':'Taller'}</div></div><div class="kpi"><div class="n">${citaCount}</div><div class="l">Citas</div></div><div class="kpi"><div class="n">${orderCount}</div><div class="l">Órdenes</div></div></div><div class="alfa-panel"><h3>${isMotero?'Tu próxima operación':alfaRole==='TALLER'?'Operación de CHAPINERO RIDES67':'Flujo principal'}</h3><p style="color:#bbb">${isMotero?'Néstor Montaño → Yamaha MT-05 → C001 → Revisión general → 06/10/2026 10:30 AM.':alfaRole==='TALLER'?'CHAPINERO RIDES67 → 2 motos en operación → 2 citas → 1 servicio activo → 2 órdenes.':'Néstor Montaño → Yamaha MT-05 → ALF-026 → CHAPINERO RIDES67 → C001 → Revisión general → OT-00027 → COT-00021 · $215.000.'}</p><div class="alfa-actions"><button class="alfa-btn" onclick="renderView('motos')">VER MOTOS</button>${!alfaRole||alfaRole!=='TALLER'?'<button class="alfa-btn ghost" onclick="renderView(\'gps\')">BUSCAR TALLERES</button>':''}</div></div>`}
+else if(view==='motos'){title='Gestión de Motos';let rows=ALFA_DATA.motos;if(alfaRole==='MOTERO')rows=rows.filter(x=>x[1]===alfaUser.name||x[1]==='Néstor Montaño');if(alfaRole==='TALLER'){const tallerOwners=new Set(ALFA_DATA.citas.filter(x=>x[3]==='CHAPINERO RIDES67').map(x=>x[1]));rows=rows.filter(x=>tallerOwners.has(x[1]));}html=`<div class="alfa-title">${title}</div><p class="alfa-sub">${alfaRole==='ADMINISTRADOR'?'Todos los vehículos registrados en ALFA.':alfaRole==='TALLER'?'Vehículos relacionados con la operación de CHAPINERO RIDES67.':'Tus motocicletas registradas en ALFA.'}</p><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[5]}</td><td><span class="pill">${x[6]}</span></td></tr>`).join('')}</tbody></table></div><div class="alfa-actions"><button class="alfa-btn" onclick="location.href='modulo-gestion-motos/gestion-motos.html'">ABRIR MÓDULO COMPLETO</button></div>`}
+else if(view==='taller'){title='Gestión de Taller';html=`<div class="alfa-title">Talleres</div><p class="alfa-sub">Red de talleres ALFA registrados.</p><div class="alfa-grid">${ALFA_DATA.talleres.map(x=>`<div class="alfa-panel"><h3>${x[1]}</h3><p>${x[2]} · ${x[3]}</p><span class="pill">ACTIVO</span></div>`).join('')}</div><button class="alfa-btn" onclick="location.href='modulo-gestion-taller/gestion-taller.html'">ABRIR GESTIÓN DE TALLER</button>`}
+else if(view==='servicios'){title='Gestión de Servicios';html=`<div class="alfa-title">Catálogo de Servicios</div><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Servicio</th><th>Categoría</th><th>Tarifa</th></tr></thead><tbody>${ALFA_DATA.servicios.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table></div><button class="alfa-btn" onclick="location.href='modulo-gestion-servicios/gestion-servicio.html'">ABRIR GESTIÓN DE SERVICIOS</button>`}
+else if(view==='integral'){title='Gestión Integral & Analítica';html=`<div class="alfa-title">Gestión Integral & Analítica</div><p class="alfa-sub">Indicadores del ecosistema ALFA.</p><div class="alfa-grid"><div class="kpi"><div class="n">$1.84M</div><div class="l">Ingresos mes</div></div><div class="kpi"><div class="n">87%</div><div class="l">Eficiencia bahías</div></div><div class="kpi"><div class="n">4.8/5</div><div class="l">Satisfacción</div></div><div class="kpi"><div class="n">92%</div><div class="l">Órdenes finalizadas</div></div></div><div class="alfa-panel"><h3>Operación conectada</h3><p style="color:#bbb">Citas, órdenes, cotizaciones, rendimiento técnico, repuestos y satisfacción del cliente en un solo tablero.</p><button class="alfa-btn" onclick="location.href='modulo-gestion-integral/gestion-integral.html'">ABRIR GESTIÓN INTEGRAL</button></div>`}
+else if(view==='citas'){title='Citas';let rows=ALFA_DATA.citas;if(alfaRole==='MOTERO')rows=rows.filter(x=>x[1]===alfaUser.name||x[1]==='Néstor Montaño');html=`<div class="alfa-title">Agenda de citas</div><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Motero</th><th>Moto</th><th>Taller</th><th>Servicio</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===6?`<span class="pill">${v}</span>`:v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+else if(view==='gps'){title='Talleres cercanos';html=`<div class="alfa-title">Radar de talleres</div><p class="alfa-sub">Usa la ubicación del navegador para ordenar por cercanía.</p><div class="alfa-actions"><button class="alfa-btn blue" onclick="requestGPS()">📍 ACTIVAR GPS</button><button class="alfa-btn ghost" onclick="renderNearby(true)">DEMO BOGOTÁ</button></div><div id="dashGpsResults" class="gps-results" style="margin-top:18px"></div>`}
+ c.innerHTML=html;
+}
+
+document.addEventListener('DOMContentLoaded',()=>{const session=localStorage.getItem('alfaSession');if(session){try{alfaUser=JSON.parse(session);alfaRole=alfaUser.role;if(!['ADMINISTRADOR','MOTERO','TALLER'].includes(alfaRole))throw new Error('Rol inválido');showDashboard()}catch{localStorage.removeItem('alfaSession');alfaUser=null;alfaRole=null;}};if(new URLSearchParams(location.search).get('login')==='1')setTimeout(openLoginModal,100);const loginBtn=document.getElementById('igniteMasterBtn');if(loginBtn){loginBtn.onclick=loginAlfa}document.querySelectorAll('.alfa-nav button').forEach(b=>b.addEventListener('click',()=>renderView(b.dataset.view)));document.getElementById('registerForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);if(f.get('pass')!==f.get('pass2')){alert('Las contraseñas no coinciden.');return}const user={role:'MOTERO',email:f.get('email'),pass:f.get('pass'),name:f.get('name')};localStorage.setItem('alfaSession',JSON.stringify(user));alfaUser=user;alfaRole='MOTERO';closeAlfaModal('registerModal');showDashboard();alert('Cuenta MOTERO creada correctamente en el prototipo ALFA.')})});
+</script>
+</div>
+<style id="alfa-sidebar-toggle-style">
+#alfaSidebarToggle{display:none;position:fixed;left:268px;top:92px;z-index:10000;width:40px;height:40px;border:1px solid #B68D2C;border-radius:10px;background:#121212;color:#B68D2C;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#alfaSidebarToggle:hover{background:#201b10;transform:scale(1.04)}
+#alfaSidebarTarget{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#B68D2C #111}
+#alfaSidebarTarget::-webkit-scrollbar{width:8px}#alfaSidebarTarget::-webkit-scrollbar-track{background:#111}#alfaSidebarTarget::-webkit-scrollbar-thumb{background:#8f6d20;border-radius:8px}
+body.alfaSidebarClosed #alfaSidebarTarget{transform:translateX(-105%);width:0!important;min-width:0!important;padding-left:0!important;padding-right:0!important;overflow:hidden!important}
+body.alfaSidebarClosed #alfaSidebarToggle{left:14px}
+body.alfaSidebarClosed #alfaDashboardMain{margin-left:0!important;width:100%!important;max-width:none!important}
+#alfaSidebarTarget{transition:transform .25s ease,width .25s ease}
+</style>
+<button id="alfaSidebarToggle" type="button" title="Ocultar menú lateral" aria-label="Ocultar menú lateral">☰</button>
+<script>
+(function(){
+ function setupSidebar(){
+  const btn=document.getElementById('alfaSidebarToggle'); const dash=document.getElementById('alfa-dashboard'); if(!btn||!dash)return;
+  const side=dash.querySelector('.alfa-side'); const main=dash.querySelector('.alfa-main'); if(!side)return;
+  side.id='alfaSidebarTarget'; if(main)main.id='alfaDashboardMain';
+  const sync=()=>{const visible=!dash.classList.contains('hidden');btn.style.display=visible?'block':'none';if(!visible){document.body.classList.remove('alfaSidebarClosed');btn.textContent='☰';btn.style.left='268px'}};
+  btn.onclick=()=>{document.body.classList.toggle('alfaSidebarClosed');const closed=document.body.classList.contains('alfaSidebarClosed');btn.textContent=closed?'☰':'×';btn.style.left=closed?'14px':'268px';btn.title=closed?'Mostrar menú lateral':'Ocultar menú lateral'};
+  const obs=new MutationObserver(sync);obs.observe(dash,{attributes:true,attributeFilter:['class']});sync();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setupSidebar);else setupSidebar();
+})();
+</script>
+<script src="assets/alfa-integration.js?v=users-filters-20261130"></script>
 </body>
 </html>
