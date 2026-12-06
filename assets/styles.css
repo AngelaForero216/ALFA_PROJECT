@@ -1,0 +1,629 @@
+/* ALFA shared styles */
+*{box-sizing:border-box}html,body{margin:0}button,a{font-family:inherit}
+
+/* ALFA VISUAL SYSTEM — mejora compartida de Gestión de Usuarios y Motos */
+:root {
+  color-scheme: dark;
+  --alfa-gold: #c9a24a;
+  --alfa-gold-light: #ebc165;
+  --alfa-panel: #151515;
+  --alfa-line: rgba(201, 162, 74, .24);
+  --alfa-text-muted: #b8b4aa;
+}
+
+#alfa-dashboard .alfa-main {
+  padding: clamp(18px, 3vw, 36px);
+  overflow-x: hidden;
+}
+
+#alfa-dashboard .alfa-title,
+#main-content h1 {
+  color: #f3ead7;
+  letter-spacing: .025em;
+}
+
+#alfa-dashboard .alfa-title {
+  font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+}
+
+#alfa-dashboard .alfa-sub {
+  color: var(--alfa-text-muted);
+  line-height: 1.6;
+  max-width: 72ch;
+}
+
+#alfa-dashboard .alfa-panel {
+  border-color: var(--alfa-line);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+}
+
+#alfa-dashboard .alfa-actions {
+  align-items: center;
+  margin: 18px 0 14px;
+}
+
+#alfa-dashboard input,
+#alfa-dashboard select,
+#alfa-dashboard textarea {
+  min-height: 42px;
+  padding: 10px 12px !important;
+  border: 1px solid #45413a !important;
+  border-radius: 8px !important;
+  color: #f1eee7 !important;
+  font: inherit;
+}
+
+#alfa-dashboard input:focus,
+#alfa-dashboard select:focus,
+#alfa-dashboard textarea:focus,
+#main-content input:focus,
+#main-content select:focus,
+#main-content textarea:focus {
+  outline: 2px solid rgba(235, 193, 101, .55);
+  outline-offset: 2px;
+  border-color: var(--alfa-gold) !important;
+}
+
+#alfa-dashboard .alfa-btn,
+#main-content button {
+  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+
+#alfa-dashboard .alfa-btn:hover,
+#main-content button:hover {
+  box-shadow: 0 5px 16px rgba(201, 162, 74, .16);
+}
+
+#alfa-dashboard .alfa-btn:active,
+#main-content button:active {
+  transform: translateY(1px);
+}
+
+#alfa-dashboard .alfa-table,
+#main-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+#alfa-dashboard .alfa-table {
+  min-width: 760px;
+}
+
+#alfa-dashboard .alfa-table th,
+#main-content table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #191816;
+  white-space: nowrap;
+}
+
+#alfa-dashboard .alfa-table td,
+#main-content table td {
+  line-height: 1.45;
+  vertical-align: middle;
+}
+
+#alfa-dashboard .alfa-table tbody tr:hover td,
+#main-content table tbody tr:hover td {
+  background: rgba(201, 162, 74, .055);
+}
+
+#alfa-dashboard .pill {
+  border: 1px solid rgba(201, 162, 74, .3);
+  padding: 5px 9px;
+  letter-spacing: .035em;
+}
+
+#alfa-dashboard button:focus-visible,
+#main-content button:focus-visible {
+  outline: 2px solid var(--alfa-gold-light);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  #alfa-dashboard .alfa-main {
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  #alfa-dashboard .alfa-title {
+    font-size: 1.7rem;
+  }
+
+  #alfa-dashboard .alfa-panel {
+    padding: 14px;
+    border-radius: 10px;
+  }
+
+  #alfa-dashboard .alfa-actions > input {
+    width: 100%;
+    min-width: 0 !important;
+  }
+
+  #main-content {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+}
+/* ALFA LOGIN POLISH — mejor legibilidad y ajuste móvil */
+#modalWindow {
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#modalWindow .moto-login-fields {
+  gap: 8px;
+}
+
+#modalWindow .moto-input {
+  min-height: 38px;
+  padding: 8px 30px 8px 30px;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+#modalWindow .moto-input:focus {
+  outline: 2px solid rgba(235, 193, 101, .5);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px rgba(235, 193, 101, .28);
+}
+
+#modalWindow .moto-eye {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+}
+
+#modalWindow .moto-eye:hover,
+#modalWindow .moto-eye:focus-visible {
+  color: #ebc165;
+  background: rgba(201, 162, 74, .12);
+}
+
+#modalWindow .moto-forgot {
+  min-height: 28px;
+  font-size: 11px;
+}
+
+#modalWindow .moto-enter {
+  min-height: 42px;
+  font-size: 13px;
+}
+
+#modalWindow .moto-enter:focus-visible,
+#modalWindow button:focus-visible {
+  outline: 2px solid #ebc165;
+  outline-offset: 3px;
+}
+
+#modalWindow .demo-metal-plate {
+  min-height: 54px;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#modalWindow .demo-metal-plate:hover {
+  box-shadow: 0 0 18px rgba(201, 162, 74, .14);
+}
+
+@media (max-width: 640px) {
+  #loginModalOverlay {
+    padding: 10px;
+  }
+
+  #modalWindow {
+    width: 100%;
+    max-height: calc(100dvh - 20px);
+    border-radius: 14px;
+  }
+
+  #modalWindow .moto-wheel-wrap {
+    width: min(290px, 74vw);
+    height: min(290px, 74vw);
+  }
+
+  #modalWindow .moto-hub {
+    width: min(205px, 55vw);
+    height: min(205px, 55vw);
+  }
+}
+
+@media (max-height: 720px) and (min-width: 641px) {
+  #modalWindow .moto-wheel-wrap {
+    width: 300px;
+    height: 300px;
+  }
+}
+/* ALFA LOGIN MOTION AND PLATE REFINEMENT */
+#modalWindow .moto-wheel-wrap {
+  width: 390px;
+  height: 390px;
+  max-width: min(82vw, 100%);
+  max-height: min(82vw, 100%);
+}
+
+#modalWindow .moto-hub {
+  width: 238px;
+  height: 238px;
+}
+
+#modalWindow .moto-login-fields {
+  gap: 10px;
+}
+
+#modalWindow .moto-input {
+  min-height: 46px;
+  padding: 10px 34px;
+  font-size: 14px;
+}
+
+#modalWindow .moto-enter {
+  min-height: 46px;
+  width: 90%;
+  font-size: 14px;
+}
+
+#modalWindow.profile-admin { --alfa-profile-color: #c9a24a; }
+#modalWindow.profile-motero { --alfa-profile-color: #e11d48; }
+#modalWindow.profile-taller { --alfa-profile-color: #38bdf8; }
+
+#modalWindow.profile-admin #wheelAssemblyWrapper.revving-high::after {
+  border-color: #c9a24a;
+  box-shadow: 0 0 30px rgba(201, 162, 74, .95), inset 0 0 18px rgba(201, 162, 74, .3);
+}
+
+#modalWindow.profile-motero #wheelAssemblyWrapper.revving-high::after {
+  border-color: #e11d48;
+  box-shadow: 0 0 30px rgba(225, 29, 72, .95), inset 0 0 18px rgba(225, 29, 72, .3);
+}
+
+#modalWindow.profile-taller #wheelAssemblyWrapper.revving-high::after {
+  border-color: #38bdf8;
+  box-shadow: 0 0 30px rgba(56, 189, 248, .95), inset 0 0 18px rgba(56, 189, 248, .3);
+}
+
+#modalWindow.profile-admin #wheelAssemblyWrapper.login-role-glow { filter: drop-shadow(0 0 24px rgba(201, 162, 74, .65)); }
+#modalWindow.profile-motero #wheelAssemblyWrapper.login-role-glow { filter: drop-shadow(0 0 24px rgba(225, 29, 72, .65)); }
+#modalWindow.profile-taller #wheelAssemblyWrapper.login-role-glow { filter: drop-shadow(0 0 24px rgba(56, 189, 248, .65)); }
+
+#modalWindow .demo-metal-plate {
+  min-height: 66px;
+  padding: 14px !important;
+  border: 2px solid #f4eedc !important;
+  border-radius: 7px !important;
+  background: linear-gradient(145deg, #cfc7b6 0%, #f4efdf 18%, #ded7c7 54%, #f5f1e5 100%) !important;
+  color: #171510 !important;
+  box-shadow: inset 0 0 0 2px rgba(35, 32, 25, .2), inset 0 1px 0 rgba(255, 255, 255, .85), 0 7px 16px rgba(0, 0, 0, .45) !important;
+}
+
+#modalWindow #plateAdmin { --plate-accent: #9a721d; }
+#modalWindow #plateRider { --plate-accent: #bf1d43; }
+#modalWindow #plateChief { --plate-accent: #247da3; }
+
+#modalWindow .demo-metal-plate::before {
+  content: "ALFA";
+  position: absolute;
+  top: 4px;
+  right: 34px;
+  color: var(--plate-accent);
+  font: 900 8px/1 monospace;
+  letter-spacing: .2em;
+}
+
+#modalWindow .demo-metal-plate::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--plate-accent);
+}
+
+#modalWindow .demo-metal-plate .font-label-sm {
+  color: #171510 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: .11em !important;
+  text-shadow: 0 1px rgba(255, 255, 255, .6);
+}
+
+@media (max-width: 640px) {
+  #modalWindow .moto-wheel-wrap {
+    width: min(330px, 82vw);
+    height: min(330px, 82vw);
+  }
+
+  #modalWindow .moto-hub {
+    width: min(218px, 58vw);
+    height: min(218px, 58vw);
+  }
+}
+
+@media (max-height: 560px) and (min-width: 641px) {
+  #modalWindow .moto-wheel-wrap {
+    width: 330px;
+    height: 330px;
+  }
+
+  #modalWindow .moto-hub {
+    width: 210px;
+    height: 210px;
+  }
+}
+/* ALFA LOGIN LIVING LIGHT EFFECTS */
+#modalWindow .moto-hub { transform-origin: center; }
+#modalWindow .moto-hub.hub-revving { animation: alfa-hub-spin 1.75s cubic-bezier(.12,.82,.24,1) both; }
+
+@keyframes alfa-hub-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(1080deg); }
+}
+
+@keyframes alfa-light-blink {
+  from { opacity: .35; filter: brightness(.8); }
+  to { opacity: 1; filter: brightness(2); }
+}
+
+@keyframes alfa-frame-gold {
+  0%,100% { box-shadow: 0 0 28px rgba(201,162,74,.58), inset 0 0 16px rgba(201,162,74,.12); }
+  50% { box-shadow: 0 0 72px rgba(201,162,74,1), inset 0 0 34px rgba(201,162,74,.42); }
+}
+@keyframes alfa-frame-red {
+  0%,100% { box-shadow: 0 0 28px rgba(225,29,72,.58), inset 0 0 16px rgba(225,29,72,.12); }
+  50% { box-shadow: 0 0 72px rgba(225,29,72,1), inset 0 0 34px rgba(225,29,72,.42); }
+}
+@keyframes alfa-frame-blue {
+  0%,100% { box-shadow: 0 0 28px rgba(56,189,248,.58), inset 0 0 16px rgba(56,189,248,.12); }
+  50% { box-shadow: 0 0 72px rgba(56,189,248,1), inset 0 0 34px rgba(56,189,248,.42); }
+}
+
+@keyframes alfa-wheel-gold {
+  0%,100% { filter: drop-shadow(0 0 18px rgba(201,162,74,.48)); }
+  50% { filter: drop-shadow(0 0 42px rgba(201,162,74,1)); }
+}
+@keyframes alfa-wheel-red {
+  0%,100% { filter: drop-shadow(0 0 18px rgba(225,29,72,.48)); }
+  50% { filter: drop-shadow(0 0 42px rgba(225,29,72,1)); }
+}
+@keyframes alfa-wheel-blue {
+  0%,100% { filter: drop-shadow(0 0 18px rgba(56,189,248,.48)); }
+  50% { filter: drop-shadow(0 0 42px rgba(56,189,248,1)); }
+}
+
+#modalWindow.revving-high.profile-admin { animation: alfa-frame-gold .24s ease-in-out infinite; }
+#modalWindow.revving-high.profile-motero { animation: alfa-frame-red .24s ease-in-out infinite; }
+#modalWindow.revving-high.profile-taller { animation: alfa-frame-blue .24s ease-in-out infinite; }
+
+#modalWindow.profile-admin #wheelAssemblyWrapper.revving-high { animation: alfa-wheel-gold .2s ease-in-out infinite; }
+#modalWindow.profile-motero #wheelAssemblyWrapper.revving-high { animation: alfa-wheel-red .2s ease-in-out infinite; }
+#modalWindow.profile-taller #wheelAssemblyWrapper.revving-high { animation: alfa-wheel-blue .2s ease-in-out infinite; }
+
+#modalWindow.revving-high .pointer-events-none {
+  background: var(--alfa-profile-color) !important;
+  box-shadow: 0 0 14px var(--alfa-profile-color), 0 0 26px var(--alfa-profile-color);
+  animation: alfa-light-blink .18s steps(2,end) infinite alternate;
+}
+
+#modalWindow.revving-high.profile-admin #wheelAssemblyWrapper.revving-high::after { animation: alfa-light-blink .18s ease-in-out infinite alternate; }
+#modalWindow.revving-high.profile-motero #wheelAssemblyWrapper.revving-high::after { animation: alfa-light-blink .18s ease-in-out infinite alternate; }
+#modalWindow.revving-high.profile-taller #wheelAssemblyWrapper.revving-high::after { animation: alfa-light-blink .18s ease-in-out infinite alternate; }
+
+#modalWindow.profile-admin .moto-caliper { background: linear-gradient(90deg,#d0a43c,#80550e 65%,#3b2605); border-color:#f2c85d; }
+#modalWindow.profile-motero .moto-caliper { background: linear-gradient(90deg,#f22b55,#8a0915 65%,#3b0005); border-color:#ff5360; }
+#modalWindow.profile-taller .moto-caliper { background: linear-gradient(90deg,#38bdf8,#12618d 65%,#06283c); border-color:#7dd3fc; }
+
+#modalWindow.revving-high .moto-caliper {
+  animation: alfa-light-blink .14s steps(2,end) infinite alternate;
+  box-shadow: 0 0 25px var(--alfa-profile-color), 0 0 45px var(--alfa-profile-color);
+}
+
+#modalWindow.revving-high .moto-caliper b {
+  background: #fff;
+  box-shadow: 0 0 12px #fff, 0 0 22px var(--alfa-profile-color);
+  animation: alfa-light-blink .12s steps(2,end) infinite alternate;
+}
+
+#modalWindow.revving-high .moto-led { animation-duration: .18s; }
+#modalWindow.revving-high.profile-admin .moto-hub { animation: alfa-hub-ring-gold .24s ease-in-out infinite; }
+#modalWindow.revving-high.profile-motero .moto-hub { animation: alfa-hub-ring-red .24s ease-in-out infinite; }
+#modalWindow.revving-high.profile-taller .moto-hub { animation: alfa-hub-ring-blue .24s ease-in-out infinite; }
+
+@keyframes alfa-hub-ring-gold { 50% { box-shadow: 0 0 58px rgba(201,162,74,1), inset 0 0 36px rgba(201,162,74,.65); } }
+@keyframes alfa-hub-ring-red { 50% { box-shadow: 0 0 58px rgba(225,29,72,1), inset 0 0 36px rgba(225,29,72,.65); } }
+@keyframes alfa-hub-ring-blue { 50% { box-shadow: 0 0 58px rgba(56,189,248,1), inset 0 0 36px rgba(56,189,248,.65); } }
+
+#modalWindow .demo-metal-plate.profile-selected::after {
+  animation: alfa-light-blink .18s steps(2,end) infinite alternate;
+  box-shadow: 0 0 14px var(--plate-accent), 0 0 25px var(--plate-accent);
+}
+/* ALFA PROFESSIONAL WHEEL AND PLATES */
+#modalWindow .moto-wheel-shadow {
+  inset: 1px;
+  background: radial-gradient(circle, #090a0b 0 60%, #070809 61% 100%);
+  box-shadow: inset 0 0 30px #000, 0 0 0 3px #090a0b, 0 0 0 5px #272a2c, 0 0 30px rgba(0,0,0,.95);
+}
+
+#modalWindow .moto-tire-tread {
+  inset: 0;
+  border: 0;
+  background:
+    repeating-linear-gradient(45deg, #101214 0 3px, #25282a 3px 5px, #090a0b 5px 9px),
+    repeating-linear-gradient(-45deg, transparent 0 6px, rgba(255,255,255,.12) 6px 7px, transparent 7px 13px);
+  -webkit-mask: radial-gradient(circle, transparent 0 85%, #000 86% 100%);
+  mask: radial-gradient(circle, transparent 0 85%, #000 86% 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,.1), 0 0 0 2px #050607;
+}
+
+#modalWindow .moto-tire-tread::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 2px solid rgba(145,151,154,.24);
+  border-radius: 50%;
+  box-shadow: inset 0 0 10px #000;
+}
+
+#modalWindow .moto-rim-outer {
+  border: 8px solid #aeb7bb;
+  background: radial-gradient(circle, #292d30 0 58%, #111315 59% 100%);
+  box-shadow: 0 0 0 2px #454b4f, inset 0 0 18px #000, 0 0 8px rgba(190,198,201,.25);
+}
+
+#modalWindow .moto-rim-inner {
+  border-width: 4px;
+  box-shadow: 0 0 12px rgba(201,162,74,.5), inset 0 0 14px #000;
+}
+
+#modalWindow .moto-spokes i {
+  width: 6px;
+  height: 55%;
+  background: linear-gradient(90deg, #43494c 0%, #e1e5e6 40%, #767e82 72%, #303538 100%);
+  box-shadow: 0 0 3px #000, 0 0 1px rgba(255,255,255,.35);
+}
+
+#modalWindow .moto-disc {
+  border: 5px solid #858d91;
+  background: repeating-conic-gradient(from 3deg, #92999b 0deg 1.5deg, #24282a 2deg 7deg, #555d61 7.5deg 8deg, #171a1c 9deg 14deg);
+  box-shadow: inset 0 0 15px #111, 0 0 0 2px #34393c, 0 0 6px #000;
+}
+
+#modalWindow .moto-hub {
+  width: 218px;
+  height: 218px;
+  background: radial-gradient(circle at 35% 28%, #303436 0%, #17191a 48%, #08090a 78%);
+  border-width: 3px;
+  box-shadow: 0 0 30px rgba(0,0,0,.98), inset 0 0 24px rgba(201,162,74,.3), 0 0 0 4px rgba(8,9,10,.8);
+}
+
+#modalWindow .moto-hub-badge {
+  min-height: 24px;
+  padding: 4px 9px;
+  border-color: rgba(201,162,74,.62);
+  font-size: 10px;
+}
+
+#modalWindow .moto-caliper {
+  border-radius: 7px 4px 4px 7px;
+  box-shadow: 0 0 12px rgba(0,0,0,.8), inset 0 0 6px rgba(255,255,255,.15);
+}
+
+#modalWindow .demo-metal-plate {
+  border: 1px solid #747b7e !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #414548 0%, #1a1d1f 24%, #34383b 48%, #141719 72%, #2b2f31 100%) !important;
+  color: #f1e8d5 !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 0 0 2px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.55) !important;
+}
+
+#modalWindow .demo-metal-plate .font-label-sm {
+  color: #f2ebdd !important;
+  font-size: 12px !important;
+  letter-spacing: .13em !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.8);
+}
+
+#modalWindow .demo-metal-plate::before {
+  color: #e4c16e;
+  text-shadow: 0 0 8px rgba(235,193,101,.4);
+}
+
+#modalWindow .demo-metal-plate::after {
+  height: 2px;
+  opacity: .9;
+  box-shadow: 0 0 8px var(--plate-accent);
+}
+
+#modalWindow #plateAdmin { border-color: rgba(201,162,74,.68) !important; }
+#modalWindow #plateRider { border-color: rgba(225,29,72,.72) !important; }
+#modalWindow #plateChief { border-color: rgba(56,189,248,.72) !important; }
+
+@media (max-width: 640px) {
+  #modalWindow .moto-hub {
+    width: min(200px, 54vw);
+    height: min(200px, 54vw);
+  }
+}
+/* ALFA WHEEL BRAKE DETAIL */
+#modalWindow .moto-rim-inner { z-index: 1; }
+#modalWindow .moto-spokes { z-index: 3; }
+#modalWindow .moto-disc {
+  inset: 51px;
+  z-index: 2;
+  border: 5px solid #858d91;
+  background: repeating-conic-gradient(from 3deg, #92999b 0deg 1.5deg, #24282a 2deg 7deg, #555d61 7.5deg 8deg, #171a1c 9deg 14deg);
+}
+
+@media (max-width: 640px) {
+  #modalWindow .moto-disc { inset: 32px; }
+}
+/* ALFA TIRE BRAND ONLY */
+#modalWindow .moto-tire-tread::after {
+  content: "ALFA";
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(205, 211, 212, .58);
+  font: 800 7px/1 monospace;
+  letter-spacing: .25em;
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}
+/* ALFA VISIBLE TIRE TREAD */
+#modalWindow .moto-tire-tread {
+  background:
+    repeating-conic-gradient(from 4deg, rgba(178,185,188,.75) 0deg 1.2deg, transparent 1.5deg 9deg),
+    repeating-linear-gradient(45deg, #101315 0 4px, #252a2d 4px 7px, #080a0b 7px 12px);
+  -webkit-mask: radial-gradient(circle, transparent 0 83%, #000 85% 100%);
+  mask: radial-gradient(circle, transparent 0 83%, #000 85% 100%);
+}
+
+#modalWindow .moto-wheel-rotor::after {
+  content: "ALFA";
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  z-index: 5;
+  transform: translateX(-50%);
+  color: rgba(218,224,226,.78);
+  font: 900 8px/1 monospace;
+  letter-spacing: .28em;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+/* TIRE: visible tread; selection remains calm until login */
+#modalWindow .moto-tire-tread {
+  background:
+    repeating-conic-gradient(from 2deg, rgba(150,159,163,.82) 0deg 1.7deg, transparent 2deg 9deg),
+    repeating-linear-gradient(45deg, #101315 0 4px, #303639 4px 7px, #080a0b 7px 12px);
+  -webkit-mask: radial-gradient(circle, transparent 0 82%, #000 85% 100%);
+  mask: radial-gradient(circle, transparent 0 82%, #000 85% 100%);
+}
+#modalWindow .moto-tire-tread::before { border-color: rgba(190,198,201,.44); }
+#modalWindow .moto-wheel-rotor::after { font-size: 10px; color: rgba(230,235,237,.9); }
+#modalWindow .demo-metal-plate.profile-selected::after { animation: none; box-shadow: 0 0 5px var(--plate-accent); }
+#modalWindow.revving-high .demo-metal-plate.profile-selected::after {
+  animation: alfa-light-blink .18s steps(2,end) infinite alternate;
+  box-shadow: 0 0 14px var(--plate-accent), 0 0 25px var(--plate-accent);
+}
+/* Banda del neumático: surcos visibles que giran junto con el conjunto de rueda. */
+#modalWindow .moto-tire-tread {
+  background:
+    repeating-conic-gradient(from 0deg, rgba(205,213,216,.92) 0deg 1.1deg, #111517 1.3deg 3deg, #333a3d 3.2deg 4.1deg, #080a0b 4.3deg 8deg),
+    repeating-linear-gradient(48deg, #090b0c 0 3px, #41494d 3px 5px, #15191b 5px 8px, #070809 8px 11px) !important;
+  -webkit-mask: radial-gradient(circle, transparent 0 81%, #000 84% 100%);
+  mask: radial-gradient(circle, transparent 0 81%, #000 84% 100%);
+  filter: drop-shadow(0 0 2px rgba(190,198,201,.28));
+}
+#modalWindow .moto-tire-tread::before {
+  border-color: rgba(210,218,221,.72) !important;
+  box-shadow: 0 0 5px rgba(190,198,201,.26);
+}
