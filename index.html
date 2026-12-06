@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 
 <html class="dark" lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..900;1,300..900&amp;family=Oswald:wght@200..700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
 <link href="assets/styles.css?v=login-effects-20261130" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"tertiary-fixed-dim":"#b9c8de","on-tertiary-fixed-variant":"#39485a","on-surface-variant":"#d1c5b2","on-tertiary-fixed":"#0d1c2d","on-error":"#690005","secondary-container":"#8b1e2d","surface":"#131313","inverse-primary":"#795900","surface-dim":"#131313","outline":"#9a8f7e","error":"#ffb4ab","on-secondary":"#680017","primary-fixed-dim":"#ebc165","tertiary":"#b9c8de","secondary-fixed-dim":"#ffb3b4","on-secondary-fixed":"#40000b","on-surface":"#e5e2e1","surface-variant":"#353534","inverse-on-surface":"#313030","secondary-fixed":"#ffdada","primary-container":"#c9a24a","on-secondary-container":"#ff9da1","primary-fixed":"#ffdf9e","background":"#131313","on-primary-container":"#4f3900","surface-container-low":"#1c1b1b","primary":"#ebc165","surface-container-highest":"#353534","on-primary":"#3f2e00","secondary":"#ffb3b4","error-container":"#93000a","outline-variant":"#4e4637","inverse-surface":"#e5e2e1","tertiary-fixed":"#d4e4fa","surface-container-high":"#2a2a2a","surface-tint":"#ebc165","on-secondary-fixed-variant":"#881c2b","surface-container-lowest":"#0e0e0e","on-tertiary-container":"#303e50","surface-container":"#201f1f","on-primary-fixed":"#261a00","on-tertiary":"#233143","surface-bright":"#393939","on-background":"#e5e2e1","on-primary-fixed-variant":"#5b4300","tertiary-container":"#9aa9be","on-error-container":"#ffdad6"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"gutter-mobile":"0.75rem","space-lg":"1.5rem","space-sm":"0.5rem","space-xl":"2.5rem","gutter":"1.25rem","margin-mobile":"1rem","space-xs":"0.25rem","space-md":"1rem","margin":"2rem"},"fontFamily":{"headline-lg-mobile":["Oswald"],"headline-md":["Oswald"],"body-lg":["Chivo"],"label-md":["Space Mono"],"headline-sm":["Oswald"],"label-sm":["Space Mono"],"headline-lg":["Oswald"],"body-md":["Chivo"],"headline-xl":["Oswald"],"body-sm":["Chivo"],"headline-xl-mobile":["Oswald"],"label-lg":["Space Mono"]},"fontSize":{"headline-lg-mobile":["28px",{"lineHeight":"36px","fontWeight":"600"}],"headline-md":["24px",{"lineHeight":"32px","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"500"}],"label-sm":["10px",{"lineHeight":"14px","fontWeight":"400"}],"headline-lg":["36px",{"lineHeight":"44px","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"headline-xl":["48px",{"lineHeight":"56px","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"headline-xl-mobile":["32px",{"lineHeight":"40px","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"700"}]}}}};</script>
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Define estilos base y de interfaz de la página principal. */
 <style>
 @keyframes spin-wheel {0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
 .wheel-rotating{animation:spin-wheel 8s linear infinite}.wheel-revving{animation:spin-wheel .32s linear infinite!important}
@@ -25,6 +26,7 @@
 @media(max-width:900px){.alfa-dash{grid-template-columns:1fr}.alfa-side{position:relative;top:0;height:auto}.alfa-grid{grid-template-columns:repeat(2,1fr)}.gps-results{grid-template-columns:1fr}.game-board{grid-template-columns:1fr}.alfa-form{grid-template-columns:1fr}.full{grid-column:auto}}
 </style>
 <style id="alfa-login-fix-style">
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ajusta la presentación y visibilidad del modal de inicio de sesión. */
 /* ALFA LOGIN — motorcycle wheel */
 .moto-wheel-wrap{position:relative;width:350px;height:350px;max-width:82vw;max-height:82vw;border-radius:50%;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 0 24px rgba(0,0,0,.9));transition:filter .35s ease,transform .35s ease}
 .moto-wheel-shadow{position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,#090909 0 62%,#050505 63% 100%);box-shadow:inset 0 0 25px #000,0 0 0 2px #222,0 0 35px rgba(0,0,0,.95)}
@@ -56,7 +58,22 @@
 .profile-selected{transform:translateX(3px);box-shadow:0 0 18px var(--profile-glow)!important;border-color:var(--profile-color)!important}
 .login-role-glow{transition:box-shadow .25s ease,filter .25s ease}.profile-admin .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(201,162,74,.62),inset 0 0 10px rgba(235,193,101,.5)}.profile-motero .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(225,29,72,.68),inset 0 0 10px rgba(255,85,122,.5)}.profile-taller .moto-wheel-wrap.login-role-glow{box-shadow:inset 0 0 32px rgba(56,189,248,.68),inset 0 0 10px rgba(125,211,252,.5)}.profile-admin .moto-rim-inner{border-color:#c9a24a;box-shadow:0 0 13px rgba(201,162,74,.55),inset 0 0 12px #000}.profile-motero .moto-rim-inner{border-color:#e11d48;box-shadow:0 0 13px rgba(225,29,72,.65),inset 0 0 12px #000}.profile-taller .moto-rim-inner{border-color:#38bdf8;box-shadow:0 0 13px rgba(56,189,248,.65),inset 0 0 12px #000}
 @media(max-width:640px){.moto-wheel-wrap{width:290px;height:290px}.moto-hub{width:174px;height:174px}.moto-disc{inset:68px}.moto-spokes{inset:48px}.moto-rim-outer{inset:29px}.moto-rim-inner{inset:44px}.moto-caliper{right:22px;top:72px;transform:scale(.85)}}
-</style></head><body class="bg-background font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.85)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="relative flex items-center justify-center"><div class="absolute inset-0 bg-primary/20 blur-md rounded-full"></div><img alt="Logo ALFA" class="relative h-10 w-auto max-w-[150px] object-contain drop-shadow-[0_0_8px_rgba(201,162,74,0.4)]" src="assets/images/alfa-logo.png"/></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]"><a aria-current="page" class="uppercase tracking-wider transition-colors duration-150 text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]" data-path="inicio" href="#">Inicio</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="noticias" href="#">Noticias</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="taller" href="#">Taller</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="marcas-aliadas" href="#">Marcas Aliadas</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="comunidad" href="#">Comunidad</a></nav><div class="flex items-center gap-space-md"><a id="headerLoginBtn" class="group relative inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary-container text-on-primary-container hover:bg-primary font-headline-sm text-label-md uppercase tracking-wider rounded transition-all duration-150 shadow-[0_0_12px_rgba(201,162,74,0.3)] hover:shadow-[0_0_20px_rgba(235,193,101,0.6)] border-t border-primary-fixed" data-path="login" href="#" onclick="event.preventDefault();openLoginModal();"><span class="material-symbols-outlined text-[18px] text-on-primary-container">speed</span><span>Ingresar</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
+</style><style id="alfa-header-logo-style">
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Da formato al logotipo de ALFA en el encabezado. */
+  header img[src*="alfa-logo" i] {
+    height: 52px !important;
+    max-height: 52px !important;
+    max-width: 210px !important;
+    width: auto !important;
+    filter: drop-shadow(0 0 12px rgba(235, 193, 101, 0.45)) !important;
+    transition: transform .22s ease, filter .22s ease;
+  }
+  header img[src*="alfa-logo" i]:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 18px rgba(235, 193, 101, 0.72)) !important;
+  }
+</style>
+</head><body class="bg-background font-body-md text-on-background selection:bg-primary-container selection:text-on-primary-container"><header class="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-primary-container/40 shadow-[0_4px_20px_rgba(0,0,0,0.85)]"><div class="h-20 w-full px-gutter flex items-center justify-between"><div class="flex items-center gap-space-md"><div class="relative flex items-center justify-center"><div class="absolute inset-0 bg-primary/20 blur-md rounded-full"></div><img alt="Logo ALFA" class="relative h-10 w-auto max-w-[150px] object-contain drop-shadow-[0_0_8px_rgba(201,162,74,0.4)]" src="assets/images/alfa-logo.png"/></div></div><nav class="hidden lg:flex items-center gap-space-xl" data-active-classes="text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]"><a aria-current="page" class="uppercase tracking-wider transition-colors duration-150 text-primary font-bold drop-shadow-[0_0_8px_rgba(235,193,101,0.5)]" data-path="inicio" href="#">Inicio</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="noticias" href="#">Noticias</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="taller" href="#">Taller</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="marcas-aliadas" href="#">Marcas Aliadas</a><a class="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-150" data-path="comunidad" href="#">Comunidad</a></nav><div class="flex items-center gap-space-md"><a id="headerLoginBtn" class="group relative inline-flex items-center gap-space-xs px-space-md py-space-sm bg-primary-container text-on-primary-container hover:bg-primary font-headline-sm text-label-md uppercase tracking-wider rounded transition-all duration-150 shadow-[0_0_12px_rgba(201,162,74,0.3)] hover:shadow-[0_0_20px_rgba(235,193,101,0.6)] border-t border-primary-fixed" data-path="login" href="#" onclick="event.preventDefault();openLoginModal();"><span class="material-symbols-outlined text-[18px] text-on-primary-container">speed</span><span>Ingresar</span></a></div></div></header><main class="w-full pt-20 bg-background"><div class="flex flex-col w-full">
 <!-- AMBIENT WORKSHOP BACKLIGHT ACCENT -->
 <div class="relative w-full overflow-hidden">
 <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-primary/10 via-secondary-container/10 to-transparent blur-[120px] pointer-events-none"></div>
@@ -557,6 +574,7 @@
 <script>
     (function initAlfaApp() {
       // Diagnostic Telemetry Modal
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Inicializa los controles y eventos del panel de diagnóstico y formularios de acceso. */
       const diagBtn = document.getElementById('open-diagnostic-btn');
       const diagModal = document.getElementById('diagnostic-panel');
       const closeDiagBtn = document.getElementById('close-diagnostic-btn');
@@ -613,18 +631,14 @@
 <section class="hidden" id="alfa-dashboard">
 <div class="alfa-dash">
 <aside class="alfa-side">
-<div class="brand">ALFA // CONTROL</div>
-<div class="alfa-sub" id="dash-role" style="margin-bottom:18px"></div>
 <nav class="alfa-nav">
-<button class="active" data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="resumen">◈ Resumen general</button>
-<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="motos">🏍️ Gestión de Motos</button>
+<button data-roles="ADMINISTRADOR" data-view="usuarios"><span class="alfa-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="alfa-btn-label">Gestión de Usuarios</span></button>
+<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="motos"><span class="alfa-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l2 5h-4l-3 4H8l-2-3h5l2-6z"/></svg></span><span class="alfa-btn-label">Gestión de Motos</span></button>
 <button data-roles="ADMINISTRADOR,TALLER" data-view="taller">🏪 Gestión de Taller</button>
+<button data-roles="ADMINISTRADOR" data-view="integral"><span class="alfa-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span><span class="alfa-btn-label">Gestión Integral</span></button>
 <button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="servicios">🔧 Gestión de Servicios</button>
-<button data-roles="ADMINISTRADOR" data-view="integral">📊 Gestión Integral</button>
-<button data-roles="ADMINISTRADOR,MOTERO" data-view="gps">📍 Talleres cercanos / GPS</button>
-<button data-roles="ADMINISTRADOR,MOTERO,TALLER" data-view="citas">📅 Mis citas</button>
 </nav>
-<button class="alfa-btn red" onclick="logoutAlfa()" style="margin-top:18px;width:100%">SALIR DEL SISTEMA</button>
+<button class="alfa-btn red" onclick="logoutAlfa()" style="margin-top:18px;width:100%"><span class="alfa-btn-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span class="alfa-btn-label">Salir del Sistema</span></button>
 </aside>
 <main class="alfa-main"><div id="dash-content"></div></main>
 </div>
@@ -675,10 +689,15 @@ const ALFA_DATA={
 };
 let alfaRole=null,alfaUser=null,selectedGameItem=null,currentLevel=1;
 let alfaWheelSpin=null,alfaHubSpin=null;
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Abre el modal de inicio de sesión mostrando su contenedor. */
 function openLoginModal(){const m=document.getElementById('loginModalOverlay');if(m){m.classList.remove('hidden');m.classList.add('flex')}}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Cierra el modal de inicio de sesión ocultando su contenedor. */
 function closeLoginModal(){const m=document.getElementById('loginModalOverlay');if(m){m.classList.add('hidden');m.classList.remove('flex')}}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Abre un modal genérico de ALFA agregando la clase open. */
 function openAlfaModal(id){document.getElementById(id)?.classList.add('open')}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Cierra un modal genérico de ALFA removiendo la clase open. */
 function closeAlfaModal(id){document.getElementById(id)?.classList.remove('open')}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Carga y resalta las credenciales de demostración según el rol seleccionado. */
 function applyDemoPlate(roleTag,user,pass,desc,rpmText,plateId,color,glow){
  const modal=document.getElementById('modalWindow');
  const wheel=document.getElementById('wheelAssemblyWrapper');
@@ -864,30 +883,61 @@ window.alfaAnimarIngreso = function(role) {
  }
 }
 ['hubUsername','hubPassword'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();document.getElementById('igniteMasterBtn')?.click();}}));
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Alterna la visibilidad de la contraseña entre texto plano y oculto. */
 function togglePassVisibility(){const input=document.getElementById('hubPassword'),icon=document.getElementById('hubToggleIcon');if(!input)return;input.type=input.type==='password'?'text':'password';if(icon)icon.textContent=input.type==='password'?'visibility':'visibility_off'}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Renderiza los talleres cercanos disponibles en los contenedores del módulo GPS. */
 function renderNearby(demo=false){if(alfaRole==='TALLER'){alert('El módulo GPS es exclusivo para ADMINISTRADOR y MOTERO.');return;}const data=ALFA_DATA.talleres;const html=data.map(x=>`<div class="alfa-panel"><h3>${x[1]}</h3><p>${x[2]} · ${x[3]}</p><span class="pill">ACTIVO</span></div>`).join('');const targets=[document.getElementById('gpsResults'),document.getElementById('dashGpsResults')].filter(Boolean);targets.forEach(t=>t.innerHTML=html)}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Solicita la geolocalización del navegador o activa la demo de Bogotá para GPS. */
 function requestGPS(){if(alfaRole==='TALLER'){alert('El módulo GPS es exclusivo para ADMINISTRADOR y MOTERO.');return;}const status=document.getElementById('gpsStatus');if(!navigator.geolocation){if(status)status.textContent='GPS no disponible en este navegador. Puedes usar la demo de Bogotá.';renderNearby(true);return}if(status)status.textContent='Solicitando ubicación…';navigator.geolocation.getCurrentPosition(()=>{if(status)status.textContent='Ubicación recibida. Mostrando talleres ALFA.';renderNearby(false)},()=>{if(status)status.textContent='No se pudo obtener la ubicación. Mostrando demo de Bogotá.';renderNearby(true)})}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Cierra la sesión activa, limpia el almacenamiento y regresa a la vista pública. */
 function logoutAlfa(){localStorage.removeItem('alfaSession');alfaRole=null;alfaUser=null;const loginBtn=document.getElementById('headerLoginBtn');if(loginBtn){loginBtn.classList.remove('hidden');loginBtn.style.display='';}document.getElementById('alfa-dashboard').classList.add('hidden');document.querySelector('main.w-full')?.classList.remove('hidden');window.scrollTo(0,0)}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Verifica si el rol actual tiene permiso para acceder a la vista solicitada. */
 function roleCanView(view){
  const permissions={
-  ADMINISTRADOR:['resumen','motos','taller','servicios','integral','gps','citas'],
+  ADMINISTRADOR:['usuarios','motos','taller','integral','servicios'],
   MOTERO:['resumen','motos','servicios','gps','citas'],
   TALLER:['resumen','motos','taller','servicios','citas']
  };
  return (permissions[alfaRole]||[]).includes(view);
 }
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Muestra u oculta los botones del menú lateral según los permisos del rol activo. */
 function applyRolePermissions(){
  document.querySelectorAll('.alfa-nav button[data-view]').forEach(btn=>{
    btn.style.display=roleCanView(btn.dataset.view)?'':'none';
  });
 }
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Prepara y muestra el tablero principal al iniciar sesión con un rol válido. */
 function showDashboard(){applyRolePermissions();const loginBtn=document.getElementById('headerLoginBtn');if(loginBtn){loginBtn.classList.add('hidden');loginBtn.style.display='none';}document.querySelector('main.w-full')?.classList.add('hidden');document.getElementById('alfa-dashboard').classList.remove('hidden');document.getElementById('dash-role').innerHTML='<span class="role-'+(alfaRole==='ADMINISTRADOR'?'admin':alfaRole.toLowerCase())+'">● '+alfaRole+'</span> · '+alfaUser.name;renderView('resumen')}
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Construye y renderiza el contenido de cada módulo dentro de #dash-content. */
 function renderView(view){if(!roleCanView(view))view='resumen';const target=document.querySelector(`.alfa-nav button[data-view="${view}"]`);if(target&&target.style.display==='none'){view='resumen'}document.querySelectorAll('.alfa-nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));const c=document.getElementById('dash-content');let title='',html='';
 if(view==='resumen'){const isAdmin=alfaRole==='ADMINISTRADOR',isMotero=alfaRole==='MOTERO';title=isAdmin?'Centro de mando ALFA':'Panel de '+alfaRole;const motoCount=isAdmin?6:isMotero?2:2;const citaCount=isAdmin?5:isMotero?1:2;const orderCount=isAdmin?3:isMotero?1:2;html=`<div class="alfa-title">${title}</div><p class="alfa-sub">${isAdmin?'Operación global del ecosistema ALFA.':isMotero?'Tu operación de motocicletas, servicios y citas.':'Operación del taller y servicios asignados.'}</p><div class="alfa-grid"><div class="kpi"><div class="n">${motoCount}</div><div class="l">Motos</div></div><div class="kpi"><div class="n">${isAdmin?4:1}</div><div class="l">${isAdmin?'Talleres':'Taller'}</div></div><div class="kpi"><div class="n">${citaCount}</div><div class="l">Citas</div></div><div class="kpi"><div class="n">${orderCount}</div><div class="l">Órdenes</div></div></div><div class="alfa-panel"><h3>${isMotero?'Tu próxima operación':alfaRole==='TALLER'?'Operación de CHAPINERO RIDES67':'Flujo principal'}</h3><p style="color:#bbb">${isMotero?'Néstor Montaño → Yamaha MT-05 → C001 → Revisión general → 06/10/2026 10:30 AM.':alfaRole==='TALLER'?'CHAPINERO RIDES67 → 2 motos en operación → 2 citas → 1 servicio activo → 2 órdenes.':'Néstor Montaño → Yamaha MT-05 → ALF-026 → CHAPINERO RIDES67 → C001 → Revisión general → OT-00027 → COT-00021 · $215.000.'}</p><div class="alfa-actions"><button class="alfa-btn" onclick="renderView('motos')">VER MOTOS</button>${!alfaRole||alfaRole!=='TALLER'?'<button class="alfa-btn ghost" onclick="renderView(\'gps\')">BUSCAR TALLERES</button>':''}</div></div>`}
-else if(view==='motos'){title='Gestión de Motos';let rows=ALFA_DATA.motos;if(alfaRole==='MOTERO')rows=rows.filter(x=>x[1]===alfaUser.name||x[1]==='Néstor Montaño');if(alfaRole==='TALLER'){const tallerOwners=new Set(ALFA_DATA.citas.filter(x=>x[3]==='CHAPINERO RIDES67').map(x=>x[1]));rows=rows.filter(x=>tallerOwners.has(x[1]));}html=`<div class="alfa-title">${title}</div><p class="alfa-sub">${alfaRole==='ADMINISTRADOR'?'Todos los vehículos registrados en ALFA.':alfaRole==='TALLER'?'Vehículos relacionados con la operación de CHAPINERO RIDES67.':'Tus motocicletas registradas en ALFA.'}</p><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td><td>${x[5]}</td><td><span class="pill">${x[6]}</span></td></tr>`).join('')}</tbody></table></div><div class="alfa-actions"><button class="alfa-btn" onclick="location.href='modulo-gestion-motos/gestion-motos.html'">ABRIR MÓDULO COMPLETO</button></div>`}
-else if(view==='taller'){title='Gestión de Taller';html=`<div class="alfa-title">Talleres</div><p class="alfa-sub">Red de talleres ALFA registrados.</p><div class="alfa-grid">${ALFA_DATA.talleres.map(x=>`<div class="alfa-panel"><h3>${x[1]}</h3><p>${x[2]} · ${x[3]}</p><span class="pill">ACTIVO</span></div>`).join('')}</div><button class="alfa-btn" onclick="location.href='modulo-gestion-taller/gestion-taller.html'">ABRIR GESTIÓN DE TALLER</button>`}
-else if(view==='servicios'){title='Gestión de Servicios';html=`<div class="alfa-title">Catálogo de Servicios</div><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Servicio</th><th>Categoría</th><th>Tarifa</th></tr></thead><tbody>${ALFA_DATA.servicios.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('')}</tbody></table></div><button class="alfa-btn" onclick="location.href='modulo-gestion-servicios/gestion-servicio.html'">ABRIR GESTIÓN DE SERVICIOS</button>`}
-else if(view==='integral'){title='Gestión Integral & Analítica';html=`<div class="alfa-title">Gestión Integral & Analítica</div><p class="alfa-sub">Indicadores del ecosistema ALFA.</p><div class="alfa-grid"><div class="kpi"><div class="n">$1.84M</div><div class="l">Ingresos mes</div></div><div class="kpi"><div class="n">87%</div><div class="l">Eficiencia bahías</div></div><div class="kpi"><div class="n">4.8/5</div><div class="l">Satisfacción</div></div><div class="kpi"><div class="n">92%</div><div class="l">Órdenes finalizadas</div></div></div><div class="alfa-panel"><h3>Operación conectada</h3><p style="color:#bbb">Citas, órdenes, cotizaciones, rendimiento técnico, repuestos y satisfacción del cliente en un solo tablero.</p><button class="alfa-btn" onclick="location.href='modulo-gestion-integral/gestion-integral.html'">ABRIR GESTIÓN INTEGRAL</button></div>`}
+/* ==========================================================================
+ * Vista y CRUD (Crear, Editar, Eliminar) integrado en Gestión de Motos
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Sincroniza la lista de motos con localStorage, muestra el botón "+ NUEVO"
+ *     y agrega las acciones "Editar" y "Eliminar" en cada fila de Motos.
+ * ========================================================================== */
+/* ==========================================================================
+ * Rama de Gestión de Motos con CRUD (Crear, Editar, Eliminar) en renderView
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Construye el HTML de Gestión de Motos sin saltos de línea rotos dentro
+ *     de strings, incluyendo el botón "+ NUEVO" y las acciones por fila.
+ * ========================================================================== */
+else if(view==='motos'){
+  title='Gestión de Motos';
+  alfaEnsureMotosCrudState();
+  let rows=ALFA_DATA.motos.map((m,idx)=>({m,idx}));
+  if(alfaRole==='MOTERO')rows=rows.filter(({m})=>m[1]===alfaUser.name||m[1]==='Néstor Montaño');
+  if(alfaRole==='TALLER'){
+    const tallerOwners=new Set(ALFA_DATA.citas.filter(x=>x[3]==='CHAPINERO RIDES67').map(x=>x[1]));
+    rows=rows.filter(({m})=>tallerOwners.has(m[1]));
+  }
+  const subTxt=alfaRole==='ADMINISTRADOR'?'Todos los vehículos registrados en ALFA.':alfaRole==='TALLER'?'Vehículos relacionados con la operación de CHAPINERO RIDES67.':'Tus motocicletas registradas en ALFA.';
+  const filasHtml=rows.map(({m,idx})=>'<tr><td>'+m[0]+'</td><td>'+m[1]+'</td><td>'+m[2]+'</td><td>'+m[3]+'</td><td>'+m[5]+'</td><td><span class="pill">'+m[6]+'</span></td><td style="white-space:nowrap;display:flex;gap:6px"><button type="button" class="alfa-btn ghost" style="padding:4px 10px;font-size:11px" onclick="alfaAbrirModalMotoCrud('+idx+')">Editar</button><button type="button" class="alfa-btn ghost" style="padding:4px 10px;font-size:11px;border-color:rgba(225,29,72,.55);color:#fda4af" onclick="alfaEliminarMotoCrud('+idx+')">Eliminar</button></td></tr>').join('');
+  html='<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><div class="alfa-title">'+title+'</div><p class="alfa-sub">'+subTxt+'</p></div><button type="button" class="alfa-btn" onclick="alfaAbrirModalMotoCrud(-1)">+ NUEVO</button></div><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>'+filasHtml+'</tbody></table></div>';
+}
 else if(view==='citas'){title='Citas';let rows=ALFA_DATA.citas;if(alfaRole==='MOTERO')rows=rows.filter(x=>x[1]===alfaUser.name||x[1]==='Néstor Montaño');html=`<div class="alfa-title">Agenda de citas</div><div class="alfa-panel"><table class="alfa-table"><thead><tr><th>ID</th><th>Motero</th><th>Moto</th><th>Taller</th><th>Servicio</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>${rows.map(x=>`<tr>${x.map((v,i)=>`<td>${i===6?`<span class="pill">${v}</span>`:v}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
 else if(view==='gps'){title='Talleres cercanos';html=`<div class="alfa-title">Radar de talleres</div><p class="alfa-sub">Usa la ubicación del navegador para ordenar por cercanía.</p><div class="alfa-actions"><button class="alfa-btn blue" onclick="requestGPS()">📍 ACTIVAR GPS</button><button class="alfa-btn ghost" onclick="renderNearby(true)">DEMO BOGOTÁ</button></div><div id="dashGpsResults" class="gps-results" style="margin-top:18px"></div>`}
  c.innerHTML=html;
@@ -897,6 +947,7 @@ document.addEventListener('DOMContentLoaded',()=>{const session=localStorage.get
 </script>
 </div>
 <style id="alfa-sidebar-toggle-style">
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Controla la apariencia y posición del botón para contraer o abrir la barra lateral. */
 #alfaSidebarToggle{display:none;position:fixed;left:268px;top:92px;z-index:10000;width:40px;height:40px;border:1px solid #B68D2C;border-radius:10px;background:#121212;color:#B68D2C;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45)}
 #alfaSidebarToggle:hover{background:#201b10;transform:scale(1.04)}
 #alfaSidebarTarget{overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#B68D2C #111}
@@ -909,6 +960,7 @@ body.alfaSidebarClosed #alfaDashboardMain{margin-left:0!important;width:100%!imp
 <button id="alfaSidebarToggle" type="button" title="Ocultar menú lateral" aria-label="Ocultar menú lateral">☰</button>
 <script>
 (function(){
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Configura el botón de alternar barra lateral y sincroniza su estado con el tablero. */
  function setupSidebar(){
   const btn=document.getElementById('alfaSidebarToggle'); const dash=document.getElementById('alfa-dashboard'); if(!btn||!dash)return;
   const side=dash.querySelector('.alfa-side'); const main=dash.querySelector('.alfa-main'); if(!side)return;
@@ -921,5 +973,566 @@ body.alfaSidebarClosed #alfaDashboardMain{margin-left:0!important;width:100%!imp
 })();
 </script>
 <script src="assets/alfa-integration.js?v=users-filters-20261130"></script>
+
+  <!-- ALFA_UNIFIED_BUBBLE_START -->
+  <style id="alfa-unified-nav-style">
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Unifica los estilos de navegación del tablero y la burbuja indicadora activa. */
+    /* ==========================================================================
+     * Estilos del menú lateral ALFA: burbuja, íconos fijos y cierre compacto
+     * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+     * Para qué sirve:
+     *   - Estiliza la barra lateral con efecto glass y burbuja deslizante.
+     *   - Mantiene visibles los íconos propios de cada botón al colapsar el menú.
+     *   - Estiliza el botón y panel "Colores / Glass" para administrador.
+     * ========================================================================== */
+    #alfa-dashboard .alfa-side,
+    #alfaSidebarTarget {
+      position: sticky !important;
+      top: 80px !important;
+      height: calc(100vh - 80px) !important;
+      width: 248px !important;
+      min-width: 248px !important;
+      max-width: 248px !important;
+      padding: 16px 10px !important;
+      z-index: 80 !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      background: linear-gradient(170deg, rgba(28, 25, 34, 0.80), rgba(11, 12, 16, 0.90)) !important;
+      backdrop-filter: blur(16px) saturate(150%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(150%) !important;
+      border-right: 1px solid rgba(235, 193, 101, 0.35) !important;
+      box-sizing: border-box !important;
+      transform: none !important;
+      opacity: 1 !important;
+      transition: width .2s ease, min-width .2s ease, max-width .2s ease, padding .2s ease !important;
+    }
+
+    body.alfaSidebarClosed #alfa-dashboard .alfa-side,
+    body.alfaSidebarClosed #alfaSidebarTarget {
+      width: 68px !important;
+      min-width: 68px !important;
+      max-width: 68px !important;
+      padding: 16px 8px !important;
+      transform: none !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+    }
+
+    body.alfaSidebarClosed #alfaSidebarToggle {
+      left: 82px !important;
+    }
+
+    body.alfaSidebarClosed #alfaDashboardMain,
+    body.alfaSidebarClosed #alfa-dashboard .alfa-main {
+      margin-left: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
+    }
+
+    #alfa-dashboard .alfa-nav {
+      position: relative !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+
+    #alfa-dashboard .alfa-nav .alfa-liquid-bubble {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      border-radius: 10px !important;
+      background: linear-gradient(125deg, rgba(235,193,101,.32), rgba(225,29,72,.20), rgba(56,189,248,.22)) !important;
+      border: 1px solid rgba(235,193,101,.75) !important;
+      box-shadow: 0 0 14px rgba(235,193,101,.25) !important;
+      pointer-events: none !important;
+      z-index: 0 !important;
+      transition: transform .22s cubic-bezier(.68,-.55,.27,1.55), width .16s ease, height .16s ease, opacity .12s ease !important;
+    }
+
+    #alfa-dashboard .alfa-nav button {
+      position: relative !important;
+      z-index: 1 !important;
+      background: transparent !important;
+      display: flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      min-height: 42px !important;
+    }
+
+    .alfa-btn-ico {
+      width: 18px;
+      height: 18px;
+      min-width: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .alfa-btn-ico svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    body.alfaSidebarClosed .alfa-btn-label {
+      display: none !important;
+    }
+
+    body.alfaSidebarClosed #alfa-dashboard .alfa-nav button {
+      width: 44px !important;
+      height: 44px !important;
+      padding: 0 !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      gap: 0 !important;
+    }
+
+    body.alfaSidebarClosed #alfa-dashboard .alfa-side > button[onclick*="logoutAlfa"] {
+      width: 44px !important;
+      height: 44px !important;
+      padding: 0 !important;
+      margin: 18px auto 0 !important;
+      justify-content: center !important;
+      gap: 0 !important;
+    }
+
+    body.alfaSidebarClosed #alfa-dashboard .alfa-side > button[onclick*="logoutAlfa"] .alfa-btn-label {
+      display: none !important;
+    }
+
+    #alfaSidebarColorWrap {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(235, 193, 101, 0.25);
+    }
+
+    body.alfa-is-admin #alfaSidebarColorWrap {
+      display: block;
+    }
+
+    #alfaSidebarColorBtn {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(235, 193, 101, 0.55);
+      background: rgba(235, 193, 101, 0.10);
+      color: #ebc165;
+      font: 700 11px/1.2 'Space Mono', monospace;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    body.alfaSidebarClosed #alfaSidebarColorBtn {
+      width: 44px !important;
+      height: 44px !important;
+      padding: 0 !important;
+      margin: 0 auto !important;
+      justify-content: center !important;
+      gap: 0 !important;
+    }
+
+    body.alfaSidebarClosed #alfaSidebarColorBtn .alfa-lbl {
+      display: none !important;
+    }
+
+    #alfaColorTunePanel {
+      position: fixed;
+      left: 262px;
+      bottom: 20px;
+      z-index: 9999;
+      width: 260px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(235, 193, 101, 0.50);
+      background: rgba(16, 16, 22, 0.96);
+      color: #eee;
+      font: 12px/1.35 'Inter', sans-serif;
+      display: none;
+    }
+
+    body.alfaSidebarClosed #alfaColorTunePanel {
+      display: none !important;
+    }
+
+    #alfaColorTunePanel.open {
+      display: block;
+    }
+
+    #alfaColorTunePanel label {
+      display: block;
+      font-size: 11px;
+      color: #cfc9bc;
+      margin-top: 8px;
+    }
+
+    #alfaColorTunePanel input[type="range"] {
+      width: 100%;
+      accent-color: #ebc165;
+    }
+
+    #alfaColorTunePanel select {
+      width: 100%;
+      margin-top: 3px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: #1c1d26;
+      color: #fff;
+    }
+
+    .alfa-swatches {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .alfa-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+    }
+
+    #alfaColorReset {
+      margin-top: 10px;
+      width: 100%;
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      cursor: pointer;
+    }
+  </style>
+  <script>
+    /* ==========================================================================
+     * Burbuja y panel "Colores / Glass" del menú lateral ALFA
+     * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+     * Para qué sirve:
+     *   - Mueve la burbuja al módulo clickeado respetando los íconos ya
+     *     integrados en cada botón sin re-escribirlos.
+     *   - Monta de forma segura el botón y panel "Colores / Glass" al iniciar
+     *     sesión en rol administrador.
+     * ========================================================================== */
+    (function () {
+      if (window.__alfaNavBubbleInitialized) return;
+      window.__alfaNavBubbleInitialized = true;
+
+      let vistaSeleccionada = '';
+
+      const ICONO_AJUSTES = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0-.33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+
+      function detectarRolAdmin() {
+        try {
+          const btnUsuarios = document.querySelector('#alfa-dashboard .alfa-nav button[data-view="usuarios"]');
+          if (btnUsuarios && getComputedStyle(btnUsuarios).display !== 'none') return true;
+          for (let i = 0; i < localStorage.length; i++) {
+            const val = String(localStorage.getItem(localStorage.key(i) || '') || '').toUpperCase();
+            if (val.includes('ADMINISTRADOR') || val.includes('"ADMIN"')) return true;
+          }
+          return false;
+        } catch {
+          return false;
+        }
+      }
+
+      function montarMenuAjustesSeguro() {
+        try {
+          const esAdmin = detectarRolAdmin();
+          document.body.classList.toggle('alfa-is-admin', esAdmin);
+          const side = document.querySelector('#alfa-dashboard .alfa-side, #alfaSidebarTarget');
+          if (!side) return;
+
+          if (!document.getElementById('alfaSidebarColorWrap')) {
+            const wrap = document.createElement('div');
+            wrap.id = 'alfaSidebarColorWrap';
+            wrap.innerHTML = `<button id="alfaSidebarColorBtn" type="button" title="Colores / Glass"><span class="alfa-btn-ico" aria-hidden="true">${ICONO_AJUSTES}</span><span class="alfa-lbl">Colores / Glass</span></button>`;
+            const logoutBtn = side.querySelector('button[onclick*="logoutAlfa"]');
+            if (logoutBtn && logoutBtn.parentElement === side) {
+              logoutBtn.insertAdjacentElement('beforebegin', wrap);
+            } else {
+              side.appendChild(wrap);
+            }
+
+            const panel = document.createElement('div');
+            panel.id = 'alfaColorTunePanel';
+            panel.innerHTML = `
+              <div style="font-weight:700;color:#ebc165;font-size:11px;">Ajustes visuales ALFA (Admin)</div>
+              <label>Color de acento</label>
+              <div class="alfa-swatches">
+                <button type="button" class="alfa-swatch" data-c="#ebc165" style="background:#ebc165"></button>
+                <button type="button" class="alfa-swatch" data-c="#e11d48" style="background:#e11d48"></button>
+                <button type="button" class="alfa-swatch" data-c="#38bdf8" style="background:#38bdf8"></button>
+                <button type="button" class="alfa-swatch" data-c="#10b981" style="background:#10b981"></button>
+              </div>
+              <button id="alfaColorReset" type="button">Restablecer</button>
+            `;
+            document.body.appendChild(panel);
+
+            wrap.querySelector('#alfaSidebarColorBtn').addEventListener('click', () => {
+              if (!document.body.classList.contains('alfa-is-admin')) return;
+              panel.classList.toggle('open');
+            });
+
+            panel.querySelectorAll('.alfa-swatch').forEach((sw) => {
+              sw.addEventListener('click', () => {
+                document.documentElement.style.setProperty('--alfa-accent', sw.dataset.c || '#ebc165');
+              });
+            });
+
+            panel.querySelector('#alfaColorReset').addEventListener('click', () => {
+              document.documentElement.style.setProperty('--alfa-accent', '#ebc165');
+            });
+          }
+        } catch {}
+      }
+
+      function posicionarEnBoton(btn) {
+        try {
+          const nav = document.querySelector('#alfa-dashboard .alfa-nav');
+          if (!nav || !btn) return;
+
+          let bubble = nav.querySelector('.alfa-liquid-bubble');
+          if (!bubble) {
+            bubble = document.createElement('div');
+            bubble.className = 'alfa-liquid-bubble';
+            nav.prepend(bubble);
+          }
+
+          if (getComputedStyle(btn).display === 'none' || !btn.offsetWidth || !btn.offsetHeight) return;
+
+          bubble.style.opacity = '1';
+          bubble.style.width = `${btn.offsetWidth}px`;
+          bubble.style.height = `${btn.offsetHeight}px`;
+          bubble.style.transform = `translate(${btn.offsetLeft}px, ${btn.offsetTop}px)`;
+        } catch {}
+      }
+
+      function sincronizarBurbuja(btnForzado) {
+        montarMenuAjustesSeguro();
+
+        const nav = document.querySelector('#alfa-dashboard .alfa-nav');
+        if (!nav) return;
+
+        const visibles = Array.from(nav.querySelectorAll('button[data-view]'))
+          .filter((b) => getComputedStyle(b).display !== 'none');
+
+        if (!visibles.length) {
+          const bubble = nav.querySelector('.alfa-liquid-bubble');
+          if (bubble) bubble.style.opacity = '0';
+          return;
+        }
+
+        if (btnForzado && visibles.includes(btnForzado)) {
+          vistaSeleccionada = (btnForzado.dataset.view || '').toLowerCase();
+          visibles.forEach((b) => b.classList.toggle('active', b === btnForzado));
+        }
+
+        const objetivo =
+          (btnForzado && visibles.includes(btnForzado) ? btnForzado : null) ||
+          (vistaSeleccionada ? visibles.find((b) => (b.dataset.view || '').toLowerCase() === vistaSeleccionada) : null) ||
+          visibles.find((b) => b.classList.contains('active')) ||
+          visibles[0];
+
+        requestAnimationFrame(() => posicionarEnBoton(objetivo));
+      }
+
+      window.alfaMoverBurbuja = sincronizarBurbuja;
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('#alfa-dashboard .alfa-nav button[data-view]');
+        if (btn) {
+          vistaSeleccionada = (btn.dataset.view || '').toLowerCase();
+          sincronizarBurbuja(btn);
+          setTimeout(() => posicionarEnBoton(btn), 90);
+          return;
+        }
+        if (e.target.closest('#alfaSidebarToggle')) {
+          [40, 230].forEach((ms) => setTimeout(() => sincronizarBurbuja(), ms));
+        }
+      }, true);
+
+      window.addEventListener('resize', () => sincronizarBurbuja());
+      window.addEventListener('alfa:session-ready', () => {
+        setTimeout(() => sincronizarBurbuja(), 80);
+        setTimeout(() => sincronizarBurbuja(), 300);
+      });
+
+      document.addEventListener('DOMContentLoaded', () => {
+        montarMenuAjustesSeguro();
+        [120, 350, 800].forEach((ms) => setTimeout(() => sincronizarBurbuja(), ms));
+      });
+    })();
+  </script>
+  <!-- ALFA_UNIFIED_BUBBLE_END -->
+
+<script>
+/* ==========================================================================
+ * Funciones auxiliares del CRUD de Motos (Crear, Editar, Eliminar, Modal)
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Guarda y recupera la lista de motos en localStorage, abre el formulario
+ *     modal para crear o editar motos y permite cerrarlo con "×" o "ESC".
+ * ========================================================================== */
+(function () {
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Define el estado y almacenamiento local para el CRUD de motocicletas. */
+  const MOTOS_STORAGE_KEY = 'alfa_motos_data_v1';
+  let editMotoIndex = -1;
+
+  window.alfaEnsureMotosCrudState = function () {
+    try {
+      if (!window.ALFA_DATA || !Array.isArray(window.ALFA_DATA.motos)) return;
+      const saved = localStorage.getItem(MOTOS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length) {
+          window.ALFA_DATA.motos = parsed;
+          return;
+        }
+      }
+      localStorage.setItem(MOTOS_STORAGE_KEY, JSON.stringify(window.ALFA_DATA.motos));
+    } catch {}
+  };
+
+  function persistirMotos() {
+    try {
+      if (window.ALFA_DATA && Array.isArray(window.ALFA_DATA.motos)) {
+        localStorage.setItem(MOTOS_STORAGE_KEY, JSON.stringify(window.ALFA_DATA.motos));
+      }
+    } catch {}
+  }
+
+  function ensureModal() {
+    if (document.getElementById('alfaMotoCrudModal')) return;
+    const overlay = document.createElement('div');
+    overlay.id = 'alfaMotoCrudModal';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:10060;display:none;align-items:center;justify-content:center;background:rgba(8,9,13,.82);backdrop-filter:blur(6px);padding:16px;';
+    overlay.innerHTML = [
+      '<div style="width:min(460px,94vw);background:#14161e;border:1px solid rgba(235,193,101,.7);border-radius:14px;padding:20px;color:#f4efe4;box-shadow:0 20px 50px rgba(0,0,0,.65);">',
+      '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">',
+      '<h3 id="alfaMotoCrudTitle" style="margin:0;color:#ebc165;font-family:\'Space Mono\',monospace;font-size:15px;">+ NUEVA MOTO</h3>',
+      '<button type="button" id="alfaMotoCrudCloseX" aria-label="Cerrar" style="width:32px;height:32px;border-radius:8px;border:1px solid rgba(235,193,101,.5);background:transparent;color:#ebc165;font-size:18px;line-height:1;cursor:pointer;">×</button>',
+      '</div>',
+      '<form id="alfaMotoCrudForm" style="display:flex;flex-direction:column;gap:10px;">',
+      '<div><label style="display:block;font-size:12px;color:#cfc9bc;margin-bottom:4px;">Propietario</label><input id="mCrudPropietario" type="text" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(235,193,101,.35);background:#1c1f2b;color:#fff;box-sizing:border-box;"></div>',
+      '<div><label style="display:block;font-size:12px;color:#cfc9bc;margin-bottom:4px;">Moto (Marca / Modelo)</label><input id="mCrudModelo" type="text" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(235,193,101,.35);background:#1c1f2b;color:#fff;box-sizing:border-box;"></div>',
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">',
+      '<div><label style="display:block;font-size:12px;color:#cfc9bc;margin-bottom:4px;">Año</label><input id="mCrudAnio" type="text" value="2026" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(235,193,101,.35);background:#1c1f2b;color:#fff;box-sizing:border-box;"></div>',
+      '<div><label style="display:block;font-size:12px;color:#cfc9bc;margin-bottom:4px;">Placa</label><input id="mCrudPlaca" type="text" required style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(235,193,101,.35);background:#1c1f2b;color:#fff;box-sizing:border-box;"></div>',
+      '</div>',
+      '<div><label style="display:block;font-size:12px;color:#cfc9bc;margin-bottom:4px;">Estado</label><select id="mCrudEstado" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(235,193,101,.35);background:#1c1f2b;color:#fff;box-sizing:border-box;"><option value="Activa">Activa</option><option value="En mantenimiento">En mantenimiento</option><option value="Inactiva">Inactiva</option></select></div>',
+      '<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;"><button type="button" id="alfaMotoCrudCancel" class="alfa-btn ghost">Cancelar</button><button type="submit" class="alfa-btn">Guardar</button></div>',
+      '</form></div>'
+    ].join('');
+    document.body.appendChild(overlay);
+
+    const cerrar = () => {
+      editMotoIndex = -1;
+      overlay.style.display = 'none';
+      document.body.classList.remove('alfa-moto-modal-open');
+    };
+
+    overlay.querySelector('#alfaMotoCrudCloseX').addEventListener('click', cerrar);
+    overlay.querySelector('#alfaMotoCrudCancel').addEventListener('click', cerrar);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) cerrar(); });
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'Escape' || e.key === 'Esc') && overlay.style.display === 'flex') {
+        e.preventDefault();
+        cerrar();
+      }
+    });
+
+    overlay.querySelector('#alfaMotoCrudForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.alfaEnsureMotosCrudState();
+      const prop = (document.getElementById('mCrudPropietario')?.value || '').trim();
+      const mod = (document.getElementById('mCrudModelo')?.value || '').trim();
+      const anio = (document.getElementById('mCrudAnio')?.value || '2026').trim();
+      const placa = (document.getElementById('mCrudPlaca')?.value || '').trim().toUpperCase();
+      const est = (document.getElementById('mCrudEstado')?.value || 'Activa').trim();
+      if (!prop || !mod || !placa) return;
+
+      if (editMotoIndex >= 0 && editMotoIndex < window.ALFA_DATA.motos.length) {
+        const actual = window.ALFA_DATA.motos[editMotoIndex];
+        window.ALFA_DATA.motos[editMotoIndex] = [actual[0], prop, mod, anio, actual[4] || 'Negro', placa, est];
+      } else {
+        const nextNum = window.ALFA_DATA.motos.length + 1;
+        const id = 'M' + String(nextNum).padStart(3, '0');
+        window.ALFA_DATA.motos.unshift([id, prop, mod, anio, 'Negro', placa, est]);
+      }
+      persistirMotos();
+      cerrar();
+      if (typeof window.renderView === 'function') window.renderView('motos');
+    });
+  }
+
+  window.alfaAbrirModalMotoCrud = function (idx) {
+    ensureModal();
+    window.alfaEnsureMotosCrudState();
+    editMotoIndex = typeof idx === 'number' ? idx : -1;
+    const item = editMotoIndex >= 0 && window.ALFA_DATA?.motos?.[editMotoIndex] ? window.ALFA_DATA.motos[editMotoIndex] : null;
+    const titleEl = document.getElementById('alfaMotoCrudTitle');
+    if (titleEl) titleEl.textContent = item ? 'EDITAR MOTO' : '+ NUEVA MOTO';
+
+    document.getElementById('mCrudPropietario').value = item ? item[1] : '';
+    document.getElementById('mCrudModelo').value = item ? item[2] : '';
+    document.getElementById('mCrudAnio').value = item ? item[3] : '2026';
+    document.getElementById('mCrudPlaca').value = item ? item[5] : '';
+    document.getElementById('mCrudEstado').value = item ? item[6] : 'Activa';
+
+    const overlay = document.getElementById('alfaMotoCrudModal');
+    document.body.classList.add('alfa-moto-modal-open');
+    overlay.style.display = 'flex';
+    setTimeout(() => document.getElementById('mCrudPropietario')?.focus(), 20);
+  };
+
+  window.alfaEliminarMotoCrud = function (idx) {
+    window.alfaEnsureMotosCrudState();
+    if (!window.ALFA_DATA || !Array.isArray(window.ALFA_DATA.motos)) return;
+    if (idx >= 0 && idx < window.ALFA_DATA.motos.length) {
+      window.ALFA_DATA.motos.splice(idx, 1);
+      persistirMotos();
+      if (typeof window.renderView === 'function') window.renderView('motos');
+    }
+  };
+})();
+</script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

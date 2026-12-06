@@ -1,3 +1,8 @@
+﻿/* ==========================================================================
+ * Archivo: src/controlador/usuariosControlador.js
+ * Modificado por: Luis Leon
+ * Para qué sirve: Controla las peticiones HTTP (listar, crear, editar, eliminar y consultar técnicos) del módulo de Gestión de Usuarios.
+ * ========================================================================== */
 const bcrypt = require('bcryptjs');
 const usuarioModelo = require('../modelo/usuarioModelo');
 const tecnicoModelo = require('../modelo/tecnicoModelo');
@@ -63,3 +68,4 @@ const usuariosControlador = {
 };
 
 module.exports = usuariosControlador;
+

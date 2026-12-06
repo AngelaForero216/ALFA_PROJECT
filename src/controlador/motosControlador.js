@@ -1,3 +1,8 @@
+﻿/* ==========================================================================
+ * Archivo: src/controlador/motosControlador.js
+ * Modificado por: Angela Forero
+ * Para qué sirve: Controla las peticiones HTTP (listar, crear, editar, eliminar e historial) del módulo de Gestión de Motos.
+ * ========================================================================== */
 const motoModelo = require('../modelo/motoModelo');
 const mantenimientoModelo = require('../modelo/mantenimientoModelo');
 const usuarioModelo = require('../modelo/usuarioModelo');
@@ -5,7 +10,9 @@ const { error } = require('../servicio/excepciones');
 const { texto, entero } = require('../servicio/validadores');
 
 const ESTADOS = ['ACTIVA', 'EN_MANTENIMIENTO', 'INACTIVA'];
+/* Modificado por: Angela Forero | Para qué sirve: Ejecuta la función 'validarId' dentro del módulo de Gestión de Motos. */
 function validarId(valor) { const id = Number(valor); if (!Number.isSafeInteger(id) || id < 1) throw error.datos('El identificador no es válido.'); return id; }
+/* Modificado por: Angela Forero | Para qué sirve: Ejecuta la función 'normalizar' dentro del módulo de Gestión de Motos. */
 function normalizar(d, requerido = true) {
   const r = {};
   const campos = [['placa', 'La placa', 10], ['marca', 'La marca', 60], ['modelo', 'El modelo', 80]];
@@ -29,3 +36,4 @@ const motosControlador = {
 };
 
 module.exports = motosControlador;
+

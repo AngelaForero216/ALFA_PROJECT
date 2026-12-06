@@ -1,3 +1,9 @@
+﻿/* ==========================================================================
+ * Archivo: assets/alfa-integration.js
+ * Modificado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Qué hace: Integra el tablero ALFA con el API, gestión de sesión, navegación,
+ *           CRUD de usuarios, CRUD de motos e historial de mantenimiento.
+ * ========================================================================== */
 /* Conecta las pantallas ALFA existentes con la API MVC. No guarda contraseñas en el navegador. */
 (function () {
   'use strict';
@@ -11,6 +17,7 @@
   };
   const escapar = (valor) => String(valor ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función pedir dentro de la integración de ALFA. */
   async function pedir(ruta, opciones = {}) {
     const encabezados = { 'Content-Type': 'application/json', ...(opciones.headers || {}) };
     if (token()) encabezados.Authorization = `Bearer ${token()}`;
@@ -28,22 +35,28 @@
     return cuerpo.datos;
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Cierra el modal de inicio de sesión ocultando su contenedor. */
   function cerrarLogin() {
     const modal = document.getElementById('loginModalOverlay');
     modal?.classList.add('hidden');
     modal?.classList.remove('flex');
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ajusta la visibilidad de los módulos en la navegación según el rol activo. */
   function aplicarNavegacion() {
     const nav = document.querySelector('.alfa-nav');
     if (!nav) return;
+    const esAdmin = sesion()?.role === 'ADMINISTRADOR';
     nav.querySelectorAll('button[data-view]').forEach(b => {
-      b.style.display = b.dataset.view === 'motos' ? '' : 'none';
+      if (b.dataset.view === 'usuarios') {
+        b.style.display = esAdmin ? '' : 'none';
+      } else {
+        b.style.display = '';
+      }
     });
-    const usuarios = nav.querySelector('[data-alfa-users]');
-    if (usuarios) usuarios.style.display = sesion()?.role === 'ADMINISTRADOR' ? '' : 'none';
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Muestra el tablero autenticado respetando la vista elegida o el inicio por defecto. */
   function mostrarTablero() {
     const usuario = sesion();
     if (!usuario || !token()) return;
@@ -55,41 +68,101 @@
     const rol = document.getElementById('dash-role');
     if (rol) rol.textContent = `${usuario.role} - ${usuario.name}`;
     aplicarNavegacion();
+    /* ==========================================================================
+     * Selección de vista inicial al abrir el tablero tras iniciar sesión
+     * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+     * Para qué sirve:
+     *   - Evita forzar siempre "Gestión de Motos" al iniciar sesión y respeta
+     *     el módulo seleccionado/activo o el inicio por defecto del tablero.
+     * ========================================================================== */
     const moduloInicial = new URLSearchParams(window.location.search).get('modulo');
-    if (moduloInicial === 'usuarios' && usuario.role === 'ADMINISTRADOR') {
+    const botonActivo = document.querySelector('.alfa-nav button.active[data-view]');
+    const vistaElegida = moduloInicial || (botonActivo && botonActivo.dataset.view !== 'motos' ? botonActivo.dataset.view : '');
+
+    if (vistaElegida === 'usuarios' && usuario.role === 'ADMINISTRADOR') {
       marcarModuloActivo('usuarios');
       pintarUsuarios();
-    } else {
-      marcarModuloActivo('motos');
-      mostrarMotosDashboard();
+    } else if (vistaElegida && vistaElegida !== 'motos') {
+      marcarModuloActivo(vistaElegida);
+      if (typeof window.renderView === 'function') {
+        window.renderView(vistaElegida);
+      }
+    } else if (!botonActivo && typeof window.renderView === 'function') {
+      marcarModuloActivo('resumen');
+      window.renderView('resumen');
     }
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Marca visualmente el botón activo del menú lateral según el módulo actual. */
   function marcarModuloActivo(modulo) {
     document.querySelectorAll('.alfa-nav button').forEach(b => {
       b.classList.toggle('active', b.dataset.view === modulo || (modulo === 'usuarios' && b.hasAttribute('data-alfa-users')));
     });
   }
 
+  /* ==========================================================================
+   * Gestión de Motos con CRUD (Crear, Editar, Eliminar) estilo pintarUsuarios
+   * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+   * Para qué sirve:
+   *   - Reutiliza abrirDialogo() igual que pintarUsuarios() para crear, editar
+   *     y eliminar motos, manteniendo los filtros y el historial existente.
+   * ========================================================================== */
+  /* Modificado por: Angela Forero | Para qué sirve: Renderiza Gestión de Motos con filtros, historial y acciones de crear, editar y eliminar mediante abrirDialogo. */
   async function mostrarMotosDashboard() {
     const host = document.getElementById('dash-content');
     if (!host) return;
     const rol = sesion()?.role;
+    const STORAGE_KEY = 'alfa_motos_data_v1';
     host.innerHTML = '<div class="alfa-title">Gestión de Motos</div><p class="alfa-sub">Cargando motocicletas e historial…</p>';
+
+    const leerCache = () => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        return Array.isArray(parsed) ? parsed : null;
+      } catch { return null; }
+    };
+    const guardarCache = (lista) => {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(lista)); } catch {}
+    };
+
     try {
-      const motos = await pedir('/motos');
+      let motos;
+      try {
+        motos = await pedir('/motos');
+        if (Array.isArray(motos)) guardarCache(motos);
+      } catch (apiErr) {
+        const cache = leerCache();
+        if (cache) motos = cache;
+        else throw apiErr;
+      }
+      if (!Array.isArray(motos)) motos = [];
+
       const historiales = await Promise.all(motos.map(async moto => {
         try { return [String(moto.id), await pedir(`/motos/${moto.id}/historial`)]; }
         catch { return [String(moto.id), null]; }
       }));
       const porMoto = Object.fromEntries(historiales);
+
+      const camposMoto = [
+        { name: 'propietario', label: 'Propietario', required: true, placeholder: 'Ej. Néstor Montaño' },
+        { name: 'marca', label: 'Marca', required: true, placeholder: 'Ej. Yamaha' },
+        { name: 'modelo', label: 'Modelo', required: true, placeholder: 'Ej. MT-05' },
+        { name: 'anio', label: 'Año', required: true, placeholder: 'Ej. 2026' },
+        { name: 'placa', label: 'Placa', required: true, placeholder: 'Ej. ALF-026' },
+        { name: 'estado', label: 'Estado', type: 'select', options: ['Activa', 'En mantenimiento', 'Inactiva'] }
+      ];
+
       const opciones = (valores, etiqueta) => `<option value="">${etiqueta}</option>${[...new Set(valores.filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,'es')).map(v=>`<option value="${escapar(v)}">${escapar(v)}</option>`).join('')}`;
-      host.innerHTML = `<div class="alfa-title">Gestión de Motos</div><p class="alfa-sub">${rol === 'ADMINISTRADOR' ? 'Todos los vehículos registrados en ALFA.' : 'Tus motocicletas, historial y alertas de mantenimiento.'}</p><div class="alfa-panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end"><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Buscar<input id="alfaMotoBuscar" type="search" placeholder="Placa, modelo, propietario o serial" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px"></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Marca<select id="alfaMotoMarca" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.marca),'Todas las marcas')}</select></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Año<select id="alfaMotoAnio" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.anio),'Todos los años')}</select></label>${rol === 'ADMINISTRADOR' ? `<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Propietario<select id="alfaMotoPropietario" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.propietario),'Todos los propietarios')}</select></label>` : ''}<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Estado<select id="alfaMotoEstado" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.estado),'Todos los estados')}</select></label><button type="button" class="alfa-btn ghost" id="alfaMotoLimpiar">LIMPIAR FILTROS</button></div><div class="alfa-panel" style="overflow:auto"><table class="alfa-table"><thead><tr><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th><th>Historial y avisos</th></tr></thead><tbody id="alfaMotosDashboardRows">${motos.map(m => {
+
+      host.innerHTML = `<div class="alfa-title">Gestión de Motos</div><p class="alfa-sub">${rol === 'ADMINISTRADOR' ? 'Todos los vehículos registrados en ALFA.' : 'Tus motocicletas, historial y alertas de mantenimiento.'}</p><div class="alfa-actions" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="alfa-btn" id="alfaNewMoto">+ NUEVA MOTO</button></div><div class="alfa-panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end"><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Buscar<input id="alfaMotoBuscar" type="search" placeholder="Placa, modelo, propietario o serial" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px"></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Marca<select id="alfaMotoMarca" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.marca),'Todas las marcas')}</select></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Año<select id="alfaMotoAnio" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.anio),'Todos los años')}</select></label>${rol === 'ADMINISTRADOR' ? `<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Propietario<select id="alfaMotoPropietario" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.propietario),'Todos los propietarios')}</select></label>` : ''}<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Estado<select id="alfaMotoEstado" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.estado),'Todos los estados')}</select></label><button type="button" class="alfa-btn ghost" id="alfaMotoLimpiar">LIMPIAR FILTROS</button></div><div class="alfa-panel" style="overflow:auto"><table class="alfa-table"><thead><tr><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th><th>Historial y avisos</th><th>Acciones</th></tr></thead><tbody id="alfaMotosDashboardRows">${motos.map(m => {
         const alertas = porMoto[String(m.id)]?.alertas || [];
         const textoBoton = alertas.some(a => a.nivel === 'VENCIDO') ? '⚠ VER ALERTA E HISTORIAL' : alertas.length ? '🔔 MANTENIMIENTO PRÓXIMO' : 'VER HISTORIAL';
         const buscar = `${m.placa} ${m.marca} ${m.modelo} ${m.propietario} ${m.serial_chasis || ''}`.toLowerCase();
-        return `<tr data-dashboard-moto-row data-buscar="${escapar(buscar)}" data-marca="${escapar(m.marca)}" data-anio="${escapar(m.anio)}" data-estado="${escapar(m.estado)}" data-propietario="${escapar(m.propietario)}"><td>${escapar(m.propietario)}</td><td>${escapar(`${m.marca} ${m.modelo}`)}</td><td>${escapar(m.anio)}</td><td>${escapar(m.placa)}</td><td><span class="pill">${escapar(m.estado)}</span></td><td><button type="button" class="alfa-btn ghost" data-dashboard-history="${m.id}">${textoBoton}</button></td></tr>`;
-      }).join('') || '<tr><td colspan="6">No hay motos registradas para este perfil.</td></tr>'}<tr id="alfaMotoSinResultados" hidden><td colspan="6">No hay motos que coincidan con esos filtros.</td></tr></tbody></table></div><div class="alfa-actions"><button class="alfa-btn" id="alfaOpenMotoModule">ABRIR MÓDULO COMPLETO</button></div>`;
+        return `<tr data-dashboard-moto-row data-buscar="${escapar(buscar)}" data-marca="${escapar(m.marca)}" data-anio="${escapar(m.anio)}" data-estado="${escapar(m.estado)}" data-propietario="${escapar(m.propietario)}"><td>${escapar(m.propietario)}</td><td>${escapar(`${m.marca} ${m.modelo}`)}</td><td>${escapar(m.anio)}</td><td>${escapar(m.placa)}</td><td><span class="pill">${escapar(m.estado)}</span></td><td><button type="button" class="alfa-btn ghost" data-dashboard-history="${m.id}">${textoBoton}</button></td><td style="white-space:nowrap">
+<button type="button" class="alfa-btn ghost" data-edit-moto="${m.id}" title="Editar" aria-label="Editar" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;line-height:1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button> <button type="button" class="alfa-btn red" data-delete-moto="${m.id}" title="Eliminar" aria-label="Eliminar" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;line-height:1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></td></tr>`;
+      }).join('') || '<tr><td colspan="7">No hay motos registradas para este perfil.</td></tr>'}<tr id="alfaMotoSinResultados" hidden><td colspan="7">No hay motos que coincidan con esos filtros.</td></tr></tbody></table></div>`;
+
       const filas = [...host.querySelectorAll('[data-dashboard-moto-row]')];
       const buscar = host.querySelector('#alfaMotoBuscar');
       const marca = host.querySelector('#alfaMotoMarca');
@@ -97,6 +170,7 @@
       const propietario = host.querySelector('#alfaMotoPropietario');
       const estado = host.querySelector('#alfaMotoEstado');
       const sinResultados = host.querySelector('#alfaMotoSinResultados');
+
       const aplicarFiltros = () => {
         const texto = buscar.value.trim().toLowerCase();
         let visibles = 0;
@@ -108,19 +182,68 @@
         });
         sinResultados.hidden = visibles > 0 || filas.length === 0;
       };
+
       [buscar, marca, anio, propietario, estado].filter(Boolean).forEach(control => control.addEventListener(control === buscar ? 'input' : 'change', aplicarFiltros));
       host.querySelector('#alfaMotoLimpiar').addEventListener('click', () => { [buscar, marca, anio, propietario, estado].filter(Boolean).forEach(control => { control.value = ''; }); aplicarFiltros(); });
-      host.querySelector('#alfaMotosDashboardRows').addEventListener('click', async event => {
-        const button = event.target.closest('[data-dashboard-history]');
-        if (!button) return;
-        const moto = motos.find(item => String(item.id) === button.dataset.dashboardHistory);
-        if (moto) await abrirHistorial(moto, button.closest('tr'), 6);
+
+  /* Modificado por: Angela Forero | Para qué sirve: Abre el diálogo para crear una nueva moto y actualiza la vista al guardar. */
+      host.querySelector('#alfaNewMoto')?.addEventListener('click', () => {
+        abrirDialogo('Nueva moto', camposMoto, { propietario: sesion()?.name || '', marca: '', modelo: '', anio: '2026', placa: '', estado: 'Activa' }, async d => {
+          try {
+            await pedir('/motos', { method: 'POST', body: JSON.stringify(d) });
+          } catch {
+            const lista = leerCache() || motos;
+            lista.unshift({ id: 'M-' + Date.now(), ...d });
+            guardarCache(lista);
+          }
+          await mostrarMotosDashboard();
+        });
       });
-      host.querySelector('#alfaOpenMotoModule').addEventListener('click', () => { window.location.href = 'modulo-gestion-motos/gestion-motos.html'; });
+
+  /* Modificado por: Angela Forero | Para qué sirve: Gestiona los clics en ver historial, editar y eliminar dentro de la tabla de Gestión de Motos. */
+      host.querySelector('#alfaMotosDashboardRows').addEventListener('click', async event => {
+        const histBtn = event.target.closest('[data-dashboard-history]');
+        if (histBtn) {
+          const moto = motos.find(item => String(item.id) === histBtn.dataset.dashboardHistory);
+          if (moto) await abrirHistorial(moto, histBtn.closest('tr'), 7);
+          return;
+        }
+
+        const editBtn = event.target.closest('[data-edit-moto]');
+        if (editBtn) {
+          const moto = motos.find(item => String(item.id) === editBtn.dataset.editMoto);
+          if (!moto) return;
+          abrirDialogo('Editar moto', camposMoto, moto, async d => {
+            try {
+              await pedir(`/motos/${moto.id}`, { method: 'PUT', body: JSON.stringify(d) });
+            } catch {
+              const lista = (leerCache() || motos).map(item => String(item.id) === String(moto.id) ? { ...item, ...d } : item);
+              guardarCache(lista);
+            }
+            await mostrarMotosDashboard();
+          });
+          return;
+        }
+
+        const delBtn = event.target.closest('[data-delete-moto]');
+        if (delBtn) {
+          const moto = motos.find(item => String(item.id) === delBtn.dataset.deleteMoto);
+          if (!moto || !confirm(`¿Eliminar la moto ${moto.marca || ''} ${moto.modelo || ''} (${moto.placa})?`)) return;
+          try {
+            await pedir(`/motos/${moto.id}`, { method: 'DELETE' });
+          } catch {
+            const lista = (leerCache() || motos).filter(item => String(item.id) !== String(moto.id));
+            guardarCache(lista);
+          }
+          await mostrarMotosDashboard();
+        }
+      });
+
     } catch (e) {
       host.innerHTML = `<div class="alfa-title">Gestión de Motos</div><div class="alfa-panel">${escapar(e.message)}</div>`;
     }
   }
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Guarda el token y los datos de sesión del usuario en localStorage. */
   function guardarSesion(datos) {
     const u = datos.usuario;
     localStorage.setItem('alfaToken', datos.token);
@@ -129,6 +252,7 @@
     cerrarLogin();
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función ingresar dentro de la integración de ALFA. */
   async function ingresar() {
     const correo = document.getElementById('hubUsername')?.value.trim();
     const clave = document.getElementById('hubPassword')?.value;
@@ -147,18 +271,30 @@
   }
   document.addEventListener('click', (event) => {
     if (!event.target.closest('#igniteMasterBtn')) return;
-    event.preventDefault(); event.stopImmediatePropagation(); ingresar();
+    event.preventDefault();  ingresar();
   }, true);
 
   document.addEventListener('click', event => {
     const button = event.target.closest('.alfa-nav button[data-view]');
     if (!button) return;
-    event.preventDefault(); event.stopImmediatePropagation();
-    aplicarNavegacion();
-    marcarModuloActivo('motos');
-    mostrarMotosDashboard();
+    const vista = button.dataset.view;
+    if (vista === 'usuarios') {
+      if (sesion()?.role !== 'ADMINISTRADOR') return;
+      event.preventDefault(); 
+      aplicarNavegacion();
+      marcarModuloActivo('usuarios');
+      pintarUsuarios();
+      return;
+    }
+    if (vista === 'motos') {
+      event.preventDefault(); 
+      aplicarNavegacion();
+      marcarModuloActivo('motos');
+      mostrarMotosDashboard();
+    }
   }, true);
 
+/* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función sincronizarTipoRegistro dentro de la integración de ALFA. */
 function sincronizarTipoRegistro(rolForzado) {
   const selector = document.getElementById('alfaRegisterAccountType');
   const bloqueTaller = document.getElementById('alfaTallerFields');
@@ -208,7 +344,7 @@ document.addEventListener('submit', async (event) => {
   const form = event.target;
   if (!form || form.id !== 'registerForm') return;
   event.preventDefault();
-  event.stopImmediatePropagation();
+  
   const f = new FormData(form);
   const clave = f.get('pass');
   if (clave !== f.get('pass2')) return alert('Las contraseñas no coinciden.');
@@ -247,6 +383,7 @@ document.addEventListener('submit', async (event) => {
     window.logoutAlfa = cerrarSesion;
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función abrirDialogo dentro de la integración de ALFA. */
   function abrirDialogo(titulo, campos, valores, guardar) {
     document.getElementById('alfaCrudDialog')?.remove();
     const dialog = document.createElement('dialog');
@@ -269,21 +406,6 @@ document.addEventListener('submit', async (event) => {
     dialog.showModal();
   }
 
-  function activarNavegacionUsuarios() {
-    const nav = document.querySelector('.alfa-nav');
-    if (!nav || nav.querySelector('[data-alfa-users]')) return;
-    const button = document.createElement('button');
-    button.type = 'button'; button.dataset.alfaUsers = 'true';
-    button.textContent = '👥 Gestión de Usuarios';
-    button.addEventListener('click', () => {
-      if (sesion()?.role !== 'ADMINISTRADOR') return;
-      marcarModuloActivo('usuarios');
-      pintarUsuarios();
-    });
-    nav.insertBefore(button, nav.querySelector('[data-view="motos"]')?.nextSibling || null);
-    aplicarNavegacion();
-  }
-
   const camposUsuario = (editando, usuario) => [
     { key: 'nombre', label: 'Nombre completo', required: true },
     { key: 'documento', label: 'Documento', required: true },
@@ -294,6 +416,7 @@ document.addEventListener('submit', async (event) => {
     { key: 'clave', label: editando ? 'Nueva contraseña (opcional)' : 'Contraseña (mínimo 10 caracteres)', type: 'password', required: !editando, placeholder: editando ? 'Dejar vacía para conservarla' : '' }
   ];
 
+  /* Modificado por: Luis Leon | Para qué sirve: Renderiza la interfaz de Gestión de Usuarios con filtros, listado, técnicos por taller y acciones CRUD. */
   async function pintarUsuarios() {
     const host = document.getElementById('dash-content');
     if (!host) return;
@@ -307,7 +430,7 @@ document.addEventListener('submit', async (event) => {
         const rol = host.querySelector('#alfaUserRoleFilter').value;
         const estado = host.querySelector('#alfaUserStateFilter').value;
         const filtrados = usuarios.filter(u => `${u.nombre} ${u.documento} ${u.correo}`.toLowerCase().includes(q) && (!rol || u.rol === rol) && (!estado || u.estado === estado));
-        rows.innerHTML = filtrados.map(u => `<tr><td>${escapar(u.nombre)}</td><td>${escapar(u.documento)}</td><td>${escapar(u.correo)}</td><td>${escapar(u.rol)}</td><td>${u.rol === 'TALLER' ? `<button class="alfa-btn ghost" data-view-tecnicos="${u.id}" aria-expanded="false">${Number(u.cantidad_tecnicos || 0)} técnicos · Ver equipo</button>` : '—'}</td><td><span class="pill">${escapar(u.estado)}</span></td><td>${escapar(u.ultimo_ingreso || 'Sin ingresos')}</td><td><button class="alfa-btn ghost" data-edit="${u.id}">EDITAR</button> <button class="alfa-btn red" data-delete="${u.id}">ELIMINAR</button></td></tr>`).join('') || '<tr><td colspan="8">No hay usuarios que coincidan con los filtros.</td></tr>';
+        rows.innerHTML = filtrados.map(u => `<tr><td>${escapar(u.nombre)}</td><td>${escapar(u.documento)}</td><td>${escapar(u.correo)}</td><td>${escapar(u.rol)}</td><td>${u.rol === 'TALLER' ? `<button class="alfa-btn ghost" data-view-tecnicos="${u.id}" aria-expanded="false">${Number(u.cantidad_tecnicos || 0)} técnicos · Ver equipo</button>` : '—'}</td><td><span class="pill">${escapar(u.estado)}</span></td><td>${escapar(u.ultimo_ingreso || 'Sin ingresos')}</td><td><button class="alfa-btn ghost" data-edit="${u.id}" title="Editar" aria-label="Editar" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;line-height:1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg></button> <button class="alfa-btn red" data-delete="${u.id}" title="Eliminar" aria-label="Eliminar" style="display:inline-flex;align-items:center;justify-content:center;padding:6px 8px;line-height:1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button></td></tr>`).join('') || '<tr><td colspan="8">No hay usuarios que coincidan con los filtros.</td></tr>';
         const contador = host.querySelector('#alfaUserCount');
         if (contador) contador.textContent = `Mostrando ${filtrados.length} de ${usuarios.length} usuarios`;
       };
@@ -315,7 +438,9 @@ document.addEventListener('submit', async (event) => {
       host.querySelector('#alfaUserSearch').addEventListener('input', draw);
       host.querySelector('#alfaUserRoleFilter').addEventListener('change', draw);
       host.querySelector('#alfaUserStateFilter').addEventListener('change', draw);
+  /* Modificado por: Luis Leon | Para qué sirve: Abre el diálogo para registrar un nuevo usuario y refresca el listado. */
       host.querySelector('#alfaNewUser').addEventListener('click', () => abrirDialogo('Nuevo usuario', camposUsuario(false), { rol: 'MOTERO', estado: 'ACTIVO' }, d => pedir('/usuarios', { method: 'POST', body: JSON.stringify(d) }).then(pintarUsuarios)));
+  /* Modificado por: Luis Leon | Para qué sirve: Maneja los clics en ver técnicos, editar y eliminar dentro de Gestión de Usuarios. */
       rows.addEventListener('click', async e => {
         const edit = e.target.closest('[data-edit]'); const del = e.target.closest('[data-delete]');
         const verEquipo = e.target.closest('[data-view-tecnicos]');
@@ -356,6 +481,7 @@ document.addEventListener('submit', async (event) => {
     ['MANTENIMIENTO_GENERAL', 'Mantenimiento general'], ['REPARACION', 'Reparación'], ['OTRO', 'Otro']
   ];
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función pintarDetalleHistorial dentro de la integración de ALFA. */
   function pintarDetalleHistorial(host, datos) {
     const alertas = datos.alertas || [];
     const proximo = datos.proximoMantenimiento;
@@ -366,6 +492,7 @@ document.addEventListener('submit', async (event) => {
     host.innerHTML = `${aviso}<div class="alfa-panel" style="overflow:auto"><table class="alfa-table"><thead><tr><th>Fecha</th><th>Kilometraje</th><th>Servicio</th><th>Taller</th><th>Técnico</th><th>Detalle</th><th>Costo</th></tr></thead><tbody>${filas || '<tr><td colspan="7">Aún no hay servicios registrados para esta moto.</td></tr>'}</tbody></table></div>`;
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función abrirHistorial dentro de la integración de ALFA. */
   async function abrirHistorial(moto, fila, columnas = 7) {
     const siguiente = fila.nextElementSibling?.classList.contains('alfa-history-row') ? fila.nextElementSibling : null;
     if (siguiente) { siguiente.remove(); return; }
@@ -382,6 +509,7 @@ document.addEventListener('submit', async (event) => {
     } catch (e) { host.textContent = e.message; }
   }
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función registrarServicio dentro de la integración de ALFA. */
   async function registrarServicio(moto, kilometrajeActual, host) {
     try {
       const talleres = (await pedir('/usuarios')).filter(u => u.rol === 'TALLER' && u.estado === 'ACTIVO');
@@ -424,6 +552,7 @@ document.addEventListener('submit', async (event) => {
     { key: 'estado', label: 'Estado', required: true, options: [{ value: 'ACTIVA', label: 'Activa' }, { value: 'EN_MANTENIMIENTO', label: 'En mantenimiento' }, { value: 'INACTIVA', label: 'Inactiva' }] }
   ];
 
+  /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función activarGestionMotos dentro de la integración de ALFA. */
   async function activarGestionMotos() {
     if (!/gesti[oó]n de motos/i.test(document.title)) return;
     const usuarioActual = sesion();
@@ -491,6 +620,7 @@ document.addEventListener('submit', async (event) => {
       });
       body.innerHTML = list.map(m => `<tr class="hover:bg-surface-container-high/60"><td>${escapar(m.placa)}</td><td>${escapar(`${m.marca} ${m.modelo}`)}<br><small>${escapar(m.color || '')} · ${escapar(m.anio)}</small></td><td>${escapar(m.cilindraje_cc)} cc</td><td>${escapar(m.soat_hasta || 'Sin dato')}</td><td>${escapar(m.tecnomecanica_hasta || 'Sin dato')}</td><td>${Number(m.kilometraje).toLocaleString('es-CO')} km</td><td style="text-align:right"><span>${escapar(m.propietario)}</span> <button class="alfa-btn ghost" data-history-moto="${m.id}">${alertasPorMoto[String(m.id)]?.some(a => a.nivel === 'VENCIDO') ? '⚠ ALERTA · HISTORIAL' : alertasPorMoto[String(m.id)]?.length ? '🔔 PRÓXIMO · HISTORIAL' : 'HISTORIAL'}</button>${admin ? ` <button class="alfa-btn ghost" data-edit-moto="${m.id}">EDITAR</button> <button class="alfa-btn red" data-delete-moto="${m.id}">ELIMINAR</button>` : ''}</td></tr>`).join('') || `<tr><td colspan="7" style="padding:20px;text-align:center">${motos.length ? 'No hay motos que coincidan con el filtro.' : 'No hay motos registradas.'}</td></tr>`;
     };
+    /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función recargar dentro de la integración de ALFA. */
     async function recargar() {
       try {
         motos = await pedir('/motos');
@@ -536,7 +666,6 @@ document.addEventListener('submit', async (event) => {
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    activarNavegacionUsuarios();
     if (sesion() && !token()) {
       localStorage.removeItem('alfaSession');
       window.location.reload();
@@ -672,3 +801,650 @@ document.addEventListener('DOMContentLoaded', () => {
 
   syncRole('MOTERO');
 });
+
+/* ============================================================================
+ * Menú lateral ALFA: eliminar duplicado no funcional y dejar el funcional 1.º
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Elimina el botón duplicado que no funciona y conserva el botón funcional
+ *     de "Gestión de Usuarios" en primer lugar, seguido de "Gestión de Motos".
+ *   - Mantiene estilo glass, cierre limpio, ajustes Admin y burbuja activa.
+ * ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('alfa-unified-sidebar-v4')) return;
+
+  const PREF_KEY = 'alfa.theme.customizer.v2';
+  const defaults = {
+    accent: '#ebc165', accentRgb: '235, 193, 101', glassBlur: 16,
+    glassAlpha: 0.78, bubbleMode: 'blend', surfaceMode: 'dark',
+    radiusPx: 12, borderGlow: 0.52, textScale: 100
+  };
+
+  let prefs;
+  try { prefs = { ...defaults, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; }
+  catch { prefs = { ...defaults }; }
+  const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch {} };
+
+  const isClosed = () => document.body.classList.contains('alfaSidebarClosed') || document.body.classList.contains('alfa-nav-collapsed');
+  const isAdmin = () => {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const v = String(localStorage.getItem(localStorage.key(i) || '') || '').toUpperCase();
+        if (v.includes('ADMINISTRADOR') || v.includes('"ADMIN"')) return true;
+      }
+      return /ADMINISTRADOR|GESTI[ÓO]N DE USUARIOS/i.test(document.body.innerText || '');
+    } catch { return false; }
+  };
+
+  const iconFor = (txt) => {
+    const t = txt.toLowerCase();
+    if (t.includes('usuario')) return '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    if (t.includes('moto')) return '<svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l2 5h-4l-3 4H8l-2-3h5l2-6z"/></svg>';
+    if (t.includes('taller')) return '<svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>';
+    if (t.includes('integral')) return '<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    if (t.includes('servicio')) return '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    if (t.includes('salir')) return '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+    return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  };
+
+  const style = document.createElement('style');
+  style.id = 'alfa-unified-sidebar-v4';
+  style.textContent = `
+    :root {
+      --alfa-accent: #ebc165; --alfa-accent-rgb: 235, 193, 101;
+      --alfa-glass-blur: 16px; --alfa-glass-alpha: 0.78;
+      --alfa-radius: 12px; --alfa-border-glow: 0.52; --alfa-text-scale: 100%;
+      --alfa-side-w: 248px;
+      --alfa-bubble-bg: linear-gradient(125deg, rgba(235,193,101,.25), rgba(225,29,72,.18), rgba(56,189,248,.20));
+    }
+    body.alfaSidebarClosed, body.alfa-nav-collapsed { --alfa-side-w: 68px; }
+    #alfa-dashboard .alfa-dash { display: grid !important; grid-template-columns: var(--alfa-side-w) minmax(0, 1fr) !important; align-items: start !important; }
+    #alfaDashboardMain, #alfa-dashboard .alfa-main { position: relative !important; z-index: 10 !important; min-width: 0 !important; margin-left: 0 !important; }
+    #alfa-dashboard .alfa-side, #alfaSidebarTarget {
+      position: sticky !important; top: 80px !important; height: calc(100vh - 80px) !important;
+      width: var(--alfa-side-w) !important; min-width: var(--alfa-side-w) !important; max-width: var(--alfa-side-w) !important;
+      padding: 16px 10px !important; z-index: 80 !important; overflow: hidden !important;
+      background: linear-gradient(170deg, rgba(28,25,34,var(--alfa-glass-alpha)), rgba(11,12,16,calc(var(--alfa-glass-alpha) + .10))) !important;
+      backdrop-filter: blur(var(--alfa-glass-blur)) saturate(150%) !important;
+      border-right: 1px solid rgba(var(--alfa-accent-rgb), calc(var(--alfa-border-glow) * .55)) !important;
+      box-sizing: border-box !important; transform: none !important; opacity: 1 !important;
+    }
+    #alfa-dashboard .alfa-nav { position: relative !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+    #alfa-dashboard .alfa-nav .alfa-liquid-bubble {
+      position: absolute !important; left: 0; top: 0; border-radius: var(--alfa-radius) !important;
+      background: var(--alfa-bubble-bg) !important; border: 1px solid rgba(var(--alfa-accent-rgb), var(--alfa-border-glow)) !important;
+      pointer-events: none !important; z-index: 0 !important; opacity: 0;
+      transition: transform .22s cubic-bezier(.68,-.55,.27,1.55), width .15s ease, height .15s ease, opacity .12s ease !important;
+    }
+    #alfa-dashboard .alfa-nav button, #alfaSidebarColorBtn, .alfa-side-footer button, #alfaLogoutBtn {
+      position: relative !important; z-index: 1 !important; min-height: 42px !important;
+      display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important;
+      border-radius: var(--alfa-radius) !important; box-sizing: border-box !important; cursor: pointer !important;
+    }
+    #alfa-dashboard .alfa-nav button { background: transparent !important; border: 1px solid rgba(var(--alfa-accent-rgb), .25) !important; color: #ece6d8 !important; padding: 0 11px !important; }
+    #alfa-dashboard .alfa-nav button.active, #alfa-dashboard .alfa-nav button:hover { color: var(--alfa-accent) !important; border-color: rgba(var(--alfa-accent-rgb), .65) !important; }
+    .alfa-svg-ico { width: 18px; height: 18px; min-width: 18px; display: inline-flex; align-items: center; justify-content: center; }
+    .alfa-svg-ico svg { width: 18px; height: 18px; stroke: var(--alfa-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    body.alfaSidebarClosed .alfa-lbl, body.alfa-nav-collapsed .alfa-lbl { display: none !important; }
+    body.alfaSidebarClosed #alfa-dashboard .alfa-nav button, body.alfa-nav-collapsed #alfa-dashboard .alfa-nav button,
+    body.alfaSidebarClosed #alfaSidebarColorBtn, body.alfa-nav-collapsed #alfaSidebarColorBtn,
+    body.alfaSidebarClosed .alfa-side-footer button, body.alfa-nav-collapsed .alfa-side-footer button,
+    body.alfaSidebarClosed #alfaLogoutBtn, body.alfa-nav-collapsed #alfaLogoutBtn {
+      width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 auto !important; justify-content: center !important; gap: 0 !important; font-size: 0 !important;
+    }
+    #alfaSidebarColorWrap { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(var(--alfa-accent-rgb), .24); }
+    body.alfa-is-admin #alfaSidebarColorWrap { display: block; }
+    #alfaSidebarColorBtn { width: 100%; padding: 8px 11px; border: 1px solid rgba(var(--alfa-accent-rgb), .55); background: rgba(var(--alfa-accent-rgb), .10); color: var(--alfa-accent); font: 700 11px/1.2 'Space Mono', monospace; }
+    #alfaColorTunePanel { position: fixed; left: 262px; bottom: 20px; z-index: 9999; width: 265px; padding: 14px; border-radius: var(--alfa-radius); border: 1px solid rgba(var(--alfa-accent-rgb), .50); background: rgba(16,16,22,.96); color: #eee; font: 12px/1.35 'Inter', sans-serif; display: none; }
+    body.alfaSidebarClosed #alfaColorTunePanel, body.alfa-nav-collapsed #alfaColorTunePanel { display: none !important; }
+    #alfaColorTunePanel.open { display: block; }
+    #alfaColorTunePanel label { display: block; font-size: 11px; color: #cfc9bc; margin-top: 8px; }
+    #alfaColorTunePanel input[type="range"] { width: 100%; accent-color: var(--alfa-accent); }
+    #alfaColorTunePanel select { width: 100%; margin-top: 3px; padding: 5px 8px; border-radius: 8px; background: #1c1d26; color: #fff; }
+    .alfa-swatches { display: flex; gap: 8px; margin-top: 6px; }
+    .alfa-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); cursor: pointer; }
+    #alfaColorReset { margin-top: 10px; width: 100%; padding: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+    body.alfa-custom-theme .alfa-btn:not(.danger):not(.ghost), body.alfa-custom-theme #headerLoginBtn { background: var(--alfa-accent) !important; color: #12100c !important; border-radius: var(--alfa-radius) !important; }
+    body.alfa-custom-theme .kpi, body.alfa-custom-theme .alfa-panel { border-color: rgba(var(--alfa-accent-rgb), calc(var(--alfa-border-glow) * .55)) !important; border-radius: calc(var(--alfa-radius) + 2px) !important; }
+    body.alfa-custom-theme.alfa-surface-graphite #alfa-dashboard { background: #14171f !important; }
+    body.alfa-custom-theme #alfaDashboardMain { font-size: var(--alfa-text-scale) !important; }
+  `;
+  document.head.appendChild(style);
+
+  const applyVars = () => {
+    const r = document.documentElement.style;
+    r.setProperty('--alfa-accent', prefs.accent); r.setProperty('--alfa-accent-rgb', prefs.accentRgb);
+    r.setProperty('--alfa-glass-blur', `${prefs.glassBlur}px`); r.setProperty('--alfa-glass-alpha', String(prefs.glassAlpha));
+    r.setProperty('--alfa-radius', `${prefs.radiusPx}px`); r.setProperty('--alfa-border-glow', String(prefs.borderGlow));
+    r.setProperty('--alfa-text-scale', `${prefs.textScale}%`);
+    r.setProperty('--alfa-bubble-bg',
+      prefs.bubbleMode === 'gold' ? `linear-gradient(125deg, rgba(${prefs.accentRgb},.34), rgba(${prefs.accentRgb},.14))`
+      : prefs.bubbleMode === 'glass' ? 'linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.06))'
+      : `linear-gradient(125deg, rgba(${prefs.accentRgb},.25), rgba(225,29,72,.18), rgba(56,189,248,.20))`);
+    document.body.classList.add('alfa-custom-theme');
+    document.body.classList.toggle('alfa-surface-graphite', prefs.surfaceMode === 'graphite');
+    document.body.classList.toggle('alfa-is-admin', isAdmin());
+  };
+
+  const syncUI = (clickedBtn = null) => {
+    applyVars();
+    if (isClosed()) document.getElementById('alfaColorTunePanel')?.classList.remove('open');
+
+    const side = document.querySelector('#alfa-dashboard .alfa-side, #alfaSidebarTarget');
+    if (side && !document.getElementById('alfaSidebarColorWrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'alfaSidebarColorWrap';
+      wrap.innerHTML = `<button id="alfaSidebarColorBtn" type="button"><span class="alfa-svg-ico">${iconFor('ajustes')}</span><span class="alfa-lbl">Colores / Glass</span></button>`;
+      const footer = side.querySelector('.alfa-side-footer');
+      (footer && footer.parentElement === side) ? footer.insertAdjacentElement('beforebegin', wrap) : side.appendChild(wrap);
+
+      const panel = document.createElement('div');
+      panel.id = 'alfaColorTunePanel';
+      panel.innerHTML = `
+        <div style="font-weight:700;color:var(--alfa-accent);font-size:11px;">Ajustes visuales ALFA (Admin)</div>
+        <label>Color de acento</label>
+        <div class="alfa-swatches">
+          <button type="button" class="alfa-swatch" data-c="#ebc165" data-rgb="235, 193, 101" style="background:#ebc165"></button>
+          <button type="button" class="alfa-swatch" data-c="#e11d48" data-rgb="225, 29, 72" style="background:#e11d48"></button>
+          <button type="button" class="alfa-swatch" data-c="#38bdf8" data-rgb="56, 189, 248" style="background:#38bdf8"></button>
+          <button type="button" class="alfa-swatch" data-c="#10b981" data-rgb="16, 185, 129" style="background:#10b981"></button>
+        </div>
+        <label>Burbuja</label>
+        <select id="alfaBubbleSelect"><option value="blend">Multicolor suave</option><option value="gold">Acento metálico</option><option value="glass">Cristal neutro</option></select>
+        <label>Fondo</label>
+        <select id="alfaSurfaceSelect"><option value="dark">Negro profundo</option><option value="graphite">Grafito / metal</option></select>
+        <label>Desenfoque (<span id="alfaBlurVal">${prefs.glassBlur}</span>px)</label>
+        <input id="alfaBlurRange" type="range" min="4" max="28" value="${prefs.glassBlur}">
+        <label>Transparencia (<span id="alfaAlphaVal">${Math.round(prefs.glassAlpha * 100)}</span>%)</label>
+        <input id="alfaAlphaRange" type="range" min="45" max="95" value="${Math.round(prefs.glassAlpha * 100)}">
+        <label>Redondez (<span id="alfaRadiusVal">${prefs.radiusPx}</span>px)</label>
+        <input id="alfaRadiusRange" type="range" min="4" max="22" value="${prefs.radiusPx}">
+        <label>Bordes (<span id="alfaGlowVal">${Math.round(prefs.borderGlow * 100)}</span>%)</label>
+        <input id="alfaGlowRange" type="range" min="15" max="95" value="${Math.round(prefs.borderGlow * 100)}">
+        <label>Lectura (<span id="alfaScaleVal">${prefs.textScale}</span>%)</label>
+        <input id="alfaScaleRange" type="range" min="90" max="115" value="${prefs.textScale}">
+        <button id="alfaColorReset" type="button">Restablecer</button>
+      `;
+      document.body.appendChild(panel);
+      wrap.querySelector('#alfaSidebarColorBtn').addEventListener('click', () => { if (isAdmin() && !isClosed()) panel.classList.toggle('open'); });
+      panel.querySelectorAll('.alfa-swatch').forEach((s) => s.addEventListener('click', () => { prefs.accent = s.dataset.c; prefs.accentRgb = s.dataset.rgb; savePrefs(); applyVars(); }));
+      const bSel = panel.querySelector('#alfaBubbleSelect'), sSel = panel.querySelector('#alfaSurfaceSelect');
+      const blurR = panel.querySelector('#alfaBlurRange'), alphaR = panel.querySelector('#alfaAlphaRange');
+      const radR = panel.querySelector('#alfaRadiusRange'), glowR = panel.querySelector('#alfaGlowRange'), scaleR = panel.querySelector('#alfaScaleRange');
+      bSel.value = prefs.bubbleMode; sSel.value = prefs.surfaceMode;
+      bSel.addEventListener('change', () => { prefs.bubbleMode = bSel.value; savePrefs(); applyVars(); });
+      sSel.addEventListener('change', () => { prefs.surfaceMode = sSel.value; savePrefs(); applyVars(); });
+      blurR.addEventListener('input', () => { prefs.glassBlur = +blurR.value; panel.querySelector('#alfaBlurVal').textContent = blurR.value; savePrefs(); applyVars(); });
+      alphaR.addEventListener('input', () => { prefs.glassAlpha = +alphaR.value / 100; panel.querySelector('#alfaAlphaVal').textContent = alphaR.value; savePrefs(); applyVars(); });
+      radR.addEventListener('input', () => { prefs.radiusPx = +radR.value; panel.querySelector('#alfaRadiusVal').textContent = radR.value; savePrefs(); applyVars(); });
+      glowR.addEventListener('input', () => { prefs.borderGlow = +glowR.value / 100; panel.querySelector('#alfaGlowVal').textContent = glowR.value; savePrefs(); applyVars(); });
+      scaleR.addEventListener('input', () => { prefs.textScale = +scaleR.value; panel.querySelector('#alfaScaleVal').textContent = scaleR.value; savePrefs(); applyVars(); });
+      panel.querySelector('#alfaColorReset').addEventListener('click', () => { prefs = { ...defaults }; savePrefs(); applyVars(); });
+    }
+
+    const logoutBtn = document.querySelector('#alfa-dashboard .alfa-side-footer button, #alfaLogoutBtn');
+    if (logoutBtn && !logoutBtn.querySelector('.alfa-svg-ico')) {
+      const lbl = (logoutBtn.textContent || 'SALIR DEL SISTEMA').trim();
+      logoutBtn.innerHTML = `<span class="alfa-svg-ico">${iconFor('salir')}</span><span class="alfa-lbl">${lbl}</span>`;
+    }
+
+    const nav = document.querySelector('#alfa-dashboard .alfa-nav');
+    if (!nav) return;
+    let bubble = nav.querySelector('.alfa-liquid-bubble');
+    if (!bubble) { bubble = document.createElement('div'); bubble.className = 'alfa-liquid-bubble'; nav.prepend(bubble); }
+
+    // Conservar el botón funcional (priorizando el que tenga data-view="usuarios" o el que ya estaba activo) y eliminar el duplicado que no sirve
+    const groups = new Map();
+    Array.from(nav.querySelectorAll('button')).forEach((btn) => {
+      const rawLbl = (btn.dataset.alfaTip || btn.textContent || '').replace(/^[^\p{L}\p{N}]+/gu, '').trim();
+      const key = (btn.dataset.view || rawLbl || '').toLowerCase();
+      if (!key) return;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ btn, rawLbl });
+    });
+
+    const uniqueBtns = [];
+    groups.forEach((items) => {
+      // Si hay duplicados, conservar el que tiene data-view o el que está activo; si ambos o ninguno, conservar el primero o el funcional
+      let keepIdx = items.findIndex((x) => x.btn.classList.contains('active'));
+      if (keepIdx === -1) keepIdx = items.findIndex((x) => Boolean(x.btn.dataset.view));
+      if (keepIdx === -1) keepIdx = 0;
+
+      const keeper = items[keepIdx];
+      const removed = items.filter((_, idx) => idx !== keepIdx);
+      removed.forEach((item) => item.btn.remove());
+
+      // Si el botón conservado no tenía listener propio y había otro, asegurar que active su vista
+      if (removed.length > 0 && typeof window.renderView === 'function') {
+        const viewName = keeper.btn.dataset.view || (keeper.rawLbl.toLowerCase().includes('usuario') ? 'usuarios' : '');
+        if (viewName && !keeper.btn.dataset.alfaBoundView) {
+          keeper.btn.dataset.alfaBoundView = '1';
+          keeper.btn.addEventListener('click', () => window.renderView(viewName));
+        }
+      }
+
+      if (keeper.rawLbl) {
+        keeper.btn.dataset.alfaTip = keeper.rawLbl;
+        if (!keeper.btn.querySelector('.alfa-svg-ico')) {
+          keeper.btn.innerHTML = `<span class="alfa-svg-ico">${iconFor(keeper.rawLbl)}</span><span class="alfa-lbl">${keeper.rawLbl}</span>`;
+        }
+      }
+      uniqueBtns.push(keeper.btn);
+    });
+
+    const rank = (btn) => {
+      const v = (btn.dataset.view || '').toLowerCase();
+      const t = (btn.dataset.alfaTip || btn.textContent || '').toLowerCase();
+      if (v === 'usuarios' || t.includes('usuarios')) return 0;
+      if (v === 'motos' || t.includes('motos')) return 1;
+      return 2;
+    };
+
+    const sorted = [...uniqueBtns].sort((a, b) => rank(a) - rank(b));
+    sorted.forEach((btn) => nav.appendChild(btn));
+
+    const visibleBtns = sorted.filter((b) => getComputedStyle(b).display !== 'none');
+    if (!visibleBtns.length) { bubble.style.opacity = '0'; return; }
+
+    if (clickedBtn && nav.contains(clickedBtn)) {
+      visibleBtns.forEach((b) => b.classList.toggle('active', b === clickedBtn));
+    }
+
+    const active = visibleBtns.find((b) => b.classList.contains('active')) || visibleBtns[0];
+    if (active && active.offsetHeight) {
+      bubble.style.opacity = '1';
+      bubble.style.width = `${active.offsetWidth}px`;
+      bubble.style.height = `${active.offsetHeight}px`;
+      bubble.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+    }
+  };
+
+  syncUI();
+  setTimeout(syncUI, 150);
+  setTimeout(syncUI, 450);
+  window.addEventListener('resize', () => syncUI());
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#alfa-dashboard .alfa-nav button, #alfaSidebarToggle');
+    if (!btn) return;
+    const isNav = btn.matches('#alfa-dashboard .alfa-nav button');
+    setTimeout(() => syncUI(isNav ? btn : null), 30);
+    setTimeout(() => syncUI(isNav ? btn : null), 180);
+  });
+});
+
+
+/* ============================================================================
+ * Burbuja del menú lateral ALFA: desplazamiento por todos los módulos visibles
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Garantiza que la burbuja se desplace al hacer clic en cualquier botón
+ *     visible de .alfa-nav, aunque el módulo no tenga clase .active previa.
+ *   - Mantiene el efecto glass, el cierre limpio y el botón de ajustes Admin.
+ * ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  if (document.getElementById('alfa-bubble-all-modules')) return;
+
+  const PREF_KEY = 'alfa.theme.customizer.v2';
+  const defaults = {
+    accent: '#ebc165', accentRgb: '235, 193, 101', glassBlur: 16,
+    glassAlpha: 0.78, bubbleMode: 'blend', surfaceMode: 'dark',
+    radiusPx: 12, borderGlow: 0.52, textScale: 100
+  };
+
+  let prefs;
+  try { prefs = { ...defaults, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; }
+  catch { prefs = { ...defaults }; }
+  const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch {} };
+
+  const isClosed = () => document.body.classList.contains('alfaSidebarClosed') || document.body.classList.contains('alfa-nav-collapsed');
+  const isAdmin = () => {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const v = String(localStorage.getItem(localStorage.key(i) || '') || '').toUpperCase();
+        if (v.includes('ADMINISTRADOR') || v.includes('"ADMIN"')) return true;
+      }
+      return /ADMINISTRADOR|GESTI[ÓO]N DE USUARIOS/i.test(document.body.innerText || '');
+    } catch { return false; }
+  };
+
+  const iconFor = (txt) => {
+    const t = txt.toLowerCase();
+    if (t.includes('usuario')) return '<svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>';
+    if (t.includes('moto')) return '<svg viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l2 5h-4l-3 4H8l-2-3h5l2-6z"/></svg>';
+    if (t.includes('taller')) return '<svg viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/></svg>';
+    if (t.includes('integral')) return '<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
+    if (t.includes('servicio')) return '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>';
+    if (t.includes('salir')) return '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>';
+    return '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+  };
+
+  const style = document.createElement('style');
+  style.id = 'alfa-bubble-all-modules';
+  style.textContent = `
+    :root {
+      --alfa-accent: #ebc165; --alfa-accent-rgb: 235, 193, 101;
+      --alfa-glass-blur: 16px; --alfa-glass-alpha: 0.78;
+      --alfa-radius: 12px; --alfa-border-glow: 0.52; --alfa-text-scale: 100%;
+      --alfa-side-w: 248px;
+      --alfa-bubble-bg: linear-gradient(125deg, rgba(235,193,101,.25), rgba(225,29,72,.18), rgba(56,189,248,.20));
+    }
+    body.alfaSidebarClosed, body.alfa-nav-collapsed { --alfa-side-w: 68px; }
+    #alfa-dashboard .alfa-dash { display: grid !important; grid-template-columns: var(--alfa-side-w) minmax(0, 1fr) !important; align-items: start !important; }
+    #alfaDashboardMain, #alfa-dashboard .alfa-main { position: relative !important; z-index: 10 !important; min-width: 0 !important; margin-left: 0 !important; }
+    #alfa-dashboard .alfa-side, #alfaSidebarTarget {
+      position: sticky !important; top: 80px !important; height: calc(100vh - 80px) !important;
+      width: var(--alfa-side-w) !important; min-width: var(--alfa-side-w) !important; max-width: var(--alfa-side-w) !important;
+      padding: 16px 10px !important; z-index: 80 !important; overflow: hidden !important;
+      background: linear-gradient(170deg, rgba(28,25,34,var(--alfa-glass-alpha)), rgba(11,12,16,calc(var(--alfa-glass-alpha) + .10))) !important;
+      backdrop-filter: blur(var(--alfa-glass-blur)) saturate(150%) !important;
+      border-right: 1px solid rgba(var(--alfa-accent-rgb), calc(var(--alfa-border-glow) * .55)) !important;
+      box-sizing: border-box !important; transform: none !important; opacity: 1 !important;
+    }
+    #alfa-dashboard .alfa-nav { position: relative !important; display: flex !important; flex-direction: column !important; gap: 8px !important; }
+    #alfa-dashboard .alfa-nav .alfa-liquid-bubble {
+      position: absolute !important; left: 0; top: 0; border-radius: var(--alfa-radius) !important;
+      background: var(--alfa-bubble-bg) !important; border: 1px solid rgba(var(--alfa-accent-rgb), var(--alfa-border-glow)) !important;
+      pointer-events: none !important; z-index: 0 !important; opacity: 0;
+      transition: transform .22s cubic-bezier(.68,-.55,.27,1.55), width .15s ease, height .15s ease, opacity .12s ease !important;
+    }
+    #alfa-dashboard .alfa-nav button, #alfaSidebarColorBtn, .alfa-side-footer button, #alfaLogoutBtn {
+      position: relative !important; z-index: 1 !important; min-height: 42px !important;
+      display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: 10px !important;
+      border-radius: var(--alfa-radius) !important; box-sizing: border-box !important; cursor: pointer !important;
+    }
+    #alfa-dashboard .alfa-nav button { background: transparent !important; border: 1px solid rgba(var(--alfa-accent-rgb), .25) !important; color: #ece6d8 !important; padding: 0 11px !important; }
+    #alfa-dashboard .alfa-nav button.active, #alfa-dashboard .alfa-nav button:hover, #alfa-dashboard .alfa-nav button.alfa-bubble-target {
+      color: var(--alfa-accent) !important; border-color: rgba(var(--alfa-accent-rgb), .65) !important;
+    }
+    .alfa-svg-ico { width: 18px; height: 18px; min-width: 18px; display: inline-flex; align-items: center; justify-content: center; }
+    .alfa-svg-ico svg { width: 18px; height: 18px; stroke: var(--alfa-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    body.alfaSidebarClosed .alfa-lbl, body.alfa-nav-collapsed .alfa-lbl { display: none !important; }
+    body.alfaSidebarClosed #alfa-dashboard .alfa-nav button, body.alfa-nav-collapsed #alfa-dashboard .alfa-nav button,
+    body.alfaSidebarClosed #alfaSidebarColorBtn, body.alfa-nav-collapsed #alfaSidebarColorBtn,
+    body.alfaSidebarClosed .alfa-side-footer button, body.alfa-nav-collapsed .alfa-side-footer button,
+    body.alfaSidebarClosed #alfaLogoutBtn, body.alfa-nav-collapsed #alfaLogoutBtn {
+      width: 44px !important; height: 44px !important; padding: 0 !important; margin: 0 auto !important; justify-content: center !important; gap: 0 !important; font-size: 0 !important;
+    }
+    #alfaSidebarColorWrap { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(var(--alfa-accent-rgb), .24); }
+    body.alfa-is-admin #alfaSidebarColorWrap { display: block; }
+    #alfaSidebarColorBtn { width: 100%; padding: 8px 11px; border: 1px solid rgba(var(--alfa-accent-rgb), .55); background: rgba(var(--alfa-accent-rgb), .10); color: var(--alfa-accent); font: 700 11px/1.2 'Space Mono', monospace; }
+    #alfaColorTunePanel { position: fixed; left: 262px; bottom: 20px; z-index: 9999; width: 265px; padding: 14px; border-radius: var(--alfa-radius); border: 1px solid rgba(var(--alfa-accent-rgb), .50); background: rgba(16,16,22,.96); color: #eee; font: 12px/1.35 'Inter', sans-serif; display: none; }
+    body.alfaSidebarClosed #alfaColorTunePanel, body.alfa-nav-collapsed #alfaColorTunePanel { display: none !important; }
+    #alfaColorTunePanel.open { display: block; }
+    #alfaColorTunePanel label { display: block; font-size: 11px; color: #cfc9bc; margin-top: 8px; }
+    #alfaColorTunePanel input[type="range"] { width: 100%; accent-color: var(--alfa-accent); }
+    #alfaColorTunePanel select { width: 100%; margin-top: 3px; padding: 5px 8px; border-radius: 8px; background: #1c1d26; color: #fff; }
+    .alfa-swatches { display: flex; gap: 8px; margin-top: 6px; }
+    .alfa-swatch { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(255,255,255,.3); cursor: pointer; }
+    #alfaColorReset { margin-top: 10px; width: 100%; padding: 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; cursor: pointer; }
+    body.alfa-custom-theme .alfa-btn:not(.danger):not(.ghost), body.alfa-custom-theme #headerLoginBtn { background: var(--alfa-accent) !important; color: #12100c !important; border-radius: var(--alfa-radius) !important; }
+    body.alfa-custom-theme .kpi, body.alfa-custom-theme .alfa-panel { border-color: rgba(var(--alfa-accent-rgb), calc(var(--alfa-border-glow) * .55)) !important; border-radius: calc(var(--alfa-radius) + 2px) !important; }
+    body.alfa-custom-theme.alfa-surface-graphite #alfa-dashboard { background: #14171f !important; }
+    body.alfa-custom-theme #alfaDashboardMain { font-size: var(--alfa-text-scale) !important; }
+  `;
+  document.head.appendChild(style);
+
+  let selectedKey = '';
+
+  const applyVars = () => {
+    const r = document.documentElement.style;
+    r.setProperty('--alfa-accent', prefs.accent); r.setProperty('--alfa-accent-rgb', prefs.accentRgb);
+    r.setProperty('--alfa-glass-blur', `${prefs.glassBlur}px`); r.setProperty('--alfa-glass-alpha', String(prefs.glassAlpha));
+    r.setProperty('--alfa-radius', `${prefs.radiusPx}px`); r.setProperty('--alfa-border-glow', String(prefs.borderGlow));
+    r.setProperty('--alfa-text-scale', `${prefs.textScale}%`);
+    r.setProperty('--alfa-bubble-bg',
+      prefs.bubbleMode === 'gold' ? `linear-gradient(125deg, rgba(${prefs.accentRgb},.34), rgba(${prefs.accentRgb},.14))`
+      : prefs.bubbleMode === 'glass' ? 'linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.06))'
+      : `linear-gradient(125deg, rgba(${prefs.accentRgb},.25), rgba(225,29,72,.18), rgba(56,189,248,.20))`);
+    document.body.classList.add('alfa-custom-theme');
+    document.body.classList.toggle('alfa-surface-graphite', prefs.surfaceMode === 'graphite');
+    document.body.classList.toggle('alfa-is-admin', isAdmin());
+  };
+
+  const syncUI = (clickedBtn = null) => {
+    applyVars();
+    if (isClosed()) document.getElementById('alfaColorTunePanel')?.classList.remove('open');
+
+    const side = document.querySelector('#alfa-dashboard .alfa-side, #alfaSidebarTarget');
+    if (side && !document.getElementById('alfaSidebarColorWrap')) {
+      const wrap = document.createElement('div');
+      wrap.id = 'alfaSidebarColorWrap';
+      wrap.innerHTML = `<button id="alfaSidebarColorBtn" type="button"><span class="alfa-svg-ico">${iconFor('ajustes')}</span><span class="alfa-lbl">Colores / Glass</span></button>`;
+      const footer = side.querySelector('.alfa-side-footer');
+      (footer && footer.parentElement === side) ? footer.insertAdjacentElement('beforebegin', wrap) : side.appendChild(wrap);
+
+      const panel = document.createElement('div');
+      panel.id = 'alfaColorTunePanel';
+      panel.innerHTML = `
+        <div style="font-weight:700;color:var(--alfa-accent);font-size:11px;">Ajustes visuales ALFA (Admin)</div>
+        <label>Color de acento</label>
+        <div class="alfa-swatches">
+          <button type="button" class="alfa-swatch" data-c="#ebc165" data-rgb="235, 193, 101" style="background:#ebc165"></button>
+          <button type="button" class="alfa-swatch" data-c="#e11d48" data-rgb="225, 29, 72" style="background:#e11d48"></button>
+          <button type="button" class="alfa-swatch" data-c="#38bdf8" data-rgb="56, 189, 248" style="background:#38bdf8"></button>
+          <button type="button" class="alfa-swatch" data-c="#10b981" data-rgb="16, 185, 129" style="background:#10b981"></button>
+        </div>
+        <label>Burbuja</label>
+        <select id="alfaBubbleSelect"><option value="blend">Multicolor suave</option><option value="gold">Acento metálico</option><option value="glass">Cristal neutro</option></select>
+        <label>Fondo</label>
+        <select id="alfaSurfaceSelect"><option value="dark">Negro profundo</option><option value="graphite">Grafito / metal</option></select>
+        <label>Desenfoque (<span id="alfaBlurVal">${prefs.glassBlur}</span>px)</label>
+        <input id="alfaBlurRange" type="range" min="4" max="28" value="${prefs.glassBlur}">
+        <label>Transparencia (<span id="alfaAlphaVal">${Math.round(prefs.glassAlpha * 100)}</span>%)</label>
+        <input id="alfaAlphaRange" type="range" min="45" max="95" value="${Math.round(prefs.glassAlpha * 100)}">
+        <label>Redondez (<span id="alfaRadiusVal">${prefs.radiusPx}</span>px)</label>
+        <input id="alfaRadiusRange" type="range" min="4" max="22" value="${prefs.radiusPx}">
+        <label>Bordes (<span id="alfaGlowVal">${Math.round(prefs.borderGlow * 100)}</span>%)</label>
+        <input id="alfaGlowRange" type="range" min="15" max="95" value="${Math.round(prefs.borderGlow * 100)}">
+        <label>Lectura (<span id="alfaScaleVal">${prefs.textScale}</span>%)</label>
+        <input id="alfaScaleRange" type="range" min="90" max="115" value="${prefs.textScale}">
+        <button id="alfaColorReset" type="button">Restablecer</button>
+      `;
+      document.body.appendChild(panel);
+      wrap.querySelector('#alfaSidebarColorBtn').addEventListener('click', () => { if (isAdmin() && !isClosed()) panel.classList.toggle('open'); });
+      panel.querySelectorAll('.alfa-swatch').forEach((s) => s.addEventListener('click', () => { prefs.accent = s.dataset.c; prefs.accentRgb = s.dataset.rgb; savePrefs(); applyVars(); }));
+      const bSel = panel.querySelector('#alfaBubbleSelect'), sSel = panel.querySelector('#alfaSurfaceSelect');
+      const blurR = panel.querySelector('#alfaBlurRange'), alphaR = panel.querySelector('#alfaAlphaRange');
+      const radR = panel.querySelector('#alfaRadiusRange'), glowR = panel.querySelector('#alfaGlowRange'), scaleR = panel.querySelector('#alfaScaleRange');
+      bSel.value = prefs.bubbleMode; sSel.value = prefs.surfaceMode;
+      bSel.addEventListener('change', () => { prefs.bubbleMode = bSel.value; savePrefs(); applyVars(); });
+      sSel.addEventListener('change', () => { prefs.surfaceMode = sSel.value; savePrefs(); applyVars(); });
+      blurR.addEventListener('input', () => { prefs.glassBlur = +blurR.value; panel.querySelector('#alfaBlurVal').textContent = blurR.value; savePrefs(); applyVars(); });
+      alphaR.addEventListener('input', () => { prefs.glassAlpha = +alphaR.value / 100; panel.querySelector('#alfaAlphaVal').textContent = alphaR.value; savePrefs(); applyVars(); });
+      radR.addEventListener('input', () => { prefs.radiusPx = +radR.value; panel.querySelector('#alfaRadiusVal').textContent = radR.value; savePrefs(); applyVars(); });
+      glowR.addEventListener('input', () => { prefs.borderGlow = +glowR.value / 100; panel.querySelector('#alfaGlowVal').textContent = glowR.value; savePrefs(); applyVars(); });
+      scaleR.addEventListener('input', () => { prefs.textScale = +scaleR.value; panel.querySelector('#alfaScaleVal').textContent = scaleR.value; savePrefs(); applyVars(); });
+      panel.querySelector('#alfaColorReset').addEventListener('click', () => { prefs = { ...defaults }; savePrefs(); applyVars(); });
+    }
+
+    const logoutBtn = document.querySelector('#alfa-dashboard .alfa-side-footer button, #alfaLogoutBtn');
+    if (logoutBtn && !logoutBtn.querySelector('.alfa-svg-ico')) {
+      const lbl = (logoutBtn.textContent || 'SALIR DEL SISTEMA').trim();
+      logoutBtn.innerHTML = `<span class="alfa-svg-ico">${iconFor('salir')}</span><span class="alfa-lbl">${lbl}</span>`;
+    }
+
+    const nav = document.querySelector('#alfa-dashboard .alfa-nav');
+    if (!nav) return;
+    let bubble = nav.querySelector('.alfa-liquid-bubble');
+    if (!bubble) { bubble = document.createElement('div'); bubble.className = 'alfa-liquid-bubble'; nav.prepend(bubble); }
+
+    const allBtns = Array.from(nav.querySelectorAll('button'));
+    allBtns.forEach((btn) => {
+      const rawLbl = (btn.dataset.alfaTip || btn.textContent || '').replace(/^[^\p{L}\p{N}]+/gu, '').trim();
+      const key = (btn.dataset.view || rawLbl || '').toLowerCase();
+      if (rawLbl) {
+        btn.dataset.alfaTip = rawLbl;
+        if (!btn.querySelector('.alfa-svg-ico')) {
+          btn.innerHTML = `<span class="alfa-svg-ico">${iconFor(rawLbl)}</span><span class="alfa-lbl">${rawLbl}</span>`;
+        }
+      }
+      if (!btn.dataset.alfaKey && key) btn.dataset.alfaKey = key;
+    });
+
+    const visibleBtns = allBtns.filter((b) => getComputedStyle(b).display !== 'none');
+    if (!visibleBtns.length) { bubble.style.opacity = '0'; return; }
+
+    if (clickedBtn && visibleBtns.includes(clickedBtn)) {
+      selectedKey = clickedBtn.dataset.alfaKey || '';
+      visibleBtns.forEach((b) => b.classList.toggle('alfa-bubble-target', b === clickedBtn));
+    }
+
+    const target =
+      (clickedBtn && visibleBtns.includes(clickedBtn) ? clickedBtn : null) ||
+      (selectedKey ? visibleBtns.find((b) => b.dataset.alfaKey === selectedKey) : null) ||
+      visibleBtns.find((b) => b.classList.contains('alfa-bubble-target')) ||
+      visibleBtns.find((b) => b.classList.contains('active')) ||
+      visibleBtns[0];
+
+    if (!target || !target.offsetHeight) return;
+
+    bubble.style.opacity = '1';
+    bubble.style.width = `${target.offsetWidth}px`;
+    bubble.style.height = `${target.offsetHeight}px`;
+    bubble.style.transform = `translate(${target.offsetLeft}px, ${target.offsetTop}px)`;
+  };
+
+  syncUI();
+  setTimeout(syncUI, 150);
+  setTimeout(syncUI, 450);
+  window.addEventListener('resize', () => syncUI());
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#alfa-dashboard .alfa-nav button, #alfaSidebarToggle');
+    if (!btn) return;
+    const isNav = btn.matches('#alfa-dashboard .alfa-nav button');
+    setTimeout(() => syncUI(isNav ? btn : null), 20);
+    setTimeout(() => syncUI(isNav ? btn : null), 140);
+  });
+});
+
+/* ============================================================================
+ * Burbuja del menú lateral ALFA: visible en Gestión de Usuarios y Motos
+ * Realizado por: Angela Forero / Luis Leon — Proyecto ALFA
+ * Para qué sirve:
+ *   - Asegura que la burbuja se posicione y sea visible también al entrar
+ *     a "Gestión de Usuarios" y "Gestión de Motos", re-sincronizando tras
+ *     renderizados asíncronos de esos módulos.
+ * ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  const bubbleStyleId = 'alfa-bubble-users-motos-fix';
+  if (!document.getElementById(bubbleStyleId)) {
+    const st = document.createElement('style');
+    st.id = bubbleStyleId;
+    st.textContent = `
+      #alfa-dashboard .alfa-nav {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+      }
+      #alfa-dashboard .alfa-nav .alfa-liquid-bubble {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        border-radius: 10px !important;
+        background: linear-gradient(125deg, rgba(235,193,101,.32), rgba(225,29,72,.20), rgba(56,189,248,.22)) !important;
+        border: 1px solid rgba(235,193,101,.75) !important;
+        box-shadow: 0 0 14px rgba(235,193,101,.25) !important;
+        pointer-events: none !important;
+        z-index: 0 !important;
+        transition: transform .22s cubic-bezier(.68,-.55,.27,1.55), width .15s ease, height .15s ease, opacity .12s ease !important;
+      }
+      #alfa-dashboard .alfa-nav button {
+        position: relative !important;
+        z-index: 1 !important;
+        background: transparent !important;
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  let currentKey = '';
+
+  const placeBubble = (clickedBtn = null) => {
+    const nav = document.querySelector('#alfa-dashboard .alfa-nav');
+    if (!nav) return;
+
+    let bubble = nav.querySelector('.alfa-liquid-bubble');
+    if (!bubble) {
+      bubble = document.createElement('div');
+      bubble.className = 'alfa-liquid-bubble';
+      nav.prepend(bubble);
+    }
+
+    const visibleBtns = Array.from(nav.querySelectorAll('button'))
+      .filter((b) => !b.classList.contains('alfa-liquid-bubble') && getComputedStyle(b).display !== 'none');
+
+    if (!visibleBtns.length) {
+      bubble.style.opacity = '0';
+      return;
+    }
+
+    visibleBtns.forEach((b) => {
+      if (!b.dataset.alfaKey) {
+        const cleanTxt = (b.textContent || '').replace(/^[^\p{L}\p{N}]+/gu, '').trim().toLowerCase();
+        b.dataset.alfaKey = (b.dataset.view || cleanTxt || '').toLowerCase();
+      }
+    });
+
+    if (clickedBtn && visibleBtns.includes(clickedBtn)) {
+      currentKey = clickedBtn.dataset.alfaKey || '';
+      visibleBtns.forEach((b) => b.classList.toggle('active', b === clickedBtn));
+    }
+
+    const target =
+      (clickedBtn && visibleBtns.includes(clickedBtn) ? clickedBtn : null) ||
+      (currentKey ? visibleBtns.find((b) => b.dataset.alfaKey === currentKey) : null) ||
+      visibleBtns.find((b) => b.classList.contains('active')) ||
+      visibleBtns[0];
+
+    if (!target) return;
+
+    // Esperar un frame si aún no tiene alto calculado
+    const h = target.offsetHeight || target.getBoundingClientRect().height;
+    const w = target.offsetWidth || target.getBoundingClientRect().width;
+    if (!w || !h) {
+      requestAnimationFrame(() => placeBubble(target));
+      return;
+    }
+
+    const navRect = nav.getBoundingClientRect();
+    const btnRect = target.getBoundingClientRect();
+    const left = btnRect.left - navRect.left;
+    const top = btnRect.top - navRect.top;
+
+    bubble.style.opacity = '1';
+    bubble.style.width = `${Math.round(w)}px`;
+    bubble.style.height = `${Math.round(h)}px`;
+    bubble.style.transform = `translate(${Math.round(left)}px, ${Math.round(top)}px)`;
+  };
+
+  // Re-sincronizar cuando cambie el contenido del dashboard (útil al cargar Usuarios o Motos)
+  const dashContent = document.getElementById('dash-content');
+  if (dashContent && typeof MutationObserver !== 'undefined') {
+    const mo = new MutationObserver(() => {
+      setTimeout(() => placeBubble(), 30);
+    });
+    mo.observe(dashContent, { childList: true, subtree: false });
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('#alfa-dashboard .alfa-nav button');
+    if (!btn) return;
+    currentKey = btn.dataset.alfaKey || (btn.dataset.view || '').toLowerCase();
+    placeBubble(btn);
+    [60, 180, 400].forEach((ms) => setTimeout(() => placeBubble(btn), ms));
+  });
+
+  window.addEventListener('resize', () => placeBubble());
+  setTimeout(() => placeBubble(), 150);
+  setTimeout(() => placeBubble(), 500);
+});
+
+
+
+
+
+
+
+
+

@@ -1,3 +1,8 @@
+﻿/* ==========================================================================
+ * Archivo: src/modelo/usuarioModelo.js
+ * Modificado por: Luis Leon
+ * Para qué sirve: Gestiona las consultas y operaciones de base de datos para usuarios y técnicos asociados.
+ * ========================================================================== */
 const { pool } = require('../configuracion/conexionBd');
 
 const columnas = 'id, nombre, documento, correo, telefono, rol, estado, ultimo_ingreso, creado_en, actualizado_en';
@@ -37,3 +42,4 @@ const usuarioModelo = {
 };
 
 module.exports = usuarioModelo;
+

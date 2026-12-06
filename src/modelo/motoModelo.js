@@ -1,3 +1,8 @@
+﻿/* ==========================================================================
+ * Archivo: src/modelo/motoModelo.js
+ * Modificado por: Angela Forero
+ * Para qué sirve: Gestiona las consultas, datos e historial de motocicletas en el modelo de datos.
+ * ========================================================================== */
 const { pool } = require('../configuracion/conexionBd');
 
 const columnas = 'm.id, m.usuario_id, u.nombre AS propietario, m.placa, m.marca, m.modelo, m.anio, m.color, m.cilindraje_cc, m.serial_chasis, m.soat_hasta, m.tecnomecanica_hasta, m.kilometraje, m.estado, m.creado_en, m.actualizado_en';
@@ -36,3 +41,4 @@ const motoModelo = {
 };
 
 module.exports = motoModelo;
+
