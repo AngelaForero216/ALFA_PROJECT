@@ -142,17 +142,24 @@
         try { return [String(moto.id), await pedir(`/motos/${moto.id}/historial`)]; }
         catch { return [String(moto.id), null]; }
       }));
-      const porMoto = Object.fromEntries(historiales);
+
+    const porMoto = Object.fromEntries(historiales);
+
+      const usuarios = rol === 'ADMINISTRADOR'
+        ? (await pedir('/usuarios')).filter(u => u.estado === 'ACTIVO')
+        : [{ id: sesion()?.id, nombre: sesion()?.name || 'Mi usuario', documento: 'Propio' }];
 
       const camposMoto = [
-        { name: 'propietario', label: 'Propietario', required: true, placeholder: 'Ej. Néstor Montaño' },
-        { name: 'marca', label: 'Marca', required: true, placeholder: 'Ej. Yamaha' },
-        { name: 'modelo', label: 'Modelo', required: true, placeholder: 'Ej. MT-05' },
-        { name: 'anio', label: 'Año', required: true, placeholder: 'Ej. 2026' },
-        { name: 'placa', label: 'Placa', required: true, placeholder: 'Ej. ALF-026' },
-        { name: 'estado', label: 'Estado', type: 'select', options: ['Activa', 'En mantenimiento', 'Inactiva'] }
+        { key: 'usuarioId', label: 'Propietario', required: true, options: usuarios.map(u => ({ value: u.id, label: `${u.nombre} · ${u.documento}` })) },
+        { key: 'marca', label: 'Marca', required: true, placeholder: 'Ej. Yamaha' },
+        { key: 'modelo', label: 'Modelo', required: true, placeholder: 'Ej. MT-05' },
+        { key: 'anio', label: 'Año', type: 'number', min: 1950, required: true, placeholder: 'Ej. 2026' },
+        { key: 'placa', label: 'Placa', required: true, placeholder: 'Ej. ALF-026' },
+        { key: 'cilindrajeCc', label: 'Cilindraje (cc)', type: 'number', min: 1, required: true },
+        { key: 'kilometraje', label: 'Kilometraje', type: 'number', min: 0, required: true },
+        { key: 'estado', label: 'Estado', required: true, options: [{ value: 'ACTIVA', label: 'Activa' }, { value: 'EN_MANTENIMIENTO', label: 'En mantenimiento' }, { value: 'INACTIVA', label: 'Inactiva' }] }
       ];
-
+      
       const opciones = (valores, etiqueta) => `<option value="">${etiqueta}</option>${[...new Set(valores.filter(Boolean).map(String))].sort((a,b)=>a.localeCompare(b,'es')).map(v=>`<option value="${escapar(v)}">${escapar(v)}</option>`).join('')}`;
 
       host.innerHTML = `<div class="alfa-title">Gestión de Motos</div><p class="alfa-sub">${rol === 'ADMINISTRADOR' ? 'Todos los vehículos registrados en ALFA.' : 'Tus motocicletas, historial y alertas de mantenimiento.'}</p><div class="alfa-actions" style="display:flex;justify-content:flex-end;margin-bottom:10px"><button type="button" class="alfa-btn" id="alfaNewMoto">+ NUEVA MOTO</button></div><div class="alfa-panel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end"><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Buscar<input id="alfaMotoBuscar" type="search" placeholder="Placa, modelo, propietario o serial" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px"></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Marca<select id="alfaMotoMarca" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.marca),'Todas las marcas')}</select></label><label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Año<select id="alfaMotoAnio" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.anio),'Todos los años')}</select></label>${rol === 'ADMINISTRADOR' ? `<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Propietario<select id="alfaMotoPropietario" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.propietario),'Todos los propietarios')}</select></label>` : ''}<label style="display:grid;gap:5px;color:#c9a24a;font-size:11px">Estado<select id="alfaMotoEstado" style="background:#0b0b0b;border:1px solid #444;color:#eee;padding:9px;border-radius:6px">${opciones(motos.map(m=>m.estado),'Todos los estados')}</select></label><button type="button" class="alfa-btn ghost" id="alfaMotoLimpiar">LIMPIAR FILTROS</button></div><div class="alfa-panel" style="overflow:auto"><table class="alfa-table"><thead><tr><th>Propietario</th><th>Moto</th><th>Año</th><th>Placa</th><th>Estado</th><th>Historial y avisos</th><th>Acciones</th></tr></thead><tbody id="alfaMotosDashboardRows">${motos.map(m => {
@@ -187,19 +194,19 @@
       host.querySelector('#alfaMotoLimpiar').addEventListener('click', () => { [buscar, marca, anio, propietario, estado].filter(Boolean).forEach(control => { control.value = ''; }); aplicarFiltros(); });
 
   /* Modificado por: Angela Forero | Para qué sirve: Abre el diálogo para crear una nueva moto y actualiza la vista al guardar. */
-      host.querySelector('#alfaNewMoto')?.addEventListener('click', () => {
-        abrirDialogo('Nueva moto', camposMoto, { propietario: sesion()?.name || '', marca: '', modelo: '', anio: '2026', placa: '', estado: 'Activa' }, async d => {
-          try {
-            await pedir('/motos', { method: 'POST', body: JSON.stringify(d) });
-          } catch {
-            const lista = leerCache() || motos;
-            lista.unshift({ id: 'M-' + Date.now(), ...d });
-            guardarCache(lista);
-          }
-          await mostrarMotosDashboard();
-        });
-      });
-
+    host.querySelector('#alfaNewMoto')?.addEventListener('click', () => {
+     abrirDialogo('Nueva moto', camposMoto, {
+       usuarioId: usuarios[0]?.id || sesion()?.id,
+       anio: '2026',
+       cilindrajeCc: '150',
+       kilometraje: '0',
+       estado: 'ACTIVA'
+     }, async d => {
+       await pedir('/motos', { method: 'POST', body: JSON.stringify(d) });
+       await mostrarMotosDashboard();
+     });
+   });
+   
   /* Modificado por: Angela Forero | Para qué sirve: Gestiona los clics en ver historial, editar y eliminar dentro de la tabla de Gestión de Motos. */
       host.querySelector('#alfaMotosDashboardRows').addEventListener('click', async event => {
         const histBtn = event.target.closest('[data-dashboard-history]');
@@ -292,8 +299,13 @@
       marcarModuloActivo('motos');
       mostrarMotosDashboard();
     }
+  if (vista === 'servicios') {
+      event.preventDefault();
+      aplicarNavegacion();
+      marcarModuloActivo('servicios');
+      pintarServicios();
+    }
   }, true);
-
 /* Modificado por: Angela Forero / Luis Leon — Proyecto ALFA | Qué hace: Ejecuta la lógica de la función sincronizarTipoRegistro dentro de la integración de ALFA. */
 function sincronizarTipoRegistro(rolForzado) {
   const selector = document.getElementById('alfaRegisterAccountType');
@@ -415,7 +427,131 @@ document.addEventListener('submit', async (event) => {
     { key: 'estado', label: 'Estado', required: true, options: ESTADOS.map(v => ({ value: v, label: v })) },
     { key: 'clave', label: editando ? 'Nueva contraseña (opcional)' : 'Contraseña (mínimo 10 caracteres)', type: 'password', required: !editando, placeholder: editando ? 'Dejar vacía para conservarla' : '' }
   ];
+/* ==========================================================================
+   * Gestión de Servicios con CRUD real conectado a /api/servicios
+   * Realizado por: Angela Forero — Proyecto ALFA
+   * ========================================================================== */
+  async function pintarServicios() {
+    const host = document.getElementById('dash-content');
+    if (!host) return;
+    const rol = sesion()?.role;
+    const TIPOS_SERVICIO = [
+      { value: 'CAMBIO_ACEITE', label: 'Cambio de aceite' },
+      { value: 'PINCHAZO', label: 'Pinchazo' },
+      { value: 'CAMBIO_PASTILLAS', label: 'Cambio de pastillas' },
+      { value: 'MANTENIMIENTO_GENERAL', label: 'Mantenimiento general' },
+      { value: 'REPARACION', label: 'Reparación' },
+      { value: 'OTRO', label: 'Otro' }
+    ];
+    host.innerHTML = '<div class="alfa-title">Gestión de Servicios</div><p class="alfa-sub">Cargando servicios y mantenimientos…</p>';
+    try {
+      const [servicios, motos, talleres] = await Promise.all([
+        pedir('/servicios'),
+        pedir('/motos'),
+        pedir('/servicios/talleres')
+      ]);
 
+      host.innerHTML = `
+        <div class="alfa-title">Gestión de Servicios</div>
+        <p class="alfa-sub">Solicita, consulta, edita y administra los servicios de mantenimiento.</p>
+        <div class="alfa-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+          <input id="alfaServBuscar" placeholder="Buscar por placa, moto, motero o taller" style="background:#111;border:1px solid #555;color:#eee;padding:9px;border-radius:6px;min-width:240px;flex:1">
+          <select id="alfaServTipo" style="background:#111;border:1px solid #555;color:#eee;padding:9px;border-radius:6px">
+            <option value="">Todos los tipos</option>
+            ${TIPOS_SERVICIO.map(t => `<option value="${t.value}">${t.label}</option>`).join('')}
+          </select>
+          <button class="alfa-btn" id="alfaNewServicio">+ SOLICITAR / REGISTRAR SERVICIO</button>
+        </div>
+        <div class="alfa-panel" style="overflow:auto">
+          <table class="alfa-table">
+            <thead>
+              <tr><th>Fecha</th><th>Moto</th><th>Motero</th><th>Tipo</th><th>Taller</th><th>Descripción</th><th>Costo</th><th>Acciones</th></tr>
+            </thead>
+            <tbody id="alfaServiciosRows"></tbody>
+          </table>
+        </div>`;
+
+      const rows = host.querySelector('#alfaServiciosRows');
+      const buscar = host.querySelector('#alfaServBuscar');
+      const filtroTipo = host.querySelector('#alfaServTipo');
+
+      const render = () => {
+        const q = (buscar.value || '').toLowerCase().trim();
+        const t = filtroTipo.value;
+        const filtrados = servicios.filter(s =>
+          `${s.placa} ${s.moto} ${s.motero} ${s.taller || ''} ${s.descripcion}`.toLowerCase().includes(q) &&
+          (!t || s.tipo === t)
+        );
+        rows.innerHTML = filtrados.map(s => `
+          <tr>
+            <td>${escapar(s.fecha_servicio)}</td>
+            <td><strong>${escapar(s.placa)}</strong> · ${escapar(s.moto)}</td>
+            <td>${escapar(s.motero)}</td>
+            <td><span class="pill">${escapar((TIPOS_SERVICIO.find(x => x.value === s.tipo) || { label: s.tipo }).label)}</span></td>
+            <td>${escapar(s.taller || 'Por asignar')}</td>
+            <td>${escapar(s.descripcion)}</td>
+            <td>${s.costo == null ? '—' : `$ ${Number(s.costo).toLocaleString('es-CO')}`}</td>
+            <td>
+              <button class="alfa-btn ghost" data-edit-serv="${s.id}">Editar</button>
+              ${rol !== 'TALLER' ? `<button class="alfa-btn red" data-del-serv="${s.id}">Eliminar</button>` : ''}
+            </td>
+          </tr>`).join('') || '<tr><td colspan="8">No hay servicios registrados.</td></tr>';
+      };
+
+      const camposServicio = (editando) => [
+        ...(!editando ? [{
+          key: 'motoId',
+          label: 'Motocicleta',
+          required: true,
+          options: motos.map(m => ({ value: m.id, label: `${m.placa} · ${m.marca} ${m.modelo}` }))
+        }] : []),
+        { key: 'tipo', label: 'Tipo de servicio', required: true, options: TIPOS_SERVICIO },
+        { key: 'tallerId', label: 'Taller', options: [{ value: '', label: 'Sin asignar' }, ...talleres.map(t => ({ value: t.id, label: t.nombre_local }))] },
+        { key: 'fechaServicio', label: 'Fecha del servicio', type: 'date', required: true },
+        { key: 'kilometraje', label: 'Kilometraje', type: 'number', min: 0, required: true },
+        ...(rol !== 'MOTERO' ? [{ key: 'costo', label: 'Costo (COP)', type: 'number', min: 0 }] : []),
+        { key: 'descripcion', label: 'Descripción / falla reportada', required: true }
+      ];
+      buscar.addEventListener('input', render);
+      filtroTipo.addEventListener('change', render);
+      render();
+
+      host.querySelector('#alfaNewServicio').addEventListener('click', () => {
+        if (!motos.length) return alert('Primero debes tener al menos una motocicleta registrada.');
+        const hoy = new Date().toISOString().slice(0, 10);
+        abrirDialogo('Solicitar / Registrar servicio', camposServicio(false), {
+          motoId: motos[0].id,
+          fechaServicio: hoy,
+          kilometraje: motos[0].kilometraje || 0
+        }, d => pedir('/servicios', { method: 'POST', body: JSON.stringify(d) }).then(pintarServicios));
+      });
+
+      rows.addEventListener('click', async e => {
+        const edit = e.target.closest('[data-edit-serv]');
+        const del = e.target.closest('[data-del-serv]');
+        if (edit) {
+          const s = servicios.find(x => String(x.id) === edit.dataset.editServ);
+          if (!s) return;
+          abrirDialogo('Editar servicio', camposServicio(true), {
+            tipo: s.tipo,
+            tallerId: s.taller_id || '',
+            fechaServicio: s.fecha_servicio,
+            kilometraje: s.kilometraje,
+            costo: s.costo ?? '',
+            descripcion: s.descripcion
+          }, d => pedir(`/servicios/${s.id}`, { method: 'PUT', body: JSON.stringify(d) }).then(pintarServicios));
+        }
+        if (del) {
+          const s = servicios.find(x => String(x.id) === del.dataset.delServ);
+          if (!s || !confirm(`¿Eliminar el servicio de la moto ${s.placa}?`)) return;
+          try { await pedir(`/servicios/${s.id}`, { method: 'DELETE' }); await pintarServicios(); }
+          catch (err) { alert(err.message); }
+        }
+      });
+    } catch (e) {
+      host.innerHTML = `<div class="alfa-title">Gestión de Servicios</div><div class="alfa-panel">${escapar(e.message)}</div>`;
+    }
+  }
   /* Modificado por: Luis Leon | Para qué sirve: Renderiza la interfaz de Gestión de Usuarios con filtros, listado, técnicos por taller y acciones CRUD. */
   async function pintarUsuarios() {
     const host = document.getElementById('dash-content');
