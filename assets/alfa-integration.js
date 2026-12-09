@@ -1575,6 +1575,142 @@ document.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => placeBubble(), 150);
   setTimeout(() => placeBubble(), 500);
 });
+/* === Recuperación de contraseña por correo (Ethereal + JWT) === */
+(function () {
+  function crearModalBase(id, contenidoHtml) {
+    document.getElementById(id)?.remove();
+    const overlay = document.createElement('div');
+    overlay.id = id;
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(8,12,18,0.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    overlay.innerHTML = `
+      <div style="width:100%;max-width:440px;background:#111827;border:1px solid rgba(235,193,101,0.45);border-radius:12px;padding:24px;color:#f3f4f6;box-shadow:0 20px 50px rgba(0,0,0,0.6);position:relative;font-family:inherit;">
+        <button type="button" data-close-modal style="position:absolute;top:12px;right:14px;background:none;border:none;color:#9ca3af;font-size:20px;cursor:pointer;">✕</button>
+        ${contenidoHtml}
+      </div>`;
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay || e.target.closest('[data-close-modal]')) overlay.remove();
+    });
+    document.body.appendChild(overlay);
+    return overlay;
+  }
+
+  function abrirModalRecuperar() {
+    const correoInicial = document.getElementById('hubUsername')?.value?.trim() || '';
+    const modal = crearModalBase('alfaForgotModal', `
+      <h3 style="margin:0 0 8px;font-size:20px;color:#ebc165;font-weight:700;">Recuperar contraseña</h3>
+      <p style="margin:0 0 16px;font-size:13px;color:#cbd5e1;">Ingresa tu correo registrado y te enviaremos un enlace temporal (15 min) para cambiar tu contraseña.</p>
+      <form id="alfaForgotForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="alfaForgotEmail" type="email" required value="${correoInicial.replace(/"/g, '&quot;')}" placeholder="tu-correo@ejemplo.com"
+          style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #374151;background:#0b1116;color:#fff;font-size:14px;" />
+        <button type="submit" id="alfaForgotBtn"
+          style="padding:11px;border-radius:8px;border:none;background:#ebc165;color:#111827;font-weight:700;cursor:pointer;font-size:14px;">
+          Enviar enlace de recuperación
+        </button>
+      </form>
+      <div id="alfaForgotResultado" style="margin-top:14px;font-size:13px;line-height:1.5;"></div>
+    `);
+
+    const form = modal.querySelector('#alfaForgotForm');
+    const resultado = modal.querySelector('#alfaForgotResultado');
+    const btn = modal.querySelector('#alfaForgotBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const correo = modal.querySelector('#alfaForgotEmail').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'Enviando correo...';
+      resultado.innerHTML = '';
+      try {
+        const res = await fetch('/api/autenticacion/recuperar', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo })
+        });
+        const cuerpo = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(cuerpo.mensaje || 'No se pudo enviar el correo.');
+        const urlPreview = cuerpo?.datos?.vistaPreviaCorreo;
+        resultado.innerHTML = `
+          <div style="padding:10px 12px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;">
+            ${cuerpo?.datos?.mensaje || 'Correo enviado.'}
+            ${urlPreview ? `<div style="margin-top:8px;"><a href="${urlPreview}" target="_blank" rel="noopener" style="color:#ebc165;font-weight:700;text-decoration:underline;">Abrir correo de prueba en Ethereal ↗</a></div>` : ''}
+          </div>`;
+      } catch (err) {
+        resultado.innerHTML = `<div style="color:#fca5a5;">${err.message}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar enlace de recuperación';
+      }
+    });
+  }
+
+  function abrirModalRestablecer(token) {
+    const modal = crearModalBase('alfaResetModal', `
+      <h3 style="margin:0 0 8px;font-size:20px;color:#ebc165;font-weight:700;">Nueva contraseña</h3>
+      <p style="margin:0 0 16px;font-size:13px;color:#cbd5e1;">Escribe tu nueva contraseña (mínimo 10 caracteres).</p>
+      <form id="alfaResetForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="alfaResetPass1" type="password" minlength="10" required placeholder="Nueva contraseña"
+          style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #374151;background:#0b1116;color:#fff;font-size:14px;" />
+        <input id="alfaResetPass2" type="password" minlength="10" required placeholder="Confirmar nueva contraseña"
+          style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #374151;background:#0b1116;color:#fff;font-size:14px;" />
+        <button type="submit" id="alfaResetBtn"
+          style="padding:11px;border-radius:8px;border:none;background:#ebc165;color:#111827;font-weight:700;cursor:pointer;font-size:14px;">
+          Guardar nueva contraseña
+        </button>
+      </form>
+      <div id="alfaResetResultado" style="margin-top:14px;font-size:13px;"></div>
+    `);
+
+    modal.querySelector('#alfaResetForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass1 = modal.querySelector('#alfaResetPass1').value;
+      const pass2 = modal.querySelector('#alfaResetPass2').value;
+      const resultado = modal.querySelector('#alfaResetResultado');
+      const btn = modal.querySelector('#alfaResetBtn');
+      if (pass1 !== pass2) {
+        resultado.innerHTML = '<div style="color:#fca5a5;">Las contraseñas no coinciden.</div>';
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+      try {
+        const res = await fetch('/api/autenticacion/restablecer', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token, nuevaClave: pass1 })
+        });
+        const cuerpo = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(cuerpo.mensaje || 'No se pudo restablecer la contraseña.');
+        window.history.replaceState({}, document.title, window.location.pathname);
+        modal.remove();
+        alert(cuerpo?.datos?.mensaje || 'Contraseña actualizada correctamente.');
+        document.getElementById('headerLoginBtn')?.click();
+      } catch (err) {
+        resultado.innerHTML = `<div style="color:#fca5a5;">${err.message}</div>`;
+        btn.disabled = false;
+        btn.textContent = 'Guardar nueva contraseña';
+      }
+    });
+  }
+
+  function inicializarRecuperacion() {
+    const btnForgot = document.querySelector('.moto-forgot');
+    if (btnForgot) {
+      btnForgot.removeAttribute('onclick');
+      btnForgot.addEventListener('click', (e) => {
+        e.preventDefault();
+        abrirModalRecuperar();
+      });
+    }
+    const resetToken = new URLSearchParams(window.location.search).get('resetToken');
+    if (resetToken) abrirModalRestablecer(resetToken);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarRecuperacion);
+  } else {
+    inicializarRecuperacion();
+  }
+})();
 
 
 
